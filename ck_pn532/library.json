@@ -13,5 +13,6 @@
     "CKPn532.h"
   ],
   "sentence": "基于 Adafruit PN532 官方库通过硬件 SPI 读取 ISO14443A NFC 卡片 UID。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKRotaryEncoder.h"
   ],
   "sentence": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKQtrLine.h"
   ],
   "sentence": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

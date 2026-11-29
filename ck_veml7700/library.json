@@ -13,5 +13,6 @@
     "CKVeml7700.h"
   ],
   "sentence": "基于 Adafruit VEML7700 官方库读取高精度环境照度（lx）与白光通道。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

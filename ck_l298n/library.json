@@ -13,5 +13,6 @@
     "CKL298n.h"
   ],
   "sentence": "基于 AndreaLombardo L298N 官方库控制直流有刷电机正转、反转、调速与刹车停止。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

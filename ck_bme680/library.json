@@ -13,5 +13,6 @@
     "CKBme680.h"
   ],
   "sentence": "基于 Adafruit BME680 官方库读取温度、湿度、气压与 VOC 气敏电阻。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKSgp30.h"
   ],
   "sentence": "基于 Adafruit SGP30 官方库读取 eCO2 等效二氧化碳与 TVOC 总挥发性有机物。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

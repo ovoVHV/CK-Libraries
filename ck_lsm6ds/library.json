@@ -13,5 +13,6 @@
     "CKLsm6ds.h"
   ],
   "sentence": "基于 Adafruit LSM6DS 官方库读取 LSM6DSOX/LSM6DS3 三轴加速度与陀螺仪。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

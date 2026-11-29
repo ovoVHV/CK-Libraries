@@ -13,5 +13,6 @@
     "CKAds1115.h"
   ],
   "sentence": "基于 Adafruit ADS1X15 官方库通过 I²C 读取 4 路 16 位高精度单端模拟电压。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

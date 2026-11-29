@@ -13,5 +13,6 @@
     "CKVl53l1x.h"
   ],
   "sentence": "基于 Pololu VL53L1X 官方库读取 4m 长距激光飞行时间测距。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

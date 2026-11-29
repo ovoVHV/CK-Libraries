@@ -13,5 +13,6 @@
     "CKTmcStepper.h"
   ],
   "sentence": "基于 teemuatlut/TMCStepper 官方库通过单线 UART 动态配置 TMC2209 电流、细分与无脉冲巡航。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

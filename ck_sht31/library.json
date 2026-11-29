@@ -13,5 +13,6 @@
     "CKSht31.h"
   ],
   "sentence": "基于 Adafruit SHT31 官方库读取高精度温度与相对湿度，支持片上加热除湿。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

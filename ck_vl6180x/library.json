@@ -13,5 +13,6 @@
     "CKVl6180x.h"
   ],
   "sentence": "基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

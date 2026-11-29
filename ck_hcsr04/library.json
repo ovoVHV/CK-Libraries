@@ -13,5 +13,6 @@
     "CKHcsr04.h"
   ],
   "sentence": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

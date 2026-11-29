@@ -13,5 +13,6 @@
     "CKCytronMd.h"
   ],
   "sentence": "基于 Cytron Motor Drivers 官方库控制 Cytron MD10C/MD13S/MDD10A 等 PWM+DIR 大电流驱动器。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKBmp280.h"
   ],
   "sentence": "基于 Adafruit BMP280 官方库读取温度、大气压强与估算海拔。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

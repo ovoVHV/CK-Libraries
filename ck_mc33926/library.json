@@ -13,5 +13,6 @@
     "CKMc33926.h"
   ],
   "sentence": "基于 Pololu DualMC33926MotorShield 官方库控制两路有刷电机并检测过流/故障状态。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKBno055.h"
   ],
   "sentence": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

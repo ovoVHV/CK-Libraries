@@ -13,5 +13,6 @@
     "CKIna219.h"
   ],
   "sentence": "基于 Adafruit INA219 官方库高侧监测直流总线电压（V）、电流（mA）与功率（mW）。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

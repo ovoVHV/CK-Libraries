@@ -13,5 +13,6 @@
     "CKDs18b20.h"
   ],
   "sentence": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

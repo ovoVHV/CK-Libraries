@@ -13,5 +13,6 @@
     "CKLtr390.h"
   ],
   "sentence": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

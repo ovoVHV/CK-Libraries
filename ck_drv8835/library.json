@@ -13,5 +13,6 @@
     "CKDrv8835.h"
   ],
   "sentence": "基于 Pololu DRV8835MotorShield 官方库同时控制 M1/M2 两路低压大电流直流电机。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

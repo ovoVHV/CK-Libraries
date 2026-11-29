@@ -13,5 +13,6 @@
     "CKAs7341.h"
   ],
   "sentence": "基于 Adafruit AS7341 官方库读取多波段可见光谱、Clear 与近红外 NIR 通道。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

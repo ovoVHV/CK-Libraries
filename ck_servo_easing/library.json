@@ -13,5 +13,6 @@
     "CKServoEasing.h"
   ],
   "sentence": "基于 ServoEasing 官方库为舵机提供三次方加减速平滑插值运动（同时兼容 AVR 与 ESP32-S3）。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

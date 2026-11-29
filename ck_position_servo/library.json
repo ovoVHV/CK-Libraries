@@ -12,5 +12,6 @@
     "CKPositionServo.h"
   ],
   "sentence": "基于 Arduino 官方 Servo 库在 AVR 主控上控制 0~180° 位置舵机（ESP32 请选用 ESP32 舵机或 ServoEasing 库）。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

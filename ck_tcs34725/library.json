@@ -13,5 +13,6 @@
     "CKTcs34725.h"
   ],
   "sentence": "基于 Adafruit TCS34725 官方库读取 R/G/B/Clear 四通道颜色与色温。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

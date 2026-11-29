@@ -13,5 +13,6 @@
     "CKIna260.h"
   ],
   "sentence": "基于 Adafruit INA260 官方库读取内置 2mΩ 分流电阻的直流电压（mV）、电流与功率。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

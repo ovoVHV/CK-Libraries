@@ -13,5 +13,6 @@
     "CKStepper4Wire.h"
   ],
   "sentence": "基于 Arduino 官方 Stepper 库控制 28BYJ-48 / 四线步进电机转速与步数。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKRc522.h"
   ],
   "sentence": "基于 MFRC522 官方库读取 13.56MHz MIFARE 射频卡 UID。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

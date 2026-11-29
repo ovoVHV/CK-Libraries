@@ -13,5 +13,6 @@
     "CKI2cRelay.h"
   ],
   "sentence": "基于 Seeed Multi Channel Relay 官方库通过 I²C 开关控制最多 8 路继电器触点输出。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKScd4x.h"
   ],
   "sentence": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

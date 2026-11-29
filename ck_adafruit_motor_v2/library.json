@@ -13,5 +13,6 @@
     "CKAdafruitMotorV2.h"
   ],
   "sentence": "基于 Adafruit Motor Shield V2 官方库通过 I²C 同时控制最多 4 路直流电机。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKSgp40.h"
   ],
   "sentence": "基于 Adafruit SGP40 官方库输出 VOC 空气质量指数与原始 MOX 信号。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKCcs811.h"
   ],
   "sentence": "基于 Adafruit CCS811 官方库读取 eCO2 与 TVOC 空气质量指标。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

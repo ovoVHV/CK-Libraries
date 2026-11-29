@@ -13,5 +13,6 @@
     "CKGpsNmea.h"
   ],
   "sentence": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

@@ -13,5 +13,6 @@
     "CKVnh5019.h"
   ],
   "sentence": "基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

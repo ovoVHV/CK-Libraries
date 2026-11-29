@@ -13,5 +13,6 @@
     "CKMax3010x.h"
   ],
   "sentence": "基于 SparkFun MAX3010x 官方库读取红光与红外光反射强度（用于心率/血氧与颗粒检测）。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

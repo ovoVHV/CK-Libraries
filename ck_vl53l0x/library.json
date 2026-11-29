@@ -13,5 +13,6 @@
     "CKVl53l0x.h"
   ],
   "sentence": "基于 Pololu VL53L0X 官方库读取 2m 量程激光飞行时间测距。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

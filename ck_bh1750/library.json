@@ -13,5 +13,6 @@
     "CKBh1750.h"
   ],
   "sentence": "基于 claws/BH1750 官方库读取环境光照强度（lx）。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

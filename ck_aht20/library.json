@@ -13,5 +13,6 @@
     "CKAht20.h"
   ],
   "sentence": "基于 Adafruit AHTX0 官方库读取 AHT10/AHT20/AHT21 温湿度。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

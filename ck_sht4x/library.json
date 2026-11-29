@@ -13,5 +13,6 @@
     "CKSht4x.h"
   ],
   "sentence": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

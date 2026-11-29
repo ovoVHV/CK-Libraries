@@ -13,5 +13,6 @@
     "CKApds9960.h"
   ],
   "sentence": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

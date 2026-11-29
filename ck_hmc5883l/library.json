@@ -13,5 +13,6 @@
     "CKHmc5883l.h"
   ],
   "sentence": "基于 Adafruit HMC5883 Unified 官方库读取三轴磁场强度（µT）与航向角。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

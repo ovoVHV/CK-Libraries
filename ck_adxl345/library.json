@@ -13,5 +13,6 @@
     "CKAdxl345.h"
   ],
   "sentence": "基于 Adafruit ADXL345 官方库读取三轴加速度（m/s²）。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

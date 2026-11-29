@@ -13,5 +13,6 @@
     "CKScd30.h"
   ],
   "sentence": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

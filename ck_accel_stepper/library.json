@@ -13,5 +13,6 @@
     "CKAccelStepper.h"
   ],
   "sentence": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

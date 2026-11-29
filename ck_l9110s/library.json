@@ -13,5 +13,6 @@
     "CKL9110s.h"
   ],
   "sentence": "基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

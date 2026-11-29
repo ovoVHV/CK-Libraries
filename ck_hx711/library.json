@@ -13,5 +13,6 @@
     "CKHx711.h"
   ],
   "sentence": "基于 bodge HX711 官方库读取 24 位桥式称重传感器重量并支持去皮清零。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

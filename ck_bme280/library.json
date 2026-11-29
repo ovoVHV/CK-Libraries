@@ -13,5 +13,6 @@
     "CKBme280.h"
   ],
   "sentence": "基于 Bosch BME280 官方 Adafruit 驱动读取温度、相对湿度、气压和估算海拔。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

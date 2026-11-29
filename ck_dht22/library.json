@@ -13,5 +13,6 @@
     "CKDht22.h"
   ],
   "sentence": "基于 Adafruit 官方 DHT sensor library 读取 DHT22 温度、湿度与体感热指数。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

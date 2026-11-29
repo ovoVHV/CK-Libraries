@@ -13,5 +13,6 @@
     "CKMlx90614.h"
   ],
   "sentence": "基于 Adafruit MLX90614 官方库非接触读取目标表面温度与环境温度。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

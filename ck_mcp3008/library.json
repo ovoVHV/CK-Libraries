@@ -13,5 +13,6 @@
     "CKMcp3008.h"
   ],
   "sentence": "基于 Adafruit MCP3008 官方库通过硬件 SPI 读取 8 通道 10 位模拟输入。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

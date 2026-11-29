@@ -13,5 +13,6 @@
     "CKPca9685Pwm.h"
   ],
   "sentence": "基于 Adafruit PWM Servo Driver 官方库通过 I²C 控制 16 路 12 位 PWM 或舵机角度。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

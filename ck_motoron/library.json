@@ -13,5 +13,6 @@
     "CKMotoron.h"
   ],
   "sentence": "基于 Pololu Motoron 官方库通过 I²C 控制多路有刷直流电机加速度与速度。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

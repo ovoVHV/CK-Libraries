@@ -13,5 +13,6 @@
     "CKTicStepper.h"
   ],
   "sentence": "基于 Pololu Tic 官方库通过 I²C 下发步进电机目标位置、速度控制及通信看门狗喂狗指令。",
-  "category": "Actuators"
+  "category": "Actuators",
+  "icon": "assets/icon.png"
 }

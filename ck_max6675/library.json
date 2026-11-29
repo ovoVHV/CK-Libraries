@@ -13,5 +13,6 @@
     "CKMax6675.h"
   ],
   "sentence": "基于 Adafruit MAX6675 官方库读取 K 型热电偶高温测量值（0~1024℃）。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

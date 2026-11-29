@@ -13,5 +13,6 @@
     "CKQmc5883l.h"
   ],
   "sentence": "基于 QMC5883LCompass 官方库读取国产 GY-271 磁力计三轴读数与方位角。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }

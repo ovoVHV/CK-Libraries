@@ -13,5 +13,6 @@
     "CKAs5600.h"
   ],
   "sentence": "基于 RobTillaart AS5600 官方库读取 12 位绝对角度、转速及径向磁铁状态。",
-  "category": "Sensors"
+  "category": "Sensors",
+  "icon": "assets/icon.png"
 }
