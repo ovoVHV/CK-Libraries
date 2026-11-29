@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_max31865-config",
+  "input": "WIRES",
+  "invalid": 5,
+  "repair": 3,
+  "errorCode": "CK_MAX31865_WIRES"
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "category",
+  "name": "LIS3DH 三轴加速度",
+  "colour": "#6974AB",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_lis3dh_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 24
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_lis3dh_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_lis3dh_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_lis3dh_ax"
+    },
+    {
+      "kind": "block",
+      "type": "ck_lis3dh_ay"
+    },
+    {
+      "kind": "block",
+      "type": "ck_lis3dh_az"
+    }
+  ]
+}

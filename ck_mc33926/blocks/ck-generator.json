@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_mc33926_begin",
+      "kind": "statement",
+      "includes": {
+        "CKMc33926.h": "#include <CKMc33926.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MC33926_CHANNEL: use channel 1..2\");\nCKMc33926::begin<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_mc33926_speeds",
+      "kind": "statement",
+      "includes": {
+        "CKMc33926.h": "#include <CKMc33926.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MC33926_CHANNEL: use channel 1..2\");\nCKMc33926::setSpeeds<({{value:CHANNEL}})>({{value:S1}}, {{value:S2}});\n"
+    },
+    {
+      "type": "ck_mc33926_cur",
+      "kind": "expression",
+      "includes": {
+        "CKMc33926.h": "#include <CKMc33926.h>"
+      },
+      "template": "CKMc33926::currentMa<({{value:CHANNEL}})>({{value:M}})"
+    },
+    {
+      "type": "ck_mc33926_fault",
+      "kind": "expression",
+      "includes": {
+        "CKMc33926.h": "#include <CKMc33926.h>"
+      },
+      "template": "CKMc33926::hasFault<({{value:CHANNEL}})>()"
+    }
+  ]
+}

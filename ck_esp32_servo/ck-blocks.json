@@ -1,0 +1,564 @@
+{
+  "schema_version": 2,
+  "id": "ck_esp32_servo",
+  "display_name": "ESP32 LEDC 舵机",
+  "description": "基于 ESP32Servo 官方库使用 ESP32 硬件 LEDC 外设驱动标准 50Hz 舵机与电调。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "esp32"
+    ],
+    "boards": [
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_esp32_servo_begin",
+      "display_name": "绑定 ESP32 舵机 通道 %1 引脚 %2",
+      "description": "分配 LEDC 通道并初始化 50Hz 舵机输出。",
+      "category": "ESP32 LEDC 舵机",
+      "kind": "statement",
+      "keywords": [
+        "ESP32 LEDC 舵机",
+        "ck_esp32_servo",
+        "舵机",
+        "ESP32Servo",
+        "LEDC",
+        "PWM"
+      ],
+      "semantics": {
+        "purpose": "分配 LEDC 通道并初始化 50Hz 舵机输出。",
+        "behavior": "分配 LEDC 通道并初始化 50Hz 舵机输出。",
+        "concepts": [
+          "ESP32 LEDC 舵机"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "PIN",
+          "kind": "value",
+          "description": "ESP32 GPIO 信号引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 13
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKEsp32Servo",
+          "version": "1.0.0",
+          "headers": [
+            "CKEsp32Servo.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKEsp32Servo/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "ESP32Servo",
+          "version": "3.2.1",
+          "headers": [
+            "ESP32Servo.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/ESP32Servo-3.2.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "pin",
+            "description": "ESP32 舵机 PWM 引脚",
+            "source": {
+              "kind": "input",
+              "name": "PIN"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "pwm-output",
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "pin",
+              "resource": {
+                "kind": "input",
+                "name": "PIN",
+                "valueType": "id"
+              },
+              "role": "pwm-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "占用 1 路 ESP32 GPIO 输出与板载 LEDC PWM 通道。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKEsp32Servo.h>"
+          },
+          {
+            "section": "statement",
+            "description": "分配 LEDC 通道并初始化 50Hz 舵机输出。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ESP32_SERVO_CHANNEL: use channel 1..2\");\nCKEsp32Servo::attach<({{value:CHANNEL}})>({{value:PIN}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用硬件 LEDC 定时器；大电流舵机须外部供电并与 ESP32-S3 共地。通道号须为 1 或 2。",
+          "message": "使用硬件 LEDC 定时器；大电流舵机须外部供电并与 ESP32-S3 共地。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 ESP32Servo 官方库使用 ESP32 硬件 LEDC 外设驱动标准 50Hz 舵机与电调。",
+          "expected_behavior": "ESP32-S3 驱动舵机周期往返转动 30° 与 150°。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ESP32_SERVO_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_esp32_servo_write",
+      "display_name": "ESP32 舵机角度 通道 %1 角度 %2 °",
+      "description": "设置舵机目标角度。",
+      "category": "ESP32 LEDC 舵机",
+      "kind": "statement",
+      "keywords": [
+        "ESP32 LEDC 舵机",
+        "ck_esp32_servo",
+        "舵机",
+        "ESP32Servo",
+        "LEDC",
+        "PWM"
+      ],
+      "semantics": {
+        "purpose": "设置舵机目标角度。",
+        "behavior": "设置舵机目标角度。",
+        "concepts": [
+          "ESP32 LEDC 舵机"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "ANGLE",
+          "kind": "value",
+          "description": "目标角度 0~180°。",
+          "check": "Number",
+          "required": true,
+          "default": 90
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKEsp32Servo",
+          "version": "1.0.0",
+          "headers": [
+            "CKEsp32Servo.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKEsp32Servo/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "ESP32Servo",
+          "version": "3.2.1",
+          "headers": [
+            "ESP32Servo.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/ESP32Servo-3.2.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "占用 1 路 ESP32 GPIO 输出与板载 LEDC PWM 通道。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKEsp32Servo.h>"
+          },
+          {
+            "section": "statement",
+            "description": "设置舵机目标角度。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ESP32_SERVO_CHANNEL: use channel 1..2\");\nCKEsp32Servo::writeAngle<({{value:CHANNEL}})>({{value:ANGLE}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用硬件 LEDC 定时器；大电流舵机须外部供电并与 ESP32-S3 共地。通道号须为 1 或 2。",
+          "message": "使用硬件 LEDC 定时器；大电流舵机须外部供电并与 ESP32-S3 共地。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 ESP32Servo 官方库使用 ESP32 硬件 LEDC 外设驱动标准 50Hz 舵机与电调。",
+          "expected_behavior": "ESP32-S3 驱动舵机周期往返转动 30° 与 150°。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ESP32_SERVO_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_esp32_servo_write_us",
+      "display_name": "ESP32 舵机脉宽(µs) 通道 %1 脉宽 %2",
+      "description": "直接输出微秒脉宽控制舵机/电调。",
+      "category": "ESP32 LEDC 舵机",
+      "kind": "statement",
+      "keywords": [
+        "ESP32 LEDC 舵机",
+        "ck_esp32_servo",
+        "舵机",
+        "ESP32Servo",
+        "LEDC",
+        "PWM"
+      ],
+      "semantics": {
+        "purpose": "直接输出微秒脉宽控制舵机/电调。",
+        "behavior": "直接输出微秒脉宽控制舵机/电调。",
+        "concepts": [
+          "ESP32 LEDC 舵机"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "US",
+          "kind": "value",
+          "description": "脉宽微秒值，典型 500~2500。",
+          "check": "Number",
+          "required": true,
+          "default": 1500
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKEsp32Servo",
+          "version": "1.0.0",
+          "headers": [
+            "CKEsp32Servo.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKEsp32Servo/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "ESP32Servo",
+          "version": "3.2.1",
+          "headers": [
+            "ESP32Servo.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/ESP32Servo-3.2.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "占用 1 路 ESP32 GPIO 输出与板载 LEDC PWM 通道。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKEsp32Servo.h>"
+          },
+          {
+            "section": "statement",
+            "description": "直接输出微秒脉宽控制舵机/电调。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ESP32_SERVO_CHANNEL: use channel 1..2\");\nCKEsp32Servo::writeUs<({{value:CHANNEL}})>({{value:US}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用硬件 LEDC 定时器；大电流舵机须外部供电并与 ESP32-S3 共地。通道号须为 1 或 2。",
+          "message": "使用硬件 LEDC 定时器；大电流舵机须外部供电并与 ESP32-S3 共地。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 ESP32Servo 官方库使用 ESP32 硬件 LEDC 外设驱动标准 50Hz 舵机与电调。",
+          "expected_behavior": "ESP32-S3 驱动舵机周期往返转动 30° 与 150°。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ESP32_SERVO_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_esp32_servo_read",
+      "display_name": "ESP32 舵机当前角度 通道 %1",
+      "description": "读取当前角度值。",
+      "category": "ESP32 LEDC 舵机",
+      "kind": "value",
+      "keywords": [
+        "ESP32 LEDC 舵机",
+        "ck_esp32_servo",
+        "舵机",
+        "ESP32Servo",
+        "LEDC",
+        "PWM"
+      ],
+      "semantics": {
+        "purpose": "读取当前角度值。",
+        "behavior": "读取当前角度值。",
+        "concepts": [
+          "ESP32 LEDC 舵机"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取当前角度值。",
+        "unit": "deg"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKEsp32Servo",
+          "version": "1.0.0",
+          "headers": [
+            "CKEsp32Servo.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKEsp32Servo/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "ESP32Servo",
+          "version": "3.2.1",
+          "headers": [
+            "ESP32Servo.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/ESP32Servo-3.2.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "占用 1 路 ESP32 GPIO 输出与板载 LEDC PWM 通道。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKEsp32Servo.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取当前角度值。",
+            "template": "CKEsp32Servo::readAngle<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用硬件 LEDC 定时器；大电流舵机须外部供电并与 ESP32-S3 共地。通道号须为 1 或 2。",
+          "message": "使用硬件 LEDC 定时器；大电流舵机须外部供电并与 ESP32-S3 共地。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 ESP32Servo 官方库使用 ESP32 硬件 LEDC 外设驱动标准 50Hz 舵机与电调。",
+          "expected_behavior": "ESP32-S3 驱动舵机周期往返转动 30° 与 150°。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

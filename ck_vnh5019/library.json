@@ -1,0 +1,17 @@
+{
+  "id": "ck_vnh5019",
+  "name": "VNH5019 大功率电机扩展板",
+  "description": "基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKVnh5019.h"
+  ],
+  "sentence": "基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。",
+  "category": "Actuators"
+}

@@ -1,0 +1,910 @@
+{
+  "schema_version": 2,
+  "id": "ck_adxl345",
+  "display_name": "ADXL345 三轴加速度",
+  "description": "基于 Adafruit ADXL345 官方库读取三轴加速度（m/s²）。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_adxl345_begin",
+      "display_name": "初始化 ADXL345 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 83。",
+      "category": "ADXL345 三轴加速度",
+      "kind": "statement",
+      "keywords": [
+        "ADXL345 三轴加速度",
+        "ck_adxl345",
+        "ADXL345",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 83。",
+        "behavior": "7 位 I²C 地址整数常量，默认 83。",
+        "concepts": [
+          "ADXL345 三轴加速度"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 83。",
+          "check": "Number",
+          "required": true,
+          "default": 83
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAdxl345",
+          "version": "1.0.0",
+          "headers": [
+            "CKAdxl345.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAdxl345/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADXL345",
+          "version": "1.3.4",
+          "headers": [
+            "Adafruit_ADXL345_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADXL345-1.3.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAdxl345.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 83。",
+            "template": "static_assert(({{value:ADDR}}) == 83 || ({{value:ADDR}}) == 29, \"CK_ADXL345_ADDRESS: invalid I2C address\");\nCKAdxl345::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。",
+          "message": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADXL345 官方库读取三轴加速度（m/s²）。",
+          "expected_behavior": "串口 9600 定期打印 ADXL345 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ADXL345_ADDRESS",
+          "severity": "error",
+          "message": "ADXL345 I²C 地址须为 83 (0x53) 或 29 (0x1D)。",
+          "cause": "ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。",
+          "recovery": "将地址改回 83 或 29。"
+        }
+      ]
+    },
+    {
+      "type": "ck_adxl345_sample",
+      "display_name": "ADXL345 更新采样",
+      "description": "读取最新三轴加速度。",
+      "category": "ADXL345 三轴加速度",
+      "kind": "statement",
+      "keywords": [
+        "ADXL345 三轴加速度",
+        "ck_adxl345",
+        "ADXL345",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取最新三轴加速度。",
+        "behavior": "读取最新三轴加速度。",
+        "concepts": [
+          "ADXL345 三轴加速度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAdxl345",
+          "version": "1.0.0",
+          "headers": [
+            "CKAdxl345.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAdxl345/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADXL345",
+          "version": "1.3.4",
+          "headers": [
+            "Adafruit_ADXL345_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADXL345-1.3.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAdxl345.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取最新三轴加速度。",
+            "template": "CKAdxl345::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。",
+          "message": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADXL345 官方库读取三轴加速度（m/s²）。",
+          "expected_behavior": "串口 9600 定期打印 ADXL345 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_adxl345_ready",
+      "display_name": "ADXL345 就绪？",
+      "description": "采样成功返回真。",
+      "category": "ADXL345 三轴加速度",
+      "kind": "value",
+      "keywords": [
+        "ADXL345 三轴加速度",
+        "ck_adxl345",
+        "ADXL345",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "采样成功返回真。",
+        "behavior": "采样成功返回真。",
+        "concepts": [
+          "ADXL345 三轴加速度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "采样成功返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAdxl345",
+          "version": "1.0.0",
+          "headers": [
+            "CKAdxl345.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAdxl345/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADXL345",
+          "version": "1.3.4",
+          "headers": [
+            "Adafruit_ADXL345_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADXL345-1.3.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAdxl345.h>"
+          },
+          {
+            "section": "expression",
+            "description": "采样成功返回真。",
+            "template": "CKAdxl345::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。",
+          "message": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADXL345 官方库读取三轴加速度（m/s²）。",
+          "expected_behavior": "串口 9600 定期打印 ADXL345 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_adxl345_ax",
+      "display_name": "ADXL345 加速度 X (m/s²)",
+      "description": "X 轴加速度。",
+      "category": "ADXL345 三轴加速度",
+      "kind": "value",
+      "keywords": [
+        "ADXL345 三轴加速度",
+        "ck_adxl345",
+        "ADXL345",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "X 轴加速度。",
+        "behavior": "X 轴加速度。",
+        "concepts": [
+          "ADXL345 三轴加速度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "X 轴加速度。",
+        "unit": "m/s2"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAdxl345",
+          "version": "1.0.0",
+          "headers": [
+            "CKAdxl345.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAdxl345/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADXL345",
+          "version": "1.3.4",
+          "headers": [
+            "Adafruit_ADXL345_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADXL345-1.3.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAdxl345.h>"
+          },
+          {
+            "section": "expression",
+            "description": "X 轴加速度。",
+            "template": "CKAdxl345::accelX()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。",
+          "message": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADXL345 官方库读取三轴加速度（m/s²）。",
+          "expected_behavior": "串口 9600 定期打印 ADXL345 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_adxl345_ay",
+      "display_name": "ADXL345 加速度 Y (m/s²)",
+      "description": "Y 轴加速度。",
+      "category": "ADXL345 三轴加速度",
+      "kind": "value",
+      "keywords": [
+        "ADXL345 三轴加速度",
+        "ck_adxl345",
+        "ADXL345",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "Y 轴加速度。",
+        "behavior": "Y 轴加速度。",
+        "concepts": [
+          "ADXL345 三轴加速度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "Y 轴加速度。",
+        "unit": "m/s2"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAdxl345",
+          "version": "1.0.0",
+          "headers": [
+            "CKAdxl345.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAdxl345/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADXL345",
+          "version": "1.3.4",
+          "headers": [
+            "Adafruit_ADXL345_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADXL345-1.3.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAdxl345.h>"
+          },
+          {
+            "section": "expression",
+            "description": "Y 轴加速度。",
+            "template": "CKAdxl345::accelY()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。",
+          "message": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADXL345 官方库读取三轴加速度（m/s²）。",
+          "expected_behavior": "串口 9600 定期打印 ADXL345 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_adxl345_az",
+      "display_name": "ADXL345 加速度 Z (m/s²)",
+      "description": "Z 轴加速度。",
+      "category": "ADXL345 三轴加速度",
+      "kind": "value",
+      "keywords": [
+        "ADXL345 三轴加速度",
+        "ck_adxl345",
+        "ADXL345",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "Z 轴加速度。",
+        "behavior": "Z 轴加速度。",
+        "concepts": [
+          "ADXL345 三轴加速度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "Z 轴加速度。",
+        "unit": "m/s2"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAdxl345",
+          "version": "1.0.0",
+          "headers": [
+            "CKAdxl345.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAdxl345/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADXL345",
+          "version": "1.3.4",
+          "headers": [
+            "Adafruit_ADXL345_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADXL345-1.3.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAdxl345.h>"
+          },
+          {
+            "section": "expression",
+            "description": "Z 轴加速度。",
+            "template": "CKAdxl345::accelZ()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。",
+          "message": "上电后先初始化再采样。ADI ADXL345 由 ALT ADDRESS 引脚选择 0x53 (低电平) 或 0x1D (高电平)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADXL345 官方库读取三轴加速度（m/s²）。",
+          "expected_behavior": "串口 9600 定期打印 ADXL345 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

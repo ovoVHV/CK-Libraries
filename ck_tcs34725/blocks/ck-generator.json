@@ -1,0 +1,62 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_tcs34725_begin",
+      "kind": "statement",
+      "includes": {
+        "CKTcs34725.h": "#include <CKTcs34725.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 41, \"CK_TCS34725_ADDRESS: invalid I2C address\");\nCKTcs34725::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_tcs34725_sample",
+      "kind": "statement",
+      "includes": {
+        "CKTcs34725.h": "#include <CKTcs34725.h>"
+      },
+      "template": "CKTcs34725::sample();\n"
+    },
+    {
+      "type": "ck_tcs34725_ready",
+      "kind": "expression",
+      "includes": {
+        "CKTcs34725.h": "#include <CKTcs34725.h>"
+      },
+      "template": "CKTcs34725::ready()"
+    },
+    {
+      "type": "ck_tcs34725_red",
+      "kind": "expression",
+      "includes": {
+        "CKTcs34725.h": "#include <CKTcs34725.h>"
+      },
+      "template": "CKTcs34725::red()"
+    },
+    {
+      "type": "ck_tcs34725_green",
+      "kind": "expression",
+      "includes": {
+        "CKTcs34725.h": "#include <CKTcs34725.h>"
+      },
+      "template": "CKTcs34725::green()"
+    },
+    {
+      "type": "ck_tcs34725_blue",
+      "kind": "expression",
+      "includes": {
+        "CKTcs34725.h": "#include <CKTcs34725.h>"
+      },
+      "template": "CKTcs34725::blue()"
+    },
+    {
+      "type": "ck_tcs34725_ct",
+      "kind": "expression",
+      "includes": {
+        "CKTcs34725.h": "#include <CKTcs34725.h>"
+      },
+      "template": "CKTcs34725::colorTemp()"
+    }
+  ]
+}

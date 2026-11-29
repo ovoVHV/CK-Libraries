@@ -1,0 +1,468 @@
+{
+  "schema_version": 2,
+  "id": "ck_tmc_stepper",
+  "display_name": "TMC2209 静音步进 (UART)",
+  "description": "基于 teemuatlut/TMCStepper 官方库通过单线 UART 动态配置 TMC2209 电流、细分与无脉冲巡航。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_tmc_stepper_begin",
+      "display_name": "初始化 TMC2209 地址(0~3) %1 RX %2 TX %3 电流(mA) %4 细分 %5",
+      "description": "通过 UART 初始化 TMC2209 驱动参数。",
+      "category": "TMC2209 静音步进 (UART)",
+      "kind": "statement",
+      "keywords": [
+        "TMC2209 静音步进 (UART)",
+        "ck_tmc_stepper",
+        "TMC2209",
+        "静音步进",
+        "TMCStepper",
+        "UART"
+      ],
+      "semantics": {
+        "purpose": "通过 UART 初始化 TMC2209 驱动参数。",
+        "behavior": "通过 UART 初始化 TMC2209 驱动参数。",
+        "concepts": [
+          "TMC2209 静音步进 (UART)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "UART 从站地址 0~3。",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "RX",
+          "kind": "value",
+          "description": "接收引脚 RX。",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        },
+        {
+          "name": "TX",
+          "kind": "value",
+          "description": "发送引脚 TX。",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        },
+        {
+          "name": "MA",
+          "kind": "value",
+          "description": "RMS 运行电流 (mA)。",
+          "check": "Number",
+          "required": true,
+          "default": 600
+        },
+        {
+          "name": "MS",
+          "kind": "value",
+          "description": "微步细分，常见 16。",
+          "check": "Number",
+          "required": true,
+          "default": 16
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKTmcStepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKTmcStepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKTmcStepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TMCStepper",
+          "version": "0.7.3",
+          "headers": [
+            "TMCStepper.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/TMCStepper-0.7.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "rx",
+            "description": "TMC2209 UART 控制引脚 (RX)",
+            "source": {
+              "kind": "input",
+              "name": "RX"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "tx",
+            "description": "TMC2209 UART 控制引脚 (TX)",
+            "source": {
+              "kind": "input",
+              "name": "TX"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "rx",
+              "resource": {
+                "kind": "input",
+                "name": "RX",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            },
+            {
+              "id": "tx",
+              "resource": {
+                "kind": "input",
+                "name": "TX",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "占用 RX 与 TX 两个数字引脚连接 TMC2209 PDN_UART。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKTmcStepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "通过 UART 初始化 TMC2209 驱动参数。",
+            "template": "static_assert(({{value:ADDR}}) >= 0 && ({{value:ADDR}}) <= 3, \"CK_TMC2209_ADDR: use 0..3\");\nCKTmcStepper::begin({{value:ADDR}}, {{value:RX}}, {{value:TX}}, {{value:MA}}, {{value:MS}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须给 VMOT 供 12~24V 电源；串口 TX 接模块 PDN_UART 时建议串 1kΩ 电阻。",
+          "message": "须给 VMOT 供 12~24V 电源；串口 TX 接模块 PDN_UART 时建议串 1kΩ 电阻。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 teemuatlut/TMCStepper 官方库通过单线 UART 动态配置 TMC2209 电流、细分与无脉冲巡航。",
+          "expected_behavior": "TMC2209 以设定的电流和细分运行并周期变速。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_TMC2209_ADDR",
+          "severity": "error",
+          "message": "TMC2209 UART 节点地址须在 0~3 之间。",
+          "cause": "TMC2209 芯片通过 MS1/MS2 引脚仅可配置 0~3 四个串口地址。",
+          "recovery": "将节点地址改回 0~3（单驱默认 0）。"
+        }
+      ]
+    },
+    {
+      "type": "ck_tmc_stepper_vel",
+      "display_name": "TMC2209 设置串口恒速 VACTUAL %1",
+      "description": "无需 STEP 脉冲直接串口驱动电机匀速旋转。",
+      "category": "TMC2209 静音步进 (UART)",
+      "kind": "statement",
+      "keywords": [
+        "TMC2209 静音步进 (UART)",
+        "ck_tmc_stepper",
+        "TMC2209",
+        "静音步进",
+        "TMCStepper",
+        "UART"
+      ],
+      "semantics": {
+        "purpose": "无需 STEP 脉冲直接串口驱动电机匀速旋转。",
+        "behavior": "无需 STEP 脉冲直接串口驱动电机匀速旋转。",
+        "concepts": [
+          "TMC2209 静音步进 (UART)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "VEL",
+          "kind": "value",
+          "description": "内部脉冲速度，0 停止，正负控制方向。",
+          "check": "Number",
+          "required": true,
+          "default": 20000
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKTmcStepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKTmcStepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKTmcStepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TMCStepper",
+          "version": "0.7.3",
+          "headers": [
+            "TMCStepper.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/TMCStepper-0.7.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "占用 RX 与 TX 两个数字引脚连接 TMC2209 PDN_UART。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKTmcStepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "无需 STEP 脉冲直接串口驱动电机匀速旋转。",
+            "template": "CKTmcStepper::setVelocity({{value:VEL}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须给 VMOT 供 12~24V 电源；串口 TX 接模块 PDN_UART 时建议串 1kΩ 电阻。",
+          "message": "须给 VMOT 供 12~24V 电源；串口 TX 接模块 PDN_UART 时建议串 1kΩ 电阻。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 teemuatlut/TMCStepper 官方库通过单线 UART 动态配置 TMC2209 电流、细分与无脉冲巡航。",
+          "expected_behavior": "TMC2209 以设定的电流和细分运行并周期变速。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_tmc_stepper_cur",
+      "display_name": "TMC2209 调整电流 (mA) %1",
+      "description": "动态修改驱动器输出电流。",
+      "category": "TMC2209 静音步进 (UART)",
+      "kind": "statement",
+      "keywords": [
+        "TMC2209 静音步进 (UART)",
+        "ck_tmc_stepper",
+        "TMC2209",
+        "静音步进",
+        "TMCStepper",
+        "UART"
+      ],
+      "semantics": {
+        "purpose": "动态修改驱动器输出电流。",
+        "behavior": "动态修改驱动器输出电流。",
+        "concepts": [
+          "TMC2209 静音步进 (UART)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "MA",
+          "kind": "value",
+          "description": "目标电流 (mA)。",
+          "check": "Number",
+          "required": true,
+          "default": 600
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKTmcStepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKTmcStepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKTmcStepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TMCStepper",
+          "version": "0.7.3",
+          "headers": [
+            "TMCStepper.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/TMCStepper-0.7.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "占用 RX 与 TX 两个数字引脚连接 TMC2209 PDN_UART。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKTmcStepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "动态修改驱动器输出电流。",
+            "template": "CKTmcStepper::setCurrent({{value:MA}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须给 VMOT 供 12~24V 电源；串口 TX 接模块 PDN_UART 时建议串 1kΩ 电阻。",
+          "message": "须给 VMOT 供 12~24V 电源；串口 TX 接模块 PDN_UART 时建议串 1kΩ 电阻。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 teemuatlut/TMCStepper 官方库通过单线 UART 动态配置 TMC2209 电流、细分与无脉冲巡航。",
+          "expected_behavior": "TMC2209 以设定的电流和细分运行并周期变速。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "type": "ck_mpr121_begin",
+    "message0": "初始化 MPR121 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#735796",
+    "tooltip": "7 位 I²C 地址整数常量，默认 90。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpr121_sample",
+    "message0": "MPR121 更新触摸状态",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#735796",
+    "tooltip": "读取 12 路电极当前触摸状态掩码。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpr121_ready",
+    "message0": "MPR121 就绪？",
+    "output": "Boolean",
+    "colour": "#735796",
+    "tooltip": "初始化成功返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpr121_touched",
+    "message0": "MPR121 电极(0~11) %1 被触摸？",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "PAD",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#735796",
+    "tooltip": "判断指定电极是否触发触摸。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpr121_mask",
+    "message0": "MPR121 触摸位掩码",
+    "output": "Number",
+    "colour": "#735796",
+    "tooltip": "返回 12 位电极组合状态整数。",
+    "helpUrl": ""
+  }
+]

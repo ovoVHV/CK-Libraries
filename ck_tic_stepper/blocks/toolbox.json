@@ -1,0 +1,57 @@
+{
+  "kind": "category",
+  "name": "Pololu Tic I2C 步进控制器",
+  "colour": "#3B6F8C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_tic_stepper_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 14
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_tic_stepper_target_pos",
+      "inputs": {
+        "POS": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1000
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_tic_stepper_target_vel",
+      "inputs": {
+        "VEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 2000000
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_tic_stepper_keepalive"
+    },
+    {
+      "kind": "block",
+      "type": "ck_tic_stepper_pos"
+    }
+  ]
+}

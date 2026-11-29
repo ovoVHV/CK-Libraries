@@ -1,0 +1,68 @@
+[
+  {
+    "type": "ck_vl53l0x_begin",
+    "message0": "初始化 VL53L0X 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#347A8C",
+    "tooltip": "初始化默认 I²C 总线上的 VL53L0X 测距传感器。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_vl53l0x_sample",
+    "message0": "VL53L0X 更新测距 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#347A8C",
+    "tooltip": "触发单次测距并更新结果。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_vl53l0x_ready",
+    "message0": "VL53L0X 测距有效？ 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#347A8C",
+    "tooltip": "测距未超时且有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_vl53l0x_distance",
+    "message0": "VL53L0X 距离 (mm) 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#347A8C",
+    "tooltip": "读取目标距离（毫米）。",
+    "helpUrl": ""
+  }
+]

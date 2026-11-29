@@ -1,0 +1,10 @@
+{
+  "format": "ck-project",
+  "schema_version": 1,
+  "migration_version": 1,
+  "name": "平顺缓动舵机 (ServoEasing) 演示",
+  "options": "{}",
+  "board": "arduino:avr:uno",
+  "board_package_id": "arduino:avr:uno",
+  "xml": "{\"blocks\":{\"languageVersion\":0,\"blocks\":[{\"type\":\"controls_setup_custom\",\"id\":\"ck_servo_easing-setup\",\"inputs\":{\"DO\":{\"block\":{\"type\":\"serial_setup\",\"id\":\"s\",\"inputs\":{\"BAUD\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":9600}}}},\"next\":{\"block\":{\"type\":\"ck_servo_easing_begin\",\"id\":\"ck_servo_easing-config\",\"inputs\":{\"CHANNEL\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}},\"PIN\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":9}}},\"START\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":90}}}},\"next\":{\"block\":{\"type\":\"ck_servo_easing_speed\",\"id\":\"ck_servo_easing-sp\",\"inputs\":{\"CHANNEL\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}},\"SPEED\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":60}}}}}}}}}}},\"x\":36,\"y\":38},{\"type\":\"controls_loop_custom\",\"id\":\"ck_servo_easing-loop\",\"inputs\":{\"DO\":{\"block\":{\"type\":\"ck_servo_easing_ease\",\"id\":\"ck_servo_easing-e1\",\"inputs\":{\"CHANNEL\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}},\"TARGET\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":30}}}},\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"d1\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":500}}}},\"next\":{\"block\":{\"type\":\"ck_servo_easing_ease\",\"id\":\"ck_servo_easing-e2\",\"inputs\":{\"CHANNEL\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}},\"TARGET\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":150}}}},\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"d2\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":500}}}}}}}}}}}}},\"x\":520,\"y\":38}]}}"
+}

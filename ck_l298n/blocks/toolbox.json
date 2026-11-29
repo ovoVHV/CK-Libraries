@@ -1,0 +1,81 @@
+{
+  "kind": "category",
+  "name": "L298N 直流电机驱动",
+  "colour": "#C7622C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_l298n_begin",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "ENA": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 5
+            }
+          }
+        },
+        "IN1": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 6
+            }
+          }
+        },
+        "IN2": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_l298n_drive",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "SPD": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 180
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_l298n_stop",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}

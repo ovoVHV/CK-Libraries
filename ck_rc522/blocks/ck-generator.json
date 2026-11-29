@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_rc522_begin",
+      "kind": "statement",
+      "includes": {
+        "CKRc522.h": "#include <CKRc522.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_RC522_CHANNEL: use channel 1..2\");\nCKRc522::begin<({{value:CHANNEL}})>({{value:CS}}, {{value:RST}});\n"
+    },
+    {
+      "type": "ck_rc522_scan",
+      "kind": "expression",
+      "includes": {
+        "CKRc522.h": "#include <CKRc522.h>"
+      },
+      "template": "CKRc522::scanCard<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_rc522_uid",
+      "kind": "expression",
+      "includes": {
+        "CKRc522.h": "#include <CKRc522.h>"
+      },
+      "template": "CKRc522::uidNumber<({{value:CHANNEL}})>()"
+    }
+  ]
+}

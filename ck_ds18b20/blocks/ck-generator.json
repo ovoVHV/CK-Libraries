@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_ds18b20_begin",
+      "kind": "statement",
+      "includes": {
+        "CKDs18b20.h": "#include <CKDs18b20.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DS18B20_CHANNEL: use channel 1..2\");\nCKDs18b20::begin<({{value:CHANNEL}})>({{value:PIN}});\n"
+    },
+    {
+      "type": "ck_ds18b20_sample",
+      "kind": "statement",
+      "includes": {
+        "CKDs18b20.h": "#include <CKDs18b20.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DS18B20_CHANNEL: use channel 1..2\");\nCKDs18b20::sample<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_ds18b20_ready",
+      "kind": "expression",
+      "includes": {
+        "CKDs18b20.h": "#include <CKDs18b20.h>"
+      },
+      "template": "CKDs18b20::ready<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_ds18b20_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKDs18b20.h": "#include <CKDs18b20.h>"
+      },
+      "template": "CKDs18b20::temperature<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_ds18b20_count",
+      "kind": "expression",
+      "includes": {
+        "CKDs18b20.h": "#include <CKDs18b20.h>"
+      },
+      "template": "CKDs18b20::deviceCount<({{value:CHANNEL}})>()"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_adxl345_begin",
+      "kind": "statement",
+      "includes": {
+        "CKAdxl345.h": "#include <CKAdxl345.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 83 || ({{value:ADDR}}) == 29, \"CK_ADXL345_ADDRESS: invalid I2C address\");\nCKAdxl345::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_adxl345_sample",
+      "kind": "statement",
+      "includes": {
+        "CKAdxl345.h": "#include <CKAdxl345.h>"
+      },
+      "template": "CKAdxl345::sample();\n"
+    },
+    {
+      "type": "ck_adxl345_ready",
+      "kind": "expression",
+      "includes": {
+        "CKAdxl345.h": "#include <CKAdxl345.h>"
+      },
+      "template": "CKAdxl345::ready()"
+    },
+    {
+      "type": "ck_adxl345_ax",
+      "kind": "expression",
+      "includes": {
+        "CKAdxl345.h": "#include <CKAdxl345.h>"
+      },
+      "template": "CKAdxl345::accelX()"
+    },
+    {
+      "type": "ck_adxl345_ay",
+      "kind": "expression",
+      "includes": {
+        "CKAdxl345.h": "#include <CKAdxl345.h>"
+      },
+      "template": "CKAdxl345::accelY()"
+    },
+    {
+      "type": "ck_adxl345_az",
+      "kind": "expression",
+      "includes": {
+        "CKAdxl345.h": "#include <CKAdxl345.h>"
+      },
+      "template": "CKAdxl345::accelZ()"
+    }
+  ]
+}

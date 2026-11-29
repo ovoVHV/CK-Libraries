@@ -1,0 +1,52 @@
+[
+  {
+    "type": "ck_ltr390_begin",
+    "message0": "初始化 LTR390 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#6C4FA1",
+    "tooltip": "7 位 I²C 地址整数常量，默认 83。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ltr390_sample",
+    "message0": "LTR390 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#6C4FA1",
+    "tooltip": "读取 UV 与环境光原始数据。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ltr390_ready",
+    "message0": "LTR390 就绪？",
+    "output": "Boolean",
+    "colour": "#6C4FA1",
+    "tooltip": "采样就绪返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ltr390_uv",
+    "message0": "LTR390 UV 原始值",
+    "output": "Number",
+    "colour": "#6C4FA1",
+    "tooltip": "读取紫外线通道数据。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ltr390_als",
+    "message0": "LTR390 环境光原始值",
+    "output": "Number",
+    "colour": "#6C4FA1",
+    "tooltip": "读取环境光通道数据。",
+    "helpUrl": ""
+  }
+]

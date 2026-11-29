@@ -1,0 +1,17 @@
+{
+  "id": "ck_qmc5883l",
+  "name": "QMC5883L 电子罗盘",
+  "description": "基于 QMC5883LCompass 官方库读取国产 GY-271 磁力计三轴读数与方位角。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKQmc5883l.h"
+  ],
+  "sentence": "基于 QMC5883LCompass 官方库读取国产 GY-271 磁力计三轴读数与方位角。",
+  "category": "Sensors"
+}

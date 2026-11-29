@@ -1,0 +1,856 @@
+{
+  "schema_version": 2,
+  "id": "ck_scd4x",
+  "display_name": "SCD4x 光声 CO2",
+  "description": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_scd4x_begin",
+      "display_name": "初始化 SCD4x 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 98。",
+      "category": "SCD4x 光声 CO2",
+      "kind": "statement",
+      "keywords": [
+        "SCD4x 光声 CO2",
+        "ck_scd4x",
+        "SCD4x",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 98。",
+        "behavior": "7 位 I²C 地址整数常量，默认 98。",
+        "concepts": [
+          "SCD4x 光声 CO2"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 98。",
+          "check": "Number",
+          "required": true,
+          "default": 98
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD4x",
+          "version": "1.1.0",
+          "headers": [
+            "SensirionI2cScd4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD4x-1.1.0/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd4x.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 98。",
+            "template": "static_assert(({{value:ADDR}}) == 98, \"CK_SCD4X_ADDRESS: invalid I2C address\");\nCKScd4x::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD4x 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_SCD4X_ADDRESS",
+          "severity": "error",
+          "message": "SCD40/SCD41 固定 I²C 地址为 98 (0x62)。",
+          "cause": "Sensirion SCD4x 芯片固定地址为 0x62 (98)。",
+          "recovery": "将地址改回 98。"
+        }
+      ]
+    },
+    {
+      "type": "ck_scd4x_sample",
+      "display_name": "SCD4x 更新采样",
+      "description": "轮询就绪状态并读取最新 CO2 与温湿度。",
+      "category": "SCD4x 光声 CO2",
+      "kind": "statement",
+      "keywords": [
+        "SCD4x 光声 CO2",
+        "ck_scd4x",
+        "SCD4x",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "轮询就绪状态并读取最新 CO2 与温湿度。",
+        "behavior": "轮询就绪状态并读取最新 CO2 与温湿度。",
+        "concepts": [
+          "SCD4x 光声 CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD4x",
+          "version": "1.1.0",
+          "headers": [
+            "SensirionI2cScd4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD4x-1.1.0/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd4x.h>"
+          },
+          {
+            "section": "statement",
+            "description": "轮询就绪状态并读取最新 CO2 与温湿度。",
+            "template": "CKScd4x::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD4x 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_scd4x_ready",
+      "display_name": "SCD4x 就绪？",
+      "description": "收到有效周期测量结果后返回真。",
+      "category": "SCD4x 光声 CO2",
+      "kind": "value",
+      "keywords": [
+        "SCD4x 光声 CO2",
+        "ck_scd4x",
+        "SCD4x",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "收到有效周期测量结果后返回真。",
+        "behavior": "收到有效周期测量结果后返回真。",
+        "concepts": [
+          "SCD4x 光声 CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "收到有效周期测量结果后返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD4x",
+          "version": "1.1.0",
+          "headers": [
+            "SensirionI2cScd4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD4x-1.1.0/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd4x.h>"
+          },
+          {
+            "section": "expression",
+            "description": "收到有效周期测量结果后返回真。",
+            "template": "CKScd4x::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD4x 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_scd4x_co2",
+      "display_name": "SCD4x CO2 (ppm)",
+      "description": "读取 CO2 浓度。",
+      "category": "SCD4x 光声 CO2",
+      "kind": "value",
+      "keywords": [
+        "SCD4x 光声 CO2",
+        "ck_scd4x",
+        "SCD4x",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 CO2 浓度。",
+        "behavior": "读取 CO2 浓度。",
+        "concepts": [
+          "SCD4x 光声 CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 CO2 浓度。",
+        "unit": "ppm"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD4x",
+          "version": "1.1.0",
+          "headers": [
+            "SensirionI2cScd4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD4x-1.1.0/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd4x.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 CO2 浓度。",
+            "template": "CKScd4x::co2()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD4x 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_scd4x_temperature",
+      "display_name": "SCD4x 温度（℃）",
+      "description": "读取温度。",
+      "category": "SCD4x 光声 CO2",
+      "kind": "value",
+      "keywords": [
+        "SCD4x 光声 CO2",
+        "ck_scd4x",
+        "SCD4x",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取温度。",
+        "behavior": "读取温度。",
+        "concepts": [
+          "SCD4x 光声 CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取温度。",
+        "unit": "°C"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD4x",
+          "version": "1.1.0",
+          "headers": [
+            "SensirionI2cScd4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD4x-1.1.0/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd4x.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取温度。",
+            "template": "CKScd4x::temperature()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD4x 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_scd4x_humidity",
+      "display_name": "SCD4x 湿度（%RH）",
+      "description": "读取湿度。",
+      "category": "SCD4x 光声 CO2",
+      "kind": "value",
+      "keywords": [
+        "SCD4x 光声 CO2",
+        "ck_scd4x",
+        "SCD4x",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取湿度。",
+        "behavior": "读取湿度。",
+        "concepts": [
+          "SCD4x 光声 CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取湿度。",
+        "unit": "%"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD4x",
+          "version": "1.1.0",
+          "headers": [
+            "SensirionI2cScd4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD4x-1.1.0/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd4x.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取湿度。",
+            "template": "CKScd4x::humidity()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD4x 芯片固定地址为 0x62 (98)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD4x 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

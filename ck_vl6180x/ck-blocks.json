@@ -1,0 +1,577 @@
+{
+  "schema_version": 2,
+  "id": "ck_vl6180x",
+  "display_name": "VL6180X 激光测距",
+  "description": "基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_vl6180x_begin",
+      "display_name": "初始化 VL6180X 通道 %1",
+      "description": "初始化默认 I²C 总线上的 VL6180X 测距传感器。",
+      "category": "VL6180X 激光测距",
+      "kind": "statement",
+      "keywords": [
+        "VL6180X 激光测距",
+        "ck_vl6180x",
+        "VL6180X",
+        "ToF",
+        "激光测距",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "初始化默认 I²C 总线上的 VL6180X 测距传感器。",
+        "behavior": "初始化默认 I²C 总线上的 VL6180X 测距传感器。",
+        "concepts": [
+          "VL6180X 激光测距"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKVl6180x",
+          "version": "1.0.0",
+          "headers": [
+            "CKVl6180x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKVl6180x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "VL6180X",
+          "version": "1.4.0",
+          "headers": [
+            "VL6180X.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/VL6180X-1.4.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "VL6180X 占用默认 Wire 总线 (0x29)"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-bus",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "valueType": "integer",
+                "value": 41
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKVl6180x.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化默认 I²C 总线上的 VL6180X 测距传感器。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VL6180X_CHANNEL: use channel 1..2\");\nCKVl6180x::begin<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "最大有效量程约 200mm。使用默认 0x29 地址时同一总线挂多颗需配合 XSHUT 改地址；通道号须为 1 或 2。",
+          "message": "最大有效量程约 200mm。使用默认 0x29 地址时同一总线挂多颗需配合 XSHUT 改地址；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。",
+          "expected_behavior": "串口 9600 每 200ms 打印 VL6180X 距离读数（mm）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_VL6180X_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_vl6180x_sample",
+      "display_name": "VL6180X 更新测距 通道 %1",
+      "description": "触发单次测距并更新结果。",
+      "category": "VL6180X 激光测距",
+      "kind": "statement",
+      "keywords": [
+        "VL6180X 激光测距",
+        "ck_vl6180x",
+        "VL6180X",
+        "ToF",
+        "激光测距",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "触发单次测距并更新结果。",
+        "behavior": "触发单次测距并更新结果。",
+        "concepts": [
+          "VL6180X 激光测距"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKVl6180x",
+          "version": "1.0.0",
+          "headers": [
+            "CKVl6180x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKVl6180x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "VL6180X",
+          "version": "1.4.0",
+          "headers": [
+            "VL6180X.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/VL6180X-1.4.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKVl6180x.h>"
+          },
+          {
+            "section": "statement",
+            "description": "触发单次测距并更新结果。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VL6180X_CHANNEL: use channel 1..2\");\nCKVl6180x::sample<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "最大有效量程约 200mm。使用默认 0x29 地址时同一总线挂多颗需配合 XSHUT 改地址；通道号须为 1 或 2。",
+          "message": "最大有效量程约 200mm。使用默认 0x29 地址时同一总线挂多颗需配合 XSHUT 改地址；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。",
+          "expected_behavior": "串口 9600 每 200ms 打印 VL6180X 距离读数（mm）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_VL6180X_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_vl6180x_ready",
+      "display_name": "VL6180X 测距有效？ 通道 %1",
+      "description": "测距未超时且有效时返回真。",
+      "category": "VL6180X 激光测距",
+      "kind": "value",
+      "keywords": [
+        "VL6180X 激光测距",
+        "ck_vl6180x",
+        "VL6180X",
+        "ToF",
+        "激光测距",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "测距未超时且有效时返回真。",
+        "behavior": "测距未超时且有效时返回真。",
+        "concepts": [
+          "VL6180X 激光测距"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "测距未超时且有效时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKVl6180x",
+          "version": "1.0.0",
+          "headers": [
+            "CKVl6180x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKVl6180x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "VL6180X",
+          "version": "1.4.0",
+          "headers": [
+            "VL6180X.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/VL6180X-1.4.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKVl6180x.h>"
+          },
+          {
+            "section": "expression",
+            "description": "测距未超时且有效时返回真。",
+            "template": "CKVl6180x::ready<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "最大有效量程约 200mm。使用默认 0x29 地址时同一总线挂多颗需配合 XSHUT 改地址；通道号须为 1 或 2。",
+          "message": "最大有效量程约 200mm。使用默认 0x29 地址时同一总线挂多颗需配合 XSHUT 改地址；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。",
+          "expected_behavior": "串口 9600 每 200ms 打印 VL6180X 距离读数（mm）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_vl6180x_distance",
+      "display_name": "VL6180X 距离 (mm) 通道 %1",
+      "description": "读取目标距离（毫米）。",
+      "category": "VL6180X 激光测距",
+      "kind": "value",
+      "keywords": [
+        "VL6180X 激光测距",
+        "ck_vl6180x",
+        "VL6180X",
+        "ToF",
+        "激光测距",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取目标距离（毫米）。",
+        "behavior": "读取目标距离（毫米）。",
+        "concepts": [
+          "VL6180X 激光测距"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取目标距离（毫米）。",
+        "unit": "mm"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKVl6180x",
+          "version": "1.0.0",
+          "headers": [
+            "CKVl6180x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKVl6180x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "VL6180X",
+          "version": "1.4.0",
+          "headers": [
+            "VL6180X.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/VL6180X-1.4.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKVl6180x.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取目标距离（毫米）。",
+            "template": "CKVl6180x::distanceMm<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "最大有效量程约 200mm。使用默认 0x29 地址时同一总线挂多颗需配合 XSHUT 改地址；通道号须为 1 或 2。",
+          "message": "最大有效量程约 200mm。使用默认 0x29 地址时同一总线挂多颗需配合 XSHUT 改地址；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。",
+          "expected_behavior": "串口 9600 每 200ms 打印 VL6180X 距离读数（mm）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ck_rotary_encoder",
+  "name": "旋转编码器",
+  "description": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKRotaryEncoder.h"
+  ],
+  "sentence": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
+  "category": "Sensors"
+}

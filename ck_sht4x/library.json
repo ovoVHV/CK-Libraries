@@ -1,0 +1,17 @@
+{
+  "id": "ck_sht4x",
+  "name": "SHT4x 温湿度",
+  "description": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKSht4x.h"
+  ],
+  "sentence": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
+  "category": "Sensors"
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "type": "ck_esp32_servo_begin",
+    "message0": "绑定 ESP32 舵机 通道 %1 引脚 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "PIN",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#CC6E22",
+    "tooltip": "分配 LEDC 通道并初始化 50Hz 舵机输出。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_esp32_servo_write",
+    "message0": "ESP32 舵机角度 通道 %1 角度 %2 °",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ANGLE",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#CC6E22",
+    "tooltip": "设置舵机目标角度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_esp32_servo_write_us",
+    "message0": "ESP32 舵机脉宽(µs) 通道 %1 脉宽 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "US",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#CC6E22",
+    "tooltip": "直接输出微秒脉宽控制舵机/电调。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_esp32_servo_read",
+    "message0": "ESP32 舵机当前角度 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#CC6E22",
+    "tooltip": "读取当前角度值。",
+    "helpUrl": ""
+  }
+]

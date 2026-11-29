@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_ads1115_begin",
+      "kind": "statement",
+      "includes": {
+        "CKAds1115.h": "#include <CKAds1115.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 72 && ({{value:ADDR}}) <= 75, \"CK_ADS1115_ADDRESS: invalid I2C address\");\nCKAds1115::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_ads1115_ready",
+      "kind": "expression",
+      "includes": {
+        "CKAds1115.h": "#include <CKAds1115.h>"
+      },
+      "template": "CKAds1115::ready()"
+    },
+    {
+      "type": "ck_ads1115_read_raw",
+      "kind": "expression",
+      "includes": {
+        "CKAds1115.h": "#include <CKAds1115.h>"
+      },
+      "template": "CKAds1115::readRaw({{value:CH}})"
+    },
+    {
+      "type": "ck_ads1115_read_volts",
+      "kind": "expression",
+      "includes": {
+        "CKAds1115.h": "#include <CKAds1115.h>"
+      },
+      "template": "CKAds1115::readVolts({{value:CH}})"
+    }
+  ]
+}

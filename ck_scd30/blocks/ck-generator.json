@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_scd30_begin",
+      "kind": "statement",
+      "includes": {
+        "CKScd30.h": "#include <CKScd30.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 97, \"CK_SCD30_ADDRESS: invalid I2C address\");\nCKScd30::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_scd30_sample",
+      "kind": "statement",
+      "includes": {
+        "CKScd30.h": "#include <CKScd30.h>"
+      },
+      "template": "CKScd30::sample();\n"
+    },
+    {
+      "type": "ck_scd30_ready",
+      "kind": "expression",
+      "includes": {
+        "CKScd30.h": "#include <CKScd30.h>"
+      },
+      "template": "CKScd30::ready()"
+    },
+    {
+      "type": "ck_scd30_co2",
+      "kind": "expression",
+      "includes": {
+        "CKScd30.h": "#include <CKScd30.h>"
+      },
+      "template": "CKScd30::co2()"
+    },
+    {
+      "type": "ck_scd30_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKScd30.h": "#include <CKScd30.h>"
+      },
+      "template": "CKScd30::temperature()"
+    },
+    {
+      "type": "ck_scd30_humidity",
+      "kind": "expression",
+      "includes": {
+        "CKScd30.h": "#include <CKScd30.h>"
+      },
+      "template": "CKScd30::humidity()"
+    }
+  ]
+}

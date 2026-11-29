@@ -1,0 +1,59 @@
+[
+  {
+    "type": "ck_ads1115_begin",
+    "message0": "初始化 ADS1115 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4B785A",
+    "tooltip": "7 位 I²C 地址整数常量，默认 72。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ads1115_ready",
+    "message0": "ADS1115 就绪？",
+    "output": "Boolean",
+    "colour": "#4B785A",
+    "tooltip": "ADS1115 初始化成功返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ads1115_read_raw",
+    "message0": "ADS1115 读取原始值 通道(0~3) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CH",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#4B785A",
+    "tooltip": "读取 16 位有符号原始码。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ads1115_read_volts",
+    "message0": "ADS1115 读取电压 (V) 通道(0~3) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CH",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#4B785A",
+    "tooltip": "按当前增益换算为伏特电压。",
+    "helpUrl": ""
+  }
+]

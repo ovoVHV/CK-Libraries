@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_position_servo_begin",
+      "kind": "statement",
+      "includes": {
+        "CKPositionServo.h": "#include <CKPositionServo.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_SERVO_CHANNEL: use channel 1..2\");\nCKPositionServo::attach<({{value:CHANNEL}})>({{value:PIN}});\n"
+    },
+    {
+      "type": "ck_position_servo_write",
+      "kind": "statement",
+      "includes": {
+        "CKPositionServo.h": "#include <CKPositionServo.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_SERVO_CHANNEL: use channel 1..2\");\nCKPositionServo::writeAngle<({{value:CHANNEL}})>({{value:ANGLE}});\n"
+    },
+    {
+      "type": "ck_position_servo_read",
+      "kind": "expression",
+      "includes": {
+        "CKPositionServo.h": "#include <CKPositionServo.h>"
+      },
+      "template": "CKPositionServo::readAngle<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_position_servo_detach",
+      "kind": "statement",
+      "includes": {
+        "CKPositionServo.h": "#include <CKPositionServo.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_SERVO_CHANNEL: use channel 1..2\");\nCKPositionServo::detach<({{value:CHANNEL}})>();\n"
+    }
+  ]
+}

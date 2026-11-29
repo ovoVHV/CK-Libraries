@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_drv2605_haptic-config",
+  "input": "ADDR",
+  "invalid": 91,
+  "repair": 90,
+  "errorCode": "CK_DRV2605_ADDRESS"
+}

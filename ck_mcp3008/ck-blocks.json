@@ -1,0 +1,518 @@
+{
+  "schema_version": 2,
+  "id": "ck_mcp3008",
+  "display_name": "MCP3008 8路SPI-ADC",
+  "description": "基于 Adafruit MCP3008 官方库通过硬件 SPI 读取 8 通道 10 位模拟输入。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_mcp3008_begin",
+      "display_name": "初始化 MCP3008 通道 %1 CS引脚 %2",
+      "description": "在硬件 SPI 上初始化 MCP3008。",
+      "category": "MCP3008 8路SPI-ADC",
+      "kind": "statement",
+      "keywords": [
+        "MCP3008 8路SPI-ADC",
+        "ck_mcp3008",
+        "MCP3008",
+        "ADC",
+        "SPI",
+        "8通道"
+      ],
+      "semantics": {
+        "purpose": "在硬件 SPI 上初始化 MCP3008。",
+        "behavior": "在硬件 SPI 上初始化 MCP3008。",
+        "concepts": [
+          "MCP3008 8路SPI-ADC"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "CS",
+          "kind": "value",
+          "description": "SPI 片选 CS 引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 10
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMcp3008",
+          "version": "1.0.0",
+          "headers": [
+            "CKMcp3008.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMcp3008/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit MCP3008",
+          "version": "1.3.3",
+          "headers": [
+            "Adafruit_MCP3008.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_MCP3008-1.3.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "spi",
+            "id": "spi",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "硬件 SPI 总线（MOSI/MISO/SCK）可共享，片选引脚须独占。"
+          },
+          {
+            "kind": "gpio",
+            "id": "cs",
+            "description": "MCP3008 片选 CS 引脚",
+            "source": {
+              "kind": "input",
+              "name": "CS"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "cs",
+              "resource": {
+                "kind": "input",
+                "name": "CS",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占 1 个片选 CS 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMcp3008.h>"
+          },
+          {
+            "section": "statement",
+            "description": "在硬件 SPI 上初始化 MCP3008。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MCP3008_CHANNEL: use channel 1..2\");\nCKMcp3008::begin<({{value:CHANNEL}})>({{value:CS}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "支持 0~7 号共 8 路输入通道；实例通道号须为 1 或 2。",
+          "message": "支持 0~7 号共 8 路输入通道；实例通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MCP3008 官方库通过硬件 SPI 读取 8 通道 10 位模拟输入。",
+          "expected_behavior": "串口 9600 每 500ms 打印第 0 通道原始值和电压。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_MCP3008_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_mcp3008_read_ch",
+      "display_name": "MCP3008 读取原始值(0~1023) 通道 %1 输入路 %2",
+      "description": "读取 10 位 ADC 计数。",
+      "category": "MCP3008 8路SPI-ADC",
+      "kind": "value",
+      "keywords": [
+        "MCP3008 8路SPI-ADC",
+        "ck_mcp3008",
+        "MCP3008",
+        "ADC",
+        "SPI",
+        "8通道"
+      ],
+      "semantics": {
+        "purpose": "读取 10 位 ADC 计数。",
+        "behavior": "读取 10 位 ADC 计数。",
+        "concepts": [
+          "MCP3008 8路SPI-ADC"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "ADCCH",
+          "kind": "value",
+          "description": "ADC 通道 0~7。",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 10 位 ADC 计数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMcp3008",
+          "version": "1.0.0",
+          "headers": [
+            "CKMcp3008.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMcp3008/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit MCP3008",
+          "version": "1.3.3",
+          "headers": [
+            "Adafruit_MCP3008.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_MCP3008-1.3.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占 1 个片选 CS 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMcp3008.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 10 位 ADC 计数。",
+            "template": "CKMcp3008::readChannel<({{value:CHANNEL}})>({{value:ADCCH}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "支持 0~7 号共 8 路输入通道；实例通道号须为 1 或 2。",
+          "message": "支持 0~7 号共 8 路输入通道；实例通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MCP3008 官方库通过硬件 SPI 读取 8 通道 10 位模拟输入。",
+          "expected_behavior": "串口 9600 每 500ms 打印第 0 通道原始值和电压。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_mcp3008_read_v",
+      "display_name": "MCP3008 读取电压(V) 通道 %1 输入路 %2 Vref %3",
+      "description": "按参考电压计算输入电压。",
+      "category": "MCP3008 8路SPI-ADC",
+      "kind": "value",
+      "keywords": [
+        "MCP3008 8路SPI-ADC",
+        "ck_mcp3008",
+        "MCP3008",
+        "ADC",
+        "SPI",
+        "8通道"
+      ],
+      "semantics": {
+        "purpose": "按参考电压计算输入电压。",
+        "behavior": "按参考电压计算输入电压。",
+        "concepts": [
+          "MCP3008 8路SPI-ADC"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "ADCCH",
+          "kind": "value",
+          "description": "ADC 通道 0~7。",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "VREF",
+          "kind": "value",
+          "description": "参考电压 VREF。",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "按参考电压计算输入电压。",
+        "unit": "V"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMcp3008",
+          "version": "1.0.0",
+          "headers": [
+            "CKMcp3008.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMcp3008/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit MCP3008",
+          "version": "1.3.3",
+          "headers": [
+            "Adafruit_MCP3008.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_MCP3008-1.3.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占 1 个片选 CS 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMcp3008.h>"
+          },
+          {
+            "section": "expression",
+            "description": "按参考电压计算输入电压。",
+            "template": "CKMcp3008::readVolts<({{value:CHANNEL}})>({{value:ADCCH}}, {{value:VREF}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "支持 0~7 号共 8 路输入通道；实例通道号须为 1 或 2。",
+          "message": "支持 0~7 号共 8 路输入通道；实例通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MCP3008 官方库通过硬件 SPI 读取 8 通道 10 位模拟输入。",
+          "expected_behavior": "串口 9600 每 500ms 打印第 0 通道原始值和电压。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

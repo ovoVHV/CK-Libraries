@@ -1,0 +1,853 @@
+{
+  "schema_version": 2,
+  "id": "ck_apds9960",
+  "display_name": "APDS9960 手势接近颜色",
+  "description": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_apds9960_begin",
+      "display_name": "初始化 APDS9960 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 57。",
+      "category": "APDS9960 手势接近颜色",
+      "kind": "statement",
+      "keywords": [
+        "APDS9960 手势接近颜色",
+        "ck_apds9960",
+        "APDS9960",
+        "手势",
+        "接近",
+        "RGB",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 57。",
+        "behavior": "7 位 I²C 地址整数常量，默认 57。",
+        "concepts": [
+          "APDS9960 手势接近颜色"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 57。",
+          "check": "Number",
+          "required": true,
+          "default": 57
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKApds9960",
+          "version": "1.0.0",
+          "headers": [
+            "CKApds9960.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKApds9960/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit APDS9960 Library",
+          "version": "1.3.1",
+          "headers": [
+            "Adafruit_APDS9960.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_APDS9960_Library-1.3.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKApds9960.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 57。",
+            "template": "static_assert(({{value:ADDR}}) == 57, \"CK_APDS9960_ADDRESS: invalid I2C address\");\nCKApds9960::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。",
+          "message": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+          "expected_behavior": "串口 9600 定期打印 APDS9960 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_APDS9960_ADDRESS",
+          "severity": "error",
+          "message": "APDS9960 固定 I²C 地址为 57 (0x39)。",
+          "cause": "Broadcom APDS9960 硬件固定地址为 0x39 (57)。",
+          "recovery": "将地址改回 57。"
+        }
+      ]
+    },
+    {
+      "type": "ck_apds9960_sample",
+      "display_name": "APDS9960 更新采样",
+      "description": "刷新接近值、手势码与 RGB。",
+      "category": "APDS9960 手势接近颜色",
+      "kind": "statement",
+      "keywords": [
+        "APDS9960 手势接近颜色",
+        "ck_apds9960",
+        "APDS9960",
+        "手势",
+        "接近",
+        "RGB",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "刷新接近值、手势码与 RGB。",
+        "behavior": "刷新接近值、手势码与 RGB。",
+        "concepts": [
+          "APDS9960 手势接近颜色"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKApds9960",
+          "version": "1.0.0",
+          "headers": [
+            "CKApds9960.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKApds9960/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit APDS9960 Library",
+          "version": "1.3.1",
+          "headers": [
+            "Adafruit_APDS9960.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_APDS9960_Library-1.3.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKApds9960.h>"
+          },
+          {
+            "section": "statement",
+            "description": "刷新接近值、手势码与 RGB。",
+            "template": "CKApds9960::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。",
+          "message": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+          "expected_behavior": "串口 9600 定期打印 APDS9960 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_apds9960_ready",
+      "display_name": "APDS9960 就绪？",
+      "description": "读数有效时返回真。",
+      "category": "APDS9960 手势接近颜色",
+      "kind": "value",
+      "keywords": [
+        "APDS9960 手势接近颜色",
+        "ck_apds9960",
+        "APDS9960",
+        "手势",
+        "接近",
+        "RGB",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读数有效时返回真。",
+        "behavior": "读数有效时返回真。",
+        "concepts": [
+          "APDS9960 手势接近颜色"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "读数有效时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKApds9960",
+          "version": "1.0.0",
+          "headers": [
+            "CKApds9960.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKApds9960/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit APDS9960 Library",
+          "version": "1.3.1",
+          "headers": [
+            "Adafruit_APDS9960.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_APDS9960_Library-1.3.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKApds9960.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读数有效时返回真。",
+            "template": "CKApds9960::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。",
+          "message": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+          "expected_behavior": "串口 9600 定期打印 APDS9960 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_apds9960_prox",
+      "display_name": "APDS9960 接近强度",
+      "description": "读取 0~255 接近度。",
+      "category": "APDS9960 手势接近颜色",
+      "kind": "value",
+      "keywords": [
+        "APDS9960 手势接近颜色",
+        "ck_apds9960",
+        "APDS9960",
+        "手势",
+        "接近",
+        "RGB",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 0~255 接近度。",
+        "behavior": "读取 0~255 接近度。",
+        "concepts": [
+          "APDS9960 手势接近颜色"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 0~255 接近度。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKApds9960",
+          "version": "1.0.0",
+          "headers": [
+            "CKApds9960.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKApds9960/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit APDS9960 Library",
+          "version": "1.3.1",
+          "headers": [
+            "Adafruit_APDS9960.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_APDS9960_Library-1.3.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKApds9960.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 0~255 接近度。",
+            "template": "CKApds9960::proximity()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。",
+          "message": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+          "expected_behavior": "串口 9600 定期打印 APDS9960 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_apds9960_gest",
+      "display_name": "APDS9960 手势码 (1上2下3左4右)",
+      "description": "读取识别到的手势编号，无手势为 0。",
+      "category": "APDS9960 手势接近颜色",
+      "kind": "value",
+      "keywords": [
+        "APDS9960 手势接近颜色",
+        "ck_apds9960",
+        "APDS9960",
+        "手势",
+        "接近",
+        "RGB",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取识别到的手势编号，无手势为 0。",
+        "behavior": "读取识别到的手势编号，无手势为 0。",
+        "concepts": [
+          "APDS9960 手势接近颜色"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取识别到的手势编号，无手势为 0。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKApds9960",
+          "version": "1.0.0",
+          "headers": [
+            "CKApds9960.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKApds9960/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit APDS9960 Library",
+          "version": "1.3.1",
+          "headers": [
+            "Adafruit_APDS9960.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_APDS9960_Library-1.3.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKApds9960.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取识别到的手势编号，无手势为 0。",
+            "template": "CKApds9960::gesture()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。",
+          "message": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+          "expected_behavior": "串口 9600 定期打印 APDS9960 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_apds9960_red",
+      "display_name": "APDS9960 红色分量",
+      "description": "读取红色强度。",
+      "category": "APDS9960 手势接近颜色",
+      "kind": "value",
+      "keywords": [
+        "APDS9960 手势接近颜色",
+        "ck_apds9960",
+        "APDS9960",
+        "手势",
+        "接近",
+        "RGB",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取红色强度。",
+        "behavior": "读取红色强度。",
+        "concepts": [
+          "APDS9960 手势接近颜色"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取红色强度。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKApds9960",
+          "version": "1.0.0",
+          "headers": [
+            "CKApds9960.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKApds9960/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit APDS9960 Library",
+          "version": "1.3.1",
+          "headers": [
+            "Adafruit_APDS9960.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_APDS9960_Library-1.3.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKApds9960.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取红色强度。",
+            "template": "CKApds9960::red()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。",
+          "message": "使用前先初始化，读取前先更新采样。Broadcom APDS9960 硬件固定地址为 0x39 (57)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+          "expected_behavior": "串口 9600 定期打印 APDS9960 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

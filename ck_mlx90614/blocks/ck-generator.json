@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_mlx90614_begin",
+      "kind": "statement",
+      "includes": {
+        "CKMlx90614.h": "#include <CKMlx90614.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 90, \"CK_MLX90614_ADDRESS: invalid I2C address\");\nCKMlx90614::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_mlx90614_sample",
+      "kind": "statement",
+      "includes": {
+        "CKMlx90614.h": "#include <CKMlx90614.h>"
+      },
+      "template": "CKMlx90614::sample();\n"
+    },
+    {
+      "type": "ck_mlx90614_ready",
+      "kind": "expression",
+      "includes": {
+        "CKMlx90614.h": "#include <CKMlx90614.h>"
+      },
+      "template": "CKMlx90614::ready()"
+    },
+    {
+      "type": "ck_mlx90614_object_temp",
+      "kind": "expression",
+      "includes": {
+        "CKMlx90614.h": "#include <CKMlx90614.h>"
+      },
+      "template": "CKMlx90614::objectTemp()"
+    },
+    {
+      "type": "ck_mlx90614_ambient_temp",
+      "kind": "expression",
+      "includes": {
+        "CKMlx90614.h": "#include <CKMlx90614.h>"
+      },
+      "template": "CKMlx90614::ambientTemp()"
+    }
+  ]
+}

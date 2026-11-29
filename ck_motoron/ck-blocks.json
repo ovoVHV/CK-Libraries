@@ -1,0 +1,433 @@
+{
+  "schema_version": 2,
+  "id": "ck_motoron",
+  "display_name": "Pololu Motoron I2C 电机控制器",
+  "description": "基于 Pololu Motoron 官方库通过 I²C 控制多路有刷直流电机加速度与速度。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_motoron_begin",
+      "display_name": "初始化 Motoron 地址 %1",
+      "description": "在默认 Wire 上初始化 Pololu Motoron 控制器。",
+      "category": "Pololu Motoron I2C 电机控制器",
+      "kind": "statement",
+      "keywords": [
+        "Pololu Motoron I2C 电机控制器",
+        "ck_motoron",
+        "Motoron",
+        "Pololu",
+        "I2C电机驱动"
+      ],
+      "semantics": {
+        "purpose": "在默认 Wire 上初始化 Pololu Motoron 控制器。",
+        "behavior": "在默认 Wire 上初始化 Pololu Motoron 控制器。",
+        "concepts": [
+          "Pololu Motoron I2C 电机控制器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址 1~127，默认 16 (0x10)。",
+          "check": "Number",
+          "required": true,
+          "default": 16
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMotoron",
+          "version": "1.0.0",
+          "headers": [
+            "CKMotoron.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMotoron/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Motoron",
+          "version": "1.5.0",
+          "headers": [
+            "Motoron.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Motoron-1.5.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "Motoron 占用 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMotoron.h>"
+          },
+          {
+            "section": "statement",
+            "description": "在默认 Wire 上初始化 Pololu Motoron 控制器。",
+            "template": "static_assert(({{value:ADDR}}) >= 1 && ({{value:ADDR}}) <= 127, \"CK_MOTORON_ADDRESS: use 1..127 (default 16)\");\nCKMotoron::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "电机速度范围 -800~+800；驱动大功率电机时请为 VIN 提供独立电源并共地。",
+          "message": "电机速度范围 -800~+800；驱动大功率电机时请为 VIN 提供独立电源并共地。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu Motoron 官方库通过 I²C 控制多路有刷直流电机加速度与速度。",
+          "expected_behavior": "Motoron 第 1 路电机周期性正转 400、停止、反转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_MOTORON_ADDRESS",
+          "severity": "error",
+          "message": "Motoron I²C 地址须在 1~127 之间（默认 16 / 0x10）。",
+          "cause": "有效 7 位 I²C 地址为 1~127，Pololu Motoron 出厂默认 0x10 (16)。",
+          "recovery": "将地址改回 16 (0x10) 或实际设置的从站地址。"
+        }
+      ]
+    },
+    {
+      "type": "ck_motoron_speed",
+      "display_name": "Motoron 设置速度 通道(1~3) %1 速度(-800~800) %2",
+      "description": "带默认斜坡加减速设置目标电机速度。",
+      "category": "Pololu Motoron I2C 电机控制器",
+      "kind": "statement",
+      "keywords": [
+        "Pololu Motoron I2C 电机控制器",
+        "ck_motoron",
+        "Motoron",
+        "Pololu",
+        "I2C电机驱动"
+      ],
+      "semantics": {
+        "purpose": "带默认斜坡加减速设置目标电机速度。",
+        "behavior": "带默认斜坡加减速设置目标电机速度。",
+        "concepts": [
+          "Pololu Motoron I2C 电机控制器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "MCH",
+          "kind": "value",
+          "description": "电机路数 1~3。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "SPD",
+          "kind": "value",
+          "description": "目标速度 -800~800。",
+          "check": "Number",
+          "required": true,
+          "default": 400
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMotoron",
+          "version": "1.0.0",
+          "headers": [
+            "CKMotoron.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMotoron/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Motoron",
+          "version": "1.5.0",
+          "headers": [
+            "Motoron.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Motoron-1.5.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMotoron.h>"
+          },
+          {
+            "section": "statement",
+            "description": "带默认斜坡加减速设置目标电机速度。",
+            "template": "CKMotoron::setSpeed({{value:MCH}}, {{value:SPD}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "电机速度范围 -800~+800；驱动大功率电机时请为 VIN 提供独立电源并共地。",
+          "message": "电机速度范围 -800~+800；驱动大功率电机时请为 VIN 提供独立电源并共地。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu Motoron 官方库通过 I²C 控制多路有刷直流电机加速度与速度。",
+          "expected_behavior": "Motoron 第 1 路电机周期性正转 400、停止、反转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_motoron_stop",
+      "display_name": "Motoron 全部停止",
+      "description": "将 M1/M2 速度设零停止。",
+      "category": "Pololu Motoron I2C 电机控制器",
+      "kind": "statement",
+      "keywords": [
+        "Pololu Motoron I2C 电机控制器",
+        "ck_motoron",
+        "Motoron",
+        "Pololu",
+        "I2C电机驱动"
+      ],
+      "semantics": {
+        "purpose": "将 M1/M2 速度设零停止。",
+        "behavior": "将 M1/M2 速度设零停止。",
+        "concepts": [
+          "Pololu Motoron I2C 电机控制器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMotoron",
+          "version": "1.0.0",
+          "headers": [
+            "CKMotoron.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMotoron/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Motoron",
+          "version": "1.5.0",
+          "headers": [
+            "Motoron.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Motoron-1.5.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMotoron.h>"
+          },
+          {
+            "section": "statement",
+            "description": "将 M1/M2 速度设零停止。",
+            "template": "CKMotoron::stopAll();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "电机速度范围 -800~+800；驱动大功率电机时请为 VIN 提供独立电源并共地。",
+          "message": "电机速度范围 -800~+800；驱动大功率电机时请为 VIN 提供独立电源并共地。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu Motoron 官方库通过 I²C 控制多路有刷直流电机加速度与速度。",
+          "expected_behavior": "Motoron 第 1 路电机周期性正转 400、停止、反转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "type": "ck_as5600_begin",
+    "message0": "初始化 AS5600 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#46648C",
+    "tooltip": "7 位 I²C 地址整数常量，默认 54。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as5600_sample",
+    "message0": "AS5600 更新角度与转速",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#46648C",
+    "tooltip": "读取并缓存绝对角度与角速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as5600_ready",
+    "message0": "AS5600 就绪？",
+    "output": "Boolean",
+    "colour": "#46648C",
+    "tooltip": "初始化成功且读数有效返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as5600_angle",
+    "message0": "AS5600 绝对角度 (°)",
+    "output": "Number",
+    "colour": "#46648C",
+    "tooltip": "读取 0~360° 绝对磁编码角度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as5600_rpm",
+    "message0": "AS5600 转速 (RPM)",
+    "output": "Number",
+    "colour": "#46648C",
+    "tooltip": "读取估算转速。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as5600_magnet",
+    "message0": "AS5600 检测到磁铁？",
+    "output": "Boolean",
+    "colour": "#46648C",
+    "tooltip": "检测到径向磁铁返回真。",
+    "helpUrl": ""
+  }
+]

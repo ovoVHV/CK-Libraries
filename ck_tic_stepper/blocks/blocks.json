@@ -1,0 +1,70 @@
+[
+  {
+    "type": "ck_tic_stepper_begin",
+    "message0": "初始化 Tic I2C 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3B6F8C",
+    "tooltip": "7 位 I²C 地址整数常量，默认 14。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tic_stepper_target_pos",
+    "message0": "Tic 目标位置 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "POS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3B6F8C",
+    "tooltip": "解除安全启动并命令步进运行到目标位置。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tic_stepper_target_vel",
+    "message0": "Tic 目标速度 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "VEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3B6F8C",
+    "tooltip": "解除安全启动并按目标速度运转。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tic_stepper_keepalive",
+    "message0": "Tic 刷新通信超时",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3B6F8C",
+    "tooltip": "喂狗重置指令超时保护。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tic_stepper_pos",
+    "message0": "Tic 当前步进位置",
+    "output": "Number",
+    "colour": "#3B6F8C",
+    "tooltip": "读取当前步数位置。",
+    "helpUrl": ""
+  }
+]

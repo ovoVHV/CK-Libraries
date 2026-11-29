@@ -1,0 +1,1423 @@
+{
+  "schema_version": 2,
+  "id": "ck_rtc_ds3231",
+  "display_name": "DS3231 高精度时钟",
+  "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_rtc_ds3231_begin",
+      "display_name": "初始化 DS3231 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 104。",
+      "category": "DS3231 高精度时钟",
+      "kind": "statement",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 104。",
+        "behavior": "7 位 I²C 地址整数常量，默认 104。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 104。",
+          "check": "Number",
+          "required": true,
+          "default": 104
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 104。",
+            "template": "static_assert(({{value:ADDR}}) == 104, \"CK_DS3231_ADDRESS: invalid I2C address\");\nCKRtcDs3231::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_DS3231_ADDRESS",
+          "severity": "error",
+          "message": "DS3231 固定 I²C 地址为 104 (0x68)。",
+          "cause": "DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "recovery": "将地址改回 104。"
+        }
+      ]
+    },
+    {
+      "type": "ck_rtc_ds3231_adjust",
+      "display_name": "DS3231 校时 年 %1 月 %2 日 %3 时 %4 分 %5 秒 %6",
+      "description": "写入日期和时间到 DS3231。",
+      "category": "DS3231 高精度时钟",
+      "kind": "statement",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "写入日期和时间到 DS3231。",
+        "behavior": "写入日期和时间到 DS3231。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "Y",
+          "kind": "value",
+          "description": "年份。",
+          "check": "Number",
+          "required": true,
+          "default": 2026
+        },
+        {
+          "name": "M",
+          "kind": "value",
+          "description": "月份 1~12。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "D",
+          "kind": "value",
+          "description": "日期 1~31。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "HH",
+          "kind": "value",
+          "description": "时 0~23。",
+          "check": "Number",
+          "required": true,
+          "default": 12
+        },
+        {
+          "name": "MM",
+          "kind": "value",
+          "description": "分 0~59。",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "SS",
+          "kind": "value",
+          "description": "秒 0~59。",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "statement",
+            "description": "写入日期和时间到 DS3231。",
+            "template": "CKRtcDs3231::adjustDateTime({{value:Y}}, {{value:M}}, {{value:D}}, {{value:HH}}, {{value:MM}}, {{value:SS}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rtc_ds3231_sample",
+      "display_name": "DS3231 更新时间读取",
+      "description": "读取并缓存当前时间与温度。",
+      "category": "DS3231 高精度时钟",
+      "kind": "statement",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取并缓存当前时间与温度。",
+        "behavior": "读取并缓存当前时间与温度。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取并缓存当前时间与温度。",
+            "template": "CKRtcDs3231::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rtc_ds3231_ready",
+      "display_name": "DS3231 就绪？",
+      "description": "时间有效返回真。",
+      "category": "DS3231 高精度时钟",
+      "kind": "value",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "时间有效返回真。",
+        "behavior": "时间有效返回真。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "时间有效返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "expression",
+            "description": "时间有效返回真。",
+            "template": "CKRtcDs3231::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rtc_ds3231_year",
+      "display_name": "DS3231 年",
+      "description": "读取年份。",
+      "category": "DS3231 高精度时钟",
+      "kind": "value",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取年份。",
+        "behavior": "读取年份。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取年份。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取年份。",
+            "template": "CKRtcDs3231::year()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rtc_ds3231_month",
+      "display_name": "DS3231 月",
+      "description": "读取月份。",
+      "category": "DS3231 高精度时钟",
+      "kind": "value",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取月份。",
+        "behavior": "读取月份。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取月份。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取月份。",
+            "template": "CKRtcDs3231::month()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rtc_ds3231_day",
+      "display_name": "DS3231 日",
+      "description": "读取日期。",
+      "category": "DS3231 高精度时钟",
+      "kind": "value",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取日期。",
+        "behavior": "读取日期。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取日期。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取日期。",
+            "template": "CKRtcDs3231::day()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rtc_ds3231_hour",
+      "display_name": "DS3231 时",
+      "description": "读取小时。",
+      "category": "DS3231 高精度时钟",
+      "kind": "value",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取小时。",
+        "behavior": "读取小时。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取小时。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取小时。",
+            "template": "CKRtcDs3231::hour()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rtc_ds3231_minute",
+      "display_name": "DS3231 分",
+      "description": "读取分钟。",
+      "category": "DS3231 高精度时钟",
+      "kind": "value",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取分钟。",
+        "behavior": "读取分钟。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取分钟。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取分钟。",
+            "template": "CKRtcDs3231::minute()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rtc_ds3231_second",
+      "display_name": "DS3231 秒",
+      "description": "读取秒数。",
+      "category": "DS3231 高精度时钟",
+      "kind": "value",
+      "keywords": [
+        "DS3231 高精度时钟",
+        "ck_rtc_ds3231",
+        "DS3231",
+        "RTC",
+        "实时时钟",
+        "年月日",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取秒数。",
+        "behavior": "读取秒数。",
+        "concepts": [
+          "DS3231 高精度时钟"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取秒数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRtcDs3231",
+          "version": "1.0.0",
+          "headers": [
+            "CKRtcDs3231.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRtcDs3231/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RTClib",
+          "version": "2.1.4",
+          "headers": [
+            "RTClib.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/RTClib-2.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRtcDs3231.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取秒数。",
+            "template": "CKRtcDs3231::second()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。",
+          "message": "使用前先初始化。DS3231 时钟寄存器固定占用 7 位 I²C 地址 0x68 (104)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+          "expected_behavior": "串口 9600 定期打印 DS3231 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

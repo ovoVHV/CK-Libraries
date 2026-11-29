@@ -1,0 +1,45 @@
+{
+  "kind": "category",
+  "name": "AS7341 光谱颜色",
+  "colour": "#5B62A8",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_as7341_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 57
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_as7341_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_as7341_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_as7341_red"
+    },
+    {
+      "kind": "block",
+      "type": "ck_as7341_green"
+    },
+    {
+      "kind": "block",
+      "type": "ck_as7341_blue"
+    },
+    {
+      "kind": "block",
+      "type": "ck_as7341_nir"
+    }
+  ]
+}

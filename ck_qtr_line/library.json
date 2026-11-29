@@ -1,0 +1,17 @@
+{
+  "id": "ck_qtr_line",
+  "name": "QTR 红外巡线阵列",
+  "description": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKQtrLine.h"
+  ],
+  "sentence": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
+  "category": "Sensors"
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "category",
+  "name": "MPR121 12路电容触摸",
+  "colour": "#735796",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_mpr121_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_mpr121_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_mpr121_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_mpr121_touched",
+      "inputs": {
+        "PAD": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_mpr121_mask"
+    }
+  ]
+}

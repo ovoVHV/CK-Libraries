@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_i2c_relay_begin",
+      "kind": "statement",
+      "includes": {
+        "CKI2cRelay.h": "#include <CKI2cRelay.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 1 && ({{value:ADDR}}) <= 127, \"CK_I2C_RELAY_ADDRESS: invalid I2C address\");\nCKI2cRelay::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_i2c_relay_on",
+      "kind": "statement",
+      "includes": {
+        "CKI2cRelay.h": "#include <CKI2cRelay.h>"
+      },
+      "template": "CKI2cRelay::turnOn({{value:CH}});\n"
+    },
+    {
+      "type": "ck_i2c_relay_off",
+      "kind": "statement",
+      "includes": {
+        "CKI2cRelay.h": "#include <CKI2cRelay.h>"
+      },
+      "template": "CKI2cRelay::turnOff({{value:CH}});\n"
+    },
+    {
+      "type": "ck_i2c_relay_mask",
+      "kind": "statement",
+      "includes": {
+        "CKI2cRelay.h": "#include <CKI2cRelay.h>"
+      },
+      "template": "CKI2cRelay::setMask({{value:MASK}});\n"
+    },
+    {
+      "type": "ck_i2c_relay_state",
+      "kind": "expression",
+      "includes": {
+        "CKI2cRelay.h": "#include <CKI2cRelay.h>"
+      },
+      "template": "CKI2cRelay::currentState()"
+    }
+  ]
+}

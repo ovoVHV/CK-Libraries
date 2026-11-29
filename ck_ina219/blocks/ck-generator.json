@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_ina219_begin",
+      "kind": "statement",
+      "includes": {
+        "CKIna219.h": "#include <CKIna219.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 64 && ({{value:ADDR}}) <= 79, \"CK_INA219_ADDRESS: invalid I2C address\");\nCKIna219::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_ina219_sample",
+      "kind": "statement",
+      "includes": {
+        "CKIna219.h": "#include <CKIna219.h>"
+      },
+      "template": "CKIna219::sample();\n"
+    },
+    {
+      "type": "ck_ina219_ready",
+      "kind": "expression",
+      "includes": {
+        "CKIna219.h": "#include <CKIna219.h>"
+      },
+      "template": "CKIna219::ready()"
+    },
+    {
+      "type": "ck_ina219_voltage",
+      "kind": "expression",
+      "includes": {
+        "CKIna219.h": "#include <CKIna219.h>"
+      },
+      "template": "CKIna219::busVoltageV()"
+    },
+    {
+      "type": "ck_ina219_current",
+      "kind": "expression",
+      "includes": {
+        "CKIna219.h": "#include <CKIna219.h>"
+      },
+      "template": "CKIna219::currentMa()"
+    },
+    {
+      "type": "ck_ina219_power",
+      "kind": "expression",
+      "includes": {
+        "CKIna219.h": "#include <CKIna219.h>"
+      },
+      "template": "CKIna219::powerMw()"
+    }
+  ]
+}

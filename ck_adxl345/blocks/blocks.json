@@ -1,0 +1,60 @@
+[
+  {
+    "type": "ck_adxl345_begin",
+    "message0": "初始化 ADXL345 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#626DA6",
+    "tooltip": "7 位 I²C 地址整数常量，默认 83。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_adxl345_sample",
+    "message0": "ADXL345 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#626DA6",
+    "tooltip": "读取最新三轴加速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_adxl345_ready",
+    "message0": "ADXL345 就绪？",
+    "output": "Boolean",
+    "colour": "#626DA6",
+    "tooltip": "采样成功返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_adxl345_ax",
+    "message0": "ADXL345 加速度 X (m/s²)",
+    "output": "Number",
+    "colour": "#626DA6",
+    "tooltip": "X 轴加速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_adxl345_ay",
+    "message0": "ADXL345 加速度 Y (m/s²)",
+    "output": "Number",
+    "colour": "#626DA6",
+    "tooltip": "Y 轴加速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_adxl345_az",
+    "message0": "ADXL345 加速度 Z (m/s²)",
+    "output": "Number",
+    "colour": "#626DA6",
+    "tooltip": "Z 轴加速度。",
+    "helpUrl": ""
+  }
+]

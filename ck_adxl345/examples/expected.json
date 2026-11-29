@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_adxl345-config",
+  "input": "ADDR",
+  "invalid": 84,
+  "repair": 83,
+  "errorCode": "CK_ADXL345_ADDRESS"
+}

@@ -1,0 +1,115 @@
+[
+  {
+    "type": "ck_gps_nmea_begin",
+    "message0": "初始化 GPS 串口 通道 %1 RX %2 TX %3 波特率 %4",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "RX",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "TX",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "BAUD",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2C6E91",
+    "tooltip": "打开串口接收 GPS NMEA 语句。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_gps_nmea_poll",
+    "message0": "GPS 轮询解析串口数据 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2C6E91",
+    "tooltip": "读取缓冲区字节并送入 TinyGPS++ 解析器。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_gps_nmea_fix",
+    "message0": "GPS 已有效定位？ 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#2C6E91",
+    "tooltip": "解析到有效经纬度返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_gps_nmea_lat",
+    "message0": "GPS 纬度 (°) 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#2C6E91",
+    "tooltip": "读取当前十进制度数纬度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_gps_nmea_lng",
+    "message0": "GPS 经度 (°) 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#2C6E91",
+    "tooltip": "读取当前十进制度数经度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_gps_nmea_sats",
+    "message0": "GPS 可见卫星数 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#2C6E91",
+    "tooltip": "读取当前锁定卫星颗数。",
+    "helpUrl": ""
+  }
+]

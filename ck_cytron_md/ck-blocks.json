@@ -1,0 +1,351 @@
+{
+  "schema_version": 2,
+  "id": "ck_cytron_md",
+  "display_name": "Cytron MD 直流电机驱动",
+  "description": "基于 Cytron Motor Drivers 官方库控制 Cytron MD10C/MD13S/MDD10A 等 PWM+DIR 大电流驱动器。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_cytron_md_begin",
+      "display_name": "初始化 Cytron 电机 通道 %1 PWM %2 DIR %3",
+      "description": "绑定 PWM 与 DIR 控制引脚。",
+      "category": "Cytron MD 直流电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "Cytron MD 直流电机驱动",
+        "ck_cytron_md",
+        "Cytron",
+        "MD10C",
+        "MD13S",
+        "直流电机"
+      ],
+      "semantics": {
+        "purpose": "绑定 PWM 与 DIR 控制引脚。",
+        "behavior": "绑定 PWM 与 DIR 控制引脚。",
+        "concepts": [
+          "Cytron MD 直流电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "PWM",
+          "kind": "value",
+          "description": "PWM 调速引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        },
+        {
+          "name": "DIR",
+          "kind": "value",
+          "description": "方向控制引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKCytronMd",
+          "version": "1.0.0",
+          "headers": [
+            "CKCytronMd.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKCytronMd/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Cytron Motor Drivers Library",
+          "version": "1.0.1",
+          "headers": [
+            "CytronMotorDriver.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Cytron_Motor_Drivers_Library-1.0.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "pwm",
+            "description": "Cytron PWM",
+            "source": {
+              "kind": "input",
+              "name": "PWM"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "pwm-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "dir",
+            "description": "Cytron DIR",
+            "source": {
+              "kind": "input",
+              "name": "DIR"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "pwm",
+              "resource": {
+                "kind": "input",
+                "name": "PWM",
+                "valueType": "id"
+              },
+              "role": "pwm-output",
+              "exclusive": true
+            },
+            {
+              "id": "dir",
+              "resource": {
+                "kind": "input",
+                "name": "DIR",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路电机独占 1 路 PWM 与 1 路 DIR 数字引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKCytronMd.h>"
+          },
+          {
+            "section": "statement",
+            "description": "绑定 PWM 与 DIR 控制引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_CYTRON_CHANNEL: use channel 1..2\");\nCKCytronMd::begin<({{value:CHANNEL}})>({{value:PWM}}, {{value:DIR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围为 -255~+255；通道号须为 1 或 2。",
+          "message": "速度范围为 -255~+255；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Cytron Motor Drivers 官方库控制 Cytron MD10C/MD13S/MDD10A 等 PWM+DIR 大电流驱动器。",
+          "expected_behavior": "Cytron 电机周期正转与停止。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_CYTRON_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_cytron_md_speed",
+      "display_name": "Cytron 设置速度 通道 %1 速度(-255~255) %2",
+      "description": "调节电机转向及转速。",
+      "category": "Cytron MD 直流电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "Cytron MD 直流电机驱动",
+        "ck_cytron_md",
+        "Cytron",
+        "MD10C",
+        "MD13S",
+        "直流电机"
+      ],
+      "semantics": {
+        "purpose": "调节电机转向及转速。",
+        "behavior": "调节电机转向及转速。",
+        "concepts": [
+          "Cytron MD 直流电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "SPD",
+          "kind": "value",
+          "description": "速度 -255~255。",
+          "check": "Number",
+          "required": true,
+          "default": 150
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKCytronMd",
+          "version": "1.0.0",
+          "headers": [
+            "CKCytronMd.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKCytronMd/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Cytron Motor Drivers Library",
+          "version": "1.0.1",
+          "headers": [
+            "CytronMotorDriver.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Cytron_Motor_Drivers_Library-1.0.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路电机独占 1 路 PWM 与 1 路 DIR 数字引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKCytronMd.h>"
+          },
+          {
+            "section": "statement",
+            "description": "调节电机转向及转速。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_CYTRON_CHANNEL: use channel 1..2\");\nCKCytronMd::setSpeed<({{value:CHANNEL}})>({{value:SPD}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围为 -255~+255；通道号须为 1 或 2。",
+          "message": "速度范围为 -255~+255；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Cytron Motor Drivers 官方库控制 Cytron MD10C/MD13S/MDD10A 等 PWM+DIR 大电流驱动器。",
+          "expected_behavior": "Cytron 电机周期正转与停止。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_CYTRON_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    }
+  ]
+}

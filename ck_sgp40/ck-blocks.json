@@ -1,0 +1,744 @@
+{
+  "schema_version": 2,
+  "id": "ck_sgp40",
+  "display_name": "SGP40 VOC 指数",
+  "description": "基于 Adafruit SGP40 官方库输出 VOC 空气质量指数与原始 MOX 信号。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_sgp40_begin",
+      "display_name": "初始化 SGP40 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 89。",
+      "category": "SGP40 VOC 指数",
+      "kind": "statement",
+      "keywords": [
+        "SGP40 VOC 指数",
+        "ck_sgp40",
+        "SGP40",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 89。",
+        "behavior": "7 位 I²C 地址整数常量，默认 89。",
+        "concepts": [
+          "SGP40 VOC 指数"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 89。",
+          "check": "Number",
+          "required": true,
+          "default": 89
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSgp40",
+          "version": "1.0.0",
+          "headers": [
+            "CKSgp40.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSgp40/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit SGP40 Sensor",
+          "version": "1.1.4",
+          "headers": [
+            "Adafruit_SGP40.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_SGP40_Sensor-1.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSgp40.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 89。",
+            "template": "static_assert(({{value:ADDR}}) == 89, \"CK_SGP40_ADDRESS: invalid I2C address\");\nCKSgp40::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit SGP40 官方库输出 VOC 空气质量指数与原始 MOX 信号。",
+          "expected_behavior": "串口 9600 定期打印 SGP40 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_SGP40_ADDRESS",
+          "severity": "error",
+          "message": "SGP40 固定 I²C 地址为 89 (0x59)。",
+          "cause": "Sensirion SGP40 芯片固定使用 0x59 (89)。",
+          "recovery": "将地址改回 89。"
+        }
+      ]
+    },
+    {
+      "type": "ck_sgp40_sample",
+      "display_name": "SGP40 测量 温度 %1 ℃ 湿度 %2 %",
+      "description": "带温湿度补偿测量 VOC 指数。",
+      "category": "SGP40 VOC 指数",
+      "kind": "statement",
+      "keywords": [
+        "SGP40 VOC 指数",
+        "ck_sgp40",
+        "SGP40",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "带温湿度补偿测量 VOC 指数。",
+        "behavior": "带温湿度补偿测量 VOC 指数。",
+        "concepts": [
+          "SGP40 VOC 指数"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "TEMP",
+          "kind": "value",
+          "description": "环境温度补偿（℃）。",
+          "check": "Number",
+          "required": true,
+          "default": 25
+        },
+        {
+          "name": "HUM",
+          "kind": "value",
+          "description": "相对湿度补偿（%RH）。",
+          "check": "Number",
+          "required": true,
+          "default": 50
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSgp40",
+          "version": "1.0.0",
+          "headers": [
+            "CKSgp40.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSgp40/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit SGP40 Sensor",
+          "version": "1.1.4",
+          "headers": [
+            "Adafruit_SGP40.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_SGP40_Sensor-1.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSgp40.h>"
+          },
+          {
+            "section": "statement",
+            "description": "带温湿度补偿测量 VOC 指数。",
+            "template": "CKSgp40::sample({{value:TEMP}}, {{value:HUM}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit SGP40 官方库输出 VOC 空气质量指数与原始 MOX 信号。",
+          "expected_behavior": "串口 9600 定期打印 SGP40 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_sgp40_ready",
+      "display_name": "SGP40 就绪？",
+      "description": "测量有效时返回真。",
+      "category": "SGP40 VOC 指数",
+      "kind": "value",
+      "keywords": [
+        "SGP40 VOC 指数",
+        "ck_sgp40",
+        "SGP40",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "测量有效时返回真。",
+        "behavior": "测量有效时返回真。",
+        "concepts": [
+          "SGP40 VOC 指数"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "测量有效时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSgp40",
+          "version": "1.0.0",
+          "headers": [
+            "CKSgp40.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSgp40/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit SGP40 Sensor",
+          "version": "1.1.4",
+          "headers": [
+            "Adafruit_SGP40.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_SGP40_Sensor-1.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSgp40.h>"
+          },
+          {
+            "section": "expression",
+            "description": "测量有效时返回真。",
+            "template": "CKSgp40::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit SGP40 官方库输出 VOC 空气质量指数与原始 MOX 信号。",
+          "expected_behavior": "串口 9600 定期打印 SGP40 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_sgp40_voc",
+      "display_name": "SGP40 VOC 指数",
+      "description": "读取 0~500 范围 VOC 指数。",
+      "category": "SGP40 VOC 指数",
+      "kind": "value",
+      "keywords": [
+        "SGP40 VOC 指数",
+        "ck_sgp40",
+        "SGP40",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 0~500 范围 VOC 指数。",
+        "behavior": "读取 0~500 范围 VOC 指数。",
+        "concepts": [
+          "SGP40 VOC 指数"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 0~500 范围 VOC 指数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSgp40",
+          "version": "1.0.0",
+          "headers": [
+            "CKSgp40.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSgp40/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit SGP40 Sensor",
+          "version": "1.1.4",
+          "headers": [
+            "Adafruit_SGP40.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_SGP40_Sensor-1.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSgp40.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 0~500 范围 VOC 指数。",
+            "template": "CKSgp40::vocIndex()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit SGP40 官方库输出 VOC 空气质量指数与原始 MOX 信号。",
+          "expected_behavior": "串口 9600 定期打印 SGP40 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_sgp40_raw",
+      "display_name": "SGP40 原始信号",
+      "description": "读取 MOX 原始 ADC 计数。",
+      "category": "SGP40 VOC 指数",
+      "kind": "value",
+      "keywords": [
+        "SGP40 VOC 指数",
+        "ck_sgp40",
+        "SGP40",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 MOX 原始 ADC 计数。",
+        "behavior": "读取 MOX 原始 ADC 计数。",
+        "concepts": [
+          "SGP40 VOC 指数"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 MOX 原始 ADC 计数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSgp40",
+          "version": "1.0.0",
+          "headers": [
+            "CKSgp40.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSgp40/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit SGP40 Sensor",
+          "version": "1.1.4",
+          "headers": [
+            "Adafruit_SGP40.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_SGP40_Sensor-1.1.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSgp40.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 MOX 原始 ADC 计数。",
+            "template": "CKSgp40::rawSignal()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SGP40 芯片固定使用 0x59 (89)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit SGP40 官方库输出 VOC 空气质量指数与原始 MOX 信号。",
+          "expected_behavior": "串口 9600 定期打印 SGP40 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

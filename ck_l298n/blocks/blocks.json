@@ -1,0 +1,73 @@
+[
+  {
+    "type": "ck_l298n_begin",
+    "message0": "初始化 L298N 通道 %1 ENA %2 IN1 %3 IN2 %4",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ENA",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "IN1",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "IN2",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C7622C",
+    "tooltip": "绑定 L298N 一路电机控制引脚。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_l298n_drive",
+    "message0": "L298N 运转速度 通道 %1 速度(-255~255) %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SPD",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C7622C",
+    "tooltip": "控制电机正反转和 PWM 占空比速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_l298n_stop",
+    "message0": "L298N 停止 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C7622C",
+    "tooltip": "停止电机运转。",
+    "helpUrl": ""
+  }
+]

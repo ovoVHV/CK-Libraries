@@ -1,0 +1,17 @@
+{
+  "id": "ck_scd4x",
+  "name": "SCD4x 光声 CO2",
+  "description": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKScd4x.h"
+  ],
+  "sentence": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+  "category": "Sensors"
+}

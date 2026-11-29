@@ -1,0 +1,62 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_as7341_begin",
+      "kind": "statement",
+      "includes": {
+        "CKAs7341.h": "#include <CKAs7341.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 57, \"CK_AS7341_ADDRESS: invalid I2C address\");\nCKAs7341::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_as7341_sample",
+      "kind": "statement",
+      "includes": {
+        "CKAs7341.h": "#include <CKAs7341.h>"
+      },
+      "template": "CKAs7341::sample();\n"
+    },
+    {
+      "type": "ck_as7341_ready",
+      "kind": "expression",
+      "includes": {
+        "CKAs7341.h": "#include <CKAs7341.h>"
+      },
+      "template": "CKAs7341::ready()"
+    },
+    {
+      "type": "ck_as7341_red",
+      "kind": "expression",
+      "includes": {
+        "CKAs7341.h": "#include <CKAs7341.h>"
+      },
+      "template": "CKAs7341::redChannel()"
+    },
+    {
+      "type": "ck_as7341_green",
+      "kind": "expression",
+      "includes": {
+        "CKAs7341.h": "#include <CKAs7341.h>"
+      },
+      "template": "CKAs7341::greenChannel()"
+    },
+    {
+      "type": "ck_as7341_blue",
+      "kind": "expression",
+      "includes": {
+        "CKAs7341.h": "#include <CKAs7341.h>"
+      },
+      "template": "CKAs7341::blueChannel()"
+    },
+    {
+      "type": "ck_as7341_nir",
+      "kind": "expression",
+      "includes": {
+        "CKAs7341.h": "#include <CKAs7341.h>"
+      },
+      "template": "CKAs7341::nirChannel()"
+    }
+  ]
+}

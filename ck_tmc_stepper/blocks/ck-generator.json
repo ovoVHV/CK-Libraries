@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_tmc_stepper_begin",
+      "kind": "statement",
+      "includes": {
+        "CKTmcStepper.h": "#include <CKTmcStepper.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 0 && ({{value:ADDR}}) <= 3, \"CK_TMC2209_ADDR: use 0..3\");\nCKTmcStepper::begin({{value:ADDR}}, {{value:RX}}, {{value:TX}}, {{value:MA}}, {{value:MS}});\n"
+    },
+    {
+      "type": "ck_tmc_stepper_vel",
+      "kind": "statement",
+      "includes": {
+        "CKTmcStepper.h": "#include <CKTmcStepper.h>"
+      },
+      "template": "CKTmcStepper::setVelocity({{value:VEL}});\n"
+    },
+    {
+      "type": "ck_tmc_stepper_cur",
+      "kind": "statement",
+      "includes": {
+        "CKTmcStepper.h": "#include <CKTmcStepper.h>"
+      },
+      "template": "CKTmcStepper::setCurrent({{value:MA}});\n"
+    }
+  ]
+}

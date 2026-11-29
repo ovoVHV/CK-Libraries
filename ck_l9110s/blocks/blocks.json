@@ -1,0 +1,80 @@
+[
+  {
+    "type": "ck_l9110s_begin",
+    "message0": "初始化 L9110S 通道 %1 IA %2 IB %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "IA",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "IB",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D4713B",
+    "tooltip": "绑定 L9110S 两根输入控制引脚。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_l9110s_fwd",
+    "message0": "L9110S 正转 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D4713B",
+    "tooltip": "启动正向全速运转。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_l9110s_rev",
+    "message0": "L9110S 反转 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D4713B",
+    "tooltip": "启动反向全速运转。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_l9110s_stop",
+    "message0": "L9110S 停止 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D4713B",
+    "tooltip": "停止电机输出。",
+    "helpUrl": ""
+  }
+]

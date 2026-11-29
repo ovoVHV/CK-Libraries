@@ -1,0 +1,81 @@
+{
+  "kind": "category",
+  "name": "A4988 / DRV8825 步进",
+  "colour": "#4E7B8C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_a4988_stepper_begin",
+      "inputs": {
+        "MICROSTEP": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 16
+            }
+          }
+        },
+        "SPR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 200
+            }
+          }
+        },
+        "DIR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 2
+            }
+          }
+        },
+        "STEP": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 3
+            }
+          }
+        },
+        "RPM": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_a4988_stepper_rotate",
+      "inputs": {
+        "DEG": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 360
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_a4988_stepper_move",
+      "inputs": {
+        "STEPS": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 3200
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ck_drv8835",
+  "name": "DRV8835 双路电机驱动",
+  "description": "基于 Pololu DRV8835MotorShield 官方库同时控制 M1/M2 两路低压大电流直流电机。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKDrv8835.h"
+  ],
+  "sentence": "基于 Pololu DRV8835MotorShield 官方库同时控制 M1/M2 两路低压大电流直流电机。",
+  "category": "Actuators"
+}

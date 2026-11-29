@@ -1,0 +1,52 @@
+[
+  {
+    "type": "ck_max3010x_begin",
+    "message0": "初始化 MAX3010x 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#B54759",
+    "tooltip": "7 位 I²C 地址整数常量，默认 87。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max3010x_sample",
+    "message0": "MAX3010x 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#B54759",
+    "tooltip": "读取红光与红外光通道 ADC 计数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max3010x_ready",
+    "message0": "MAX3010x 就绪？",
+    "output": "Boolean",
+    "colour": "#B54759",
+    "tooltip": "初始化成功返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max3010x_ir",
+    "message0": "MAX3010x 红外光强度 (IR)",
+    "output": "Number",
+    "colour": "#B54759",
+    "tooltip": "读取红外光通道强度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max3010x_red",
+    "message0": "MAX3010x 红光强度 (Red)",
+    "output": "Number",
+    "colour": "#B54759",
+    "tooltip": "读取红光通道强度。",
+    "helpUrl": ""
+  }
+]

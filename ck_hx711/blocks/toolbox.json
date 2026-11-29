@@ -1,0 +1,87 @@
+{
+  "kind": "category",
+  "name": "HX711 称重传感器",
+  "colour": "#5C7C4E",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_hx711_begin",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "DOUT": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 3
+            }
+          }
+        },
+        "SCK": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 2
+            }
+          }
+        },
+        "SCALE": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 420
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hx711_tare",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hx711_ready",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hx711_weight",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}

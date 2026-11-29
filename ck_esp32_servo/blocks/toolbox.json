@@ -1,0 +1,87 @@
+{
+  "kind": "category",
+  "name": "ESP32 LEDC 舵机",
+  "colour": "#CC6E22",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_esp32_servo_begin",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "PIN": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 13
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_esp32_servo_write",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "ANGLE": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_esp32_servo_write_us",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "US": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1500
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_esp32_servo_read",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}

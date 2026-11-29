@@ -1,0 +1,73 @@
+[
+  {
+    "type": "ck_tmc_stepper_begin",
+    "message0": "初始化 TMC2209 地址(0~3) %1 RX %2 TX %3 电流(mA) %4 细分 %5",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "RX",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "TX",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MA",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2F5E78",
+    "tooltip": "通过 UART 初始化 TMC2209 驱动参数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tmc_stepper_vel",
+    "message0": "TMC2209 设置串口恒速 VACTUAL %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "VEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2F5E78",
+    "tooltip": "无需 STEP 脉冲直接串口驱动电机匀速旋转。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tmc_stepper_cur",
+    "message0": "TMC2209 调整电流 (mA) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "MA",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2F5E78",
+    "tooltip": "动态修改驱动器输出电流。",
+    "helpUrl": ""
+  }
+]

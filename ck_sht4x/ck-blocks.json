@@ -1,0 +1,716 @@
+{
+  "schema_version": 2,
+  "id": "ck_sht4x",
+  "display_name": "SHT4x 温湿度",
+  "description": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_sht4x_begin",
+      "display_name": "初始化 SHT4x 地址 %1",
+      "description": "7 位 I²C 地址整数常量，当前默认 68。",
+      "category": "SHT4x 温湿度",
+      "kind": "statement",
+      "keywords": [
+        "SHT4x 温湿度",
+        "ck_sht4x",
+        "SHT4x",
+        "温度",
+        "湿度",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，当前默认 68。",
+        "behavior": "7 位 I²C 地址整数常量，当前默认 68。",
+        "concepts": [
+          "SHT4x 温湿度"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，当前默认 68。",
+          "check": "Number",
+          "required": true,
+          "default": 68
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSht4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKSht4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSht4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SHT4x",
+          "version": "1.1.2",
+          "headers": [
+            "SensirionI2cSht4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SHT4x-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSht4x.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，当前默认 68。",
+            "template": "static_assert(({{value:ADDR}}) == 68 || ({{value:ADDR}}) == 69 || ({{value:ADDR}}) == 70, \"CK_SHT4X_ADDRESS: invalid I2C address\");\nCKSht4x::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。",
+          "message": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
+          "expected_behavior": "串口 9600 每秒输出一次 SHT4x 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_SHT4X_ADDRESS",
+          "severity": "error",
+          "message": "SHT4x I²C 地址须为 68 (0x44)、69 (0x45) 或 70 (0x46)。",
+          "cause": "Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。",
+          "recovery": "将地址改为 68、69 或 70。"
+        }
+      ]
+    },
+    {
+      "type": "ck_sht4x_sample",
+      "display_name": "SHT4x 更新采样",
+      "description": "向传感器请求并缓存最新一次测量数据。",
+      "category": "SHT4x 温湿度",
+      "kind": "statement",
+      "keywords": [
+        "SHT4x 温湿度",
+        "ck_sht4x",
+        "SHT4x",
+        "温度",
+        "湿度",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "向传感器请求并缓存最新一次测量数据。",
+        "behavior": "向传感器请求并缓存最新一次测量数据。",
+        "concepts": [
+          "SHT4x 温湿度"
+        ],
+        "side_effects": [
+          "发起 I²C 读取。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSht4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKSht4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSht4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SHT4x",
+          "version": "1.1.2",
+          "headers": [
+            "SensirionI2cSht4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SHT4x-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSht4x.h>"
+          },
+          {
+            "section": "statement",
+            "description": "向传感器请求并缓存最新一次测量数据。",
+            "template": "CKSht4x::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。",
+          "message": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
+          "expected_behavior": "串口 9600 每秒输出一次 SHT4x 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_sht4x_ready",
+      "display_name": "SHT4x 就绪？",
+      "description": "传感器初始化成功且读数有效时返回真。",
+      "category": "SHT4x 温湿度",
+      "kind": "value",
+      "keywords": [
+        "SHT4x 温湿度",
+        "ck_sht4x",
+        "SHT4x",
+        "温度",
+        "湿度",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "传感器初始化成功且读数有效时返回真。",
+        "behavior": "传感器初始化成功且读数有效时返回真。",
+        "concepts": [
+          "SHT4x 温湿度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "传感器初始化成功且读数有效时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSht4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKSht4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSht4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SHT4x",
+          "version": "1.1.2",
+          "headers": [
+            "SensirionI2cSht4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SHT4x-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSht4x.h>"
+          },
+          {
+            "section": "expression",
+            "description": "传感器初始化成功且读数有效时返回真。",
+            "template": "CKSht4x::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。",
+          "message": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
+          "expected_behavior": "串口 9600 每秒输出一次 SHT4x 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_sht4x_temperature",
+      "display_name": "SHT4x 温度（℃）",
+      "description": "读取摄氏温度。",
+      "category": "SHT4x 温湿度",
+      "kind": "value",
+      "keywords": [
+        "SHT4x 温湿度",
+        "ck_sht4x",
+        "SHT4x",
+        "温度",
+        "湿度",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取摄氏温度。",
+        "behavior": "读取摄氏温度。",
+        "concepts": [
+          "SHT4x 温湿度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取摄氏温度。",
+        "unit": "°C"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSht4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKSht4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSht4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SHT4x",
+          "version": "1.1.2",
+          "headers": [
+            "SensirionI2cSht4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SHT4x-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSht4x.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取摄氏温度。",
+            "template": "CKSht4x::temperature()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。",
+          "message": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
+          "expected_behavior": "串口 9600 每秒输出一次 SHT4x 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_sht4x_humidity",
+      "display_name": "SHT4x 湿度（%RH）",
+      "description": "读取相对湿度。",
+      "category": "SHT4x 温湿度",
+      "kind": "value",
+      "keywords": [
+        "SHT4x 温湿度",
+        "ck_sht4x",
+        "SHT4x",
+        "温度",
+        "湿度",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取相对湿度。",
+        "behavior": "读取相对湿度。",
+        "concepts": [
+          "SHT4x 温湿度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取相对湿度。",
+        "unit": "%"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKSht4x",
+          "version": "1.0.0",
+          "headers": [
+            "CKSht4x.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKSht4x/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SHT4x",
+          "version": "1.1.2",
+          "headers": [
+            "SensirionI2cSht4x.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SHT4x-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKSht4x.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取相对湿度。",
+            "template": "CKSht4x::humidity()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。",
+          "message": "使用前先初始化；读数前建议执行一次更新采样。Sensirion SHT4x 出厂固化地址仅为 0x44/0x45/0x46。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
+          "expected_behavior": "串口 9600 每秒输出一次 SHT4x 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

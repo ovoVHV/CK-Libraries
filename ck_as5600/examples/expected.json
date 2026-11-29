@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_as5600-config",
+  "input": "ADDR",
+  "invalid": 55,
+  "repair": 54,
+  "errorCode": "CK_AS5600_ADDRESS"
+}

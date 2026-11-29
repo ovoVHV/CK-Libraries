@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_l9110s_begin",
+      "kind": "statement",
+      "includes": {
+        "CKL9110s.h": "#include <CKL9110s.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L9110_CHANNEL: use channel 1..2\");\nCKL9110s::begin<({{value:CHANNEL}})>({{value:IA}}, {{value:IB}});\n"
+    },
+    {
+      "type": "ck_l9110s_fwd",
+      "kind": "statement",
+      "includes": {
+        "CKL9110s.h": "#include <CKL9110s.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L9110_CHANNEL: use channel 1..2\");\nCKL9110s::forward<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_l9110s_rev",
+      "kind": "statement",
+      "includes": {
+        "CKL9110s.h": "#include <CKL9110s.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L9110_CHANNEL: use channel 1..2\");\nCKL9110s::reverse<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_l9110s_stop",
+      "kind": "statement",
+      "includes": {
+        "CKL9110s.h": "#include <CKL9110s.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L9110_CHANNEL: use channel 1..2\");\nCKL9110s::stop<({{value:CHANNEL}})>();\n"
+    }
+  ]
+}

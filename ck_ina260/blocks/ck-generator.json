@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_ina260_begin",
+      "kind": "statement",
+      "includes": {
+        "CKIna260.h": "#include <CKIna260.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 64 && ({{value:ADDR}}) <= 79, \"CK_INA260_ADDRESS: invalid I2C address\");\nCKIna260::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_ina260_sample",
+      "kind": "statement",
+      "includes": {
+        "CKIna260.h": "#include <CKIna260.h>"
+      },
+      "template": "CKIna260::sample();\n"
+    },
+    {
+      "type": "ck_ina260_ready",
+      "kind": "expression",
+      "includes": {
+        "CKIna260.h": "#include <CKIna260.h>"
+      },
+      "template": "CKIna260::ready()"
+    },
+    {
+      "type": "ck_ina260_voltage",
+      "kind": "expression",
+      "includes": {
+        "CKIna260.h": "#include <CKIna260.h>"
+      },
+      "template": "CKIna260::busVoltageMv()"
+    },
+    {
+      "type": "ck_ina260_current",
+      "kind": "expression",
+      "includes": {
+        "CKIna260.h": "#include <CKIna260.h>"
+      },
+      "template": "CKIna260::currentMa()"
+    },
+    {
+      "type": "ck_ina260_power",
+      "kind": "expression",
+      "includes": {
+        "CKIna260.h": "#include <CKIna260.h>"
+      },
+      "template": "CKIna260::powerMw()"
+    }
+  ]
+}

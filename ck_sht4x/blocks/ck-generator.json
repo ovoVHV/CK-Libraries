@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_sht4x_begin",
+      "kind": "statement",
+      "includes": {
+        "CKSht4x.h": "#include <CKSht4x.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 68 || ({{value:ADDR}}) == 69 || ({{value:ADDR}}) == 70, \"CK_SHT4X_ADDRESS: invalid I2C address\");\nCKSht4x::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_sht4x_sample",
+      "kind": "statement",
+      "includes": {
+        "CKSht4x.h": "#include <CKSht4x.h>"
+      },
+      "template": "CKSht4x::sample();\n"
+    },
+    {
+      "type": "ck_sht4x_ready",
+      "kind": "expression",
+      "includes": {
+        "CKSht4x.h": "#include <CKSht4x.h>"
+      },
+      "template": "CKSht4x::ready()"
+    },
+    {
+      "type": "ck_sht4x_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKSht4x.h": "#include <CKSht4x.h>"
+      },
+      "template": "CKSht4x::temperature()"
+    },
+    {
+      "type": "ck_sht4x_humidity",
+      "kind": "expression",
+      "includes": {
+        "CKSht4x.h": "#include <CKSht4x.h>"
+      },
+      "template": "CKSht4x::humidity()"
+    }
+  ]
+}

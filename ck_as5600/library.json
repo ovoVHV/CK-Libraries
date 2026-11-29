@@ -1,0 +1,17 @@
+{
+  "id": "ck_as5600",
+  "name": "AS5600 磁编码角度",
+  "description": "基于 RobTillaart AS5600 官方库读取 12 位绝对角度、转速及径向磁铁状态。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKAs5600.h"
+  ],
+  "sentence": "基于 RobTillaart AS5600 官方库读取 12 位绝对角度、转速及径向磁铁状态。",
+  "category": "Sensors"
+}

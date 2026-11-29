@@ -1,0 +1,545 @@
+{
+  "schema_version": 2,
+  "id": "ck_drv8835",
+  "display_name": "DRV8835 双路电机驱动",
+  "description": "基于 Pololu DRV8835MotorShield 官方库同时控制 M1/M2 两路低压大电流直流电机。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_drv8835_begin",
+      "display_name": "初始化 DRV8835 通道 %1 M1DIR %2 M1PWM %3 M2DIR %4 M2PWM %5",
+      "description": "绑定 DRV8835 4 路控制引脚。",
+      "category": "DRV8835 双路电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "DRV8835 双路电机驱动",
+        "ck_drv8835",
+        "DRV8835",
+        "Pololu",
+        "双路直流电机"
+      ],
+      "semantics": {
+        "purpose": "绑定 DRV8835 4 路控制引脚。",
+        "behavior": "绑定 DRV8835 4 路控制引脚。",
+        "concepts": [
+          "DRV8835 双路电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "M1D",
+          "kind": "value",
+          "description": "M1 方向引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 7
+        },
+        {
+          "name": "M1P",
+          "kind": "value",
+          "description": "M1 PWM 引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 9
+        },
+        {
+          "name": "M2D",
+          "kind": "value",
+          "description": "M2 方向引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 8
+        },
+        {
+          "name": "M2P",
+          "kind": "value",
+          "description": "M2 PWM 引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 10
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDrv8835",
+          "version": "1.0.0",
+          "headers": [
+            "CKDrv8835.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDrv8835/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DRV8835MotorShield",
+          "version": "2.1.0",
+          "headers": [
+            "DRV8835MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DRV8835MotorShield-2.1.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "m1d",
+            "description": "M1DIR",
+            "source": {
+              "kind": "input",
+              "name": "M1D"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "m1p",
+            "description": "M1PWM",
+            "source": {
+              "kind": "input",
+              "name": "M1P"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "pwm-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "m2d",
+            "description": "M2DIR",
+            "source": {
+              "kind": "input",
+              "name": "M2D"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "m2p",
+            "description": "M2PWM",
+            "source": {
+              "kind": "input",
+              "name": "M2P"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "pwm-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "m1d",
+              "resource": {
+                "kind": "input",
+                "name": "M1D",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "m1p",
+              "resource": {
+                "kind": "input",
+                "name": "M1P",
+                "valueType": "id"
+              },
+              "role": "pwm-output",
+              "exclusive": true
+            },
+            {
+              "id": "m2d",
+              "resource": {
+                "kind": "input",
+                "name": "M2D",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "m2p",
+              "resource": {
+                "kind": "input",
+                "name": "M2P",
+                "valueType": "id"
+              },
+              "role": "pwm-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每套驱动器占用 M1/M2 共 4 个数字与 PWM 输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDrv8835.h>"
+          },
+          {
+            "section": "statement",
+            "description": "绑定 DRV8835 4 路控制引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DRV8835_CHANNEL: use channel 1..2\");\nCKDrv8835::begin<({{value:CHANNEL}})>({{value:M1D}}, {{value:M1P}}, {{value:M2D}}, {{value:M2P}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围为 -400 ~ +400；Uno 默认采用 Pin 9/10 Timer1 实现 20kHz 超声静音 PWM。通道号须为 1 或 2。",
+          "message": "速度范围为 -400 ~ +400；Uno 默认采用 Pin 9/10 Timer1 实现 20kHz 超声静音 PWM。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DRV8835MotorShield 官方库同时控制 M1/M2 两路低压大电流直流电机。",
+          "expected_behavior": "M1/M2 电机周期正反运转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_DRV8835_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_drv8835_speeds",
+      "display_name": "DRV8835 设置双路速度 通道 %1 M1(-400~400) %2 M2 %3",
+      "description": "同步更新两路电机转速与方向。",
+      "category": "DRV8835 双路电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "DRV8835 双路电机驱动",
+        "ck_drv8835",
+        "DRV8835",
+        "Pololu",
+        "双路直流电机"
+      ],
+      "semantics": {
+        "purpose": "同步更新两路电机转速与方向。",
+        "behavior": "同步更新两路电机转速与方向。",
+        "concepts": [
+          "DRV8835 双路电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "S1",
+          "kind": "value",
+          "description": "M1 速度 -400~400。",
+          "check": "Number",
+          "required": true,
+          "default": 200
+        },
+        {
+          "name": "S2",
+          "kind": "value",
+          "description": "M2 速度 -400~400。",
+          "check": "Number",
+          "required": true,
+          "default": 200
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDrv8835",
+          "version": "1.0.0",
+          "headers": [
+            "CKDrv8835.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDrv8835/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DRV8835MotorShield",
+          "version": "2.1.0",
+          "headers": [
+            "DRV8835MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DRV8835MotorShield-2.1.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每套驱动器占用 M1/M2 共 4 个数字与 PWM 输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDrv8835.h>"
+          },
+          {
+            "section": "statement",
+            "description": "同步更新两路电机转速与方向。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DRV8835_CHANNEL: use channel 1..2\");\nCKDrv8835::setSpeeds<({{value:CHANNEL}})>({{value:S1}}, {{value:S2}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围为 -400 ~ +400；Uno 默认采用 Pin 9/10 Timer1 实现 20kHz 超声静音 PWM。通道号须为 1 或 2。",
+          "message": "速度范围为 -400 ~ +400；Uno 默认采用 Pin 9/10 Timer1 实现 20kHz 超声静音 PWM。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DRV8835MotorShield 官方库同时控制 M1/M2 两路低压大电流直流电机。",
+          "expected_behavior": "M1/M2 电机周期正反运转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_DRV8835_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_drv8835_stop",
+      "display_name": "DRV8835 全部停止 通道 %1",
+      "description": "将 M1/M2 速度归零。",
+      "category": "DRV8835 双路电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "DRV8835 双路电机驱动",
+        "ck_drv8835",
+        "DRV8835",
+        "Pololu",
+        "双路直流电机"
+      ],
+      "semantics": {
+        "purpose": "将 M1/M2 速度归零。",
+        "behavior": "将 M1/M2 速度归零。",
+        "concepts": [
+          "DRV8835 双路电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDrv8835",
+          "version": "1.0.0",
+          "headers": [
+            "CKDrv8835.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDrv8835/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DRV8835MotorShield",
+          "version": "2.1.0",
+          "headers": [
+            "DRV8835MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DRV8835MotorShield-2.1.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每套驱动器占用 M1/M2 共 4 个数字与 PWM 输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDrv8835.h>"
+          },
+          {
+            "section": "statement",
+            "description": "将 M1/M2 速度归零。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DRV8835_CHANNEL: use channel 1..2\");\nCKDrv8835::stopAll<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围为 -400 ~ +400；Uno 默认采用 Pin 9/10 Timer1 实现 20kHz 超声静音 PWM。通道号须为 1 或 2。",
+          "message": "速度范围为 -400 ~ +400；Uno 默认采用 Pin 9/10 Timer1 实现 20kHz 超声静音 PWM。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DRV8835MotorShield 官方库同时控制 M1/M2 两路低压大电流直流电机。",
+          "expected_behavior": "M1/M2 电机周期正反运转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_DRV8835_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    }
+  ]
+}

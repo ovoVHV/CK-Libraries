@@ -1,0 +1,17 @@
+{
+  "id": "ck_ads1115",
+  "name": "ADS1115 16位ADC",
+  "description": "基于 Adafruit ADS1X15 官方库通过 I²C 读取 4 路 16 位高精度单端模拟电压。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKAds1115.h"
+  ],
+  "sentence": "基于 Adafruit ADS1X15 官方库通过 I²C 读取 4 路 16 位高精度单端模拟电压。",
+  "category": "Sensors"
+}

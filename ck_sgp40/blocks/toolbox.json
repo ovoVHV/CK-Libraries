@@ -1,0 +1,55 @@
+{
+  "kind": "category",
+  "name": "SGP40 VOC 指数",
+  "colour": "#527380",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_sgp40_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 89
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_sgp40_sample",
+      "inputs": {
+        "TEMP": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 25
+            }
+          }
+        },
+        "HUM": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 50
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_sgp40_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_sgp40_voc"
+    },
+    {
+      "kind": "block",
+      "type": "ck_sgp40_raw"
+    }
+  ]
+}

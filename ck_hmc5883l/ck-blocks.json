@@ -1,0 +1,844 @@
+{
+  "schema_version": 2,
+  "id": "ck_hmc5883l",
+  "display_name": "HMC5883L 电子罗盘",
+  "description": "基于 Adafruit HMC5883 Unified 官方库读取三轴磁场强度（µT）与航向角。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_hmc5883l_begin",
+      "display_name": "初始化 HMC5883L 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 30。",
+      "category": "HMC5883L 电子罗盘",
+      "kind": "statement",
+      "keywords": [
+        "HMC5883L 电子罗盘",
+        "ck_hmc5883l",
+        "HMC5883L",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 30。",
+        "behavior": "7 位 I²C 地址整数常量，默认 30。",
+        "concepts": [
+          "HMC5883L 电子罗盘"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 30。",
+          "check": "Number",
+          "required": true,
+          "default": 30
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHmc5883l",
+          "version": "1.0.0",
+          "headers": [
+            "CKHmc5883l.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHmc5883l/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit HMC5883 Unified",
+          "version": "1.2.4",
+          "headers": [
+            "Adafruit_HMC5883_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_HMC5883_Unified-1.2.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHmc5883l.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 30。",
+            "template": "static_assert(({{value:ADDR}}) == 30, \"CK_HMC5883L_ADDRESS: invalid I2C address\");\nCKHmc5883l::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。",
+          "message": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit HMC5883 Unified 官方库读取三轴磁场强度（µT）与航向角。",
+          "expected_behavior": "串口 9600 定期打印 HMC5883L 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_HMC5883L_ADDRESS",
+          "severity": "error",
+          "message": "HMC5883L 固定 I²C 地址为 30 (0x1E)。",
+          "cause": "Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。",
+          "recovery": "将地址改回 30。"
+        }
+      ]
+    },
+    {
+      "type": "ck_hmc5883l_sample",
+      "display_name": "HMC5883L 更新采样",
+      "description": "读取三轴磁场并计算水平航向角。",
+      "category": "HMC5883L 电子罗盘",
+      "kind": "statement",
+      "keywords": [
+        "HMC5883L 电子罗盘",
+        "ck_hmc5883l",
+        "HMC5883L",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取三轴磁场并计算水平航向角。",
+        "behavior": "读取三轴磁场并计算水平航向角。",
+        "concepts": [
+          "HMC5883L 电子罗盘"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHmc5883l",
+          "version": "1.0.0",
+          "headers": [
+            "CKHmc5883l.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHmc5883l/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit HMC5883 Unified",
+          "version": "1.2.4",
+          "headers": [
+            "Adafruit_HMC5883_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_HMC5883_Unified-1.2.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHmc5883l.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取三轴磁场并计算水平航向角。",
+            "template": "CKHmc5883l::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。",
+          "message": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit HMC5883 Unified 官方库读取三轴磁场强度（µT）与航向角。",
+          "expected_behavior": "串口 9600 定期打印 HMC5883L 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hmc5883l_ready",
+      "display_name": "HMC5883L 就绪？",
+      "description": "采样成功返回真。",
+      "category": "HMC5883L 电子罗盘",
+      "kind": "value",
+      "keywords": [
+        "HMC5883L 电子罗盘",
+        "ck_hmc5883l",
+        "HMC5883L",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "采样成功返回真。",
+        "behavior": "采样成功返回真。",
+        "concepts": [
+          "HMC5883L 电子罗盘"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "采样成功返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHmc5883l",
+          "version": "1.0.0",
+          "headers": [
+            "CKHmc5883l.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHmc5883l/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit HMC5883 Unified",
+          "version": "1.2.4",
+          "headers": [
+            "Adafruit_HMC5883_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_HMC5883_Unified-1.2.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHmc5883l.h>"
+          },
+          {
+            "section": "expression",
+            "description": "采样成功返回真。",
+            "template": "CKHmc5883l::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。",
+          "message": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit HMC5883 Unified 官方库读取三轴磁场强度（µT）与航向角。",
+          "expected_behavior": "串口 9600 定期打印 HMC5883L 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hmc5883l_heading",
+      "display_name": "HMC5883L 航向角 (°)",
+      "description": "计算磁北航向角 0~360°。",
+      "category": "HMC5883L 电子罗盘",
+      "kind": "value",
+      "keywords": [
+        "HMC5883L 电子罗盘",
+        "ck_hmc5883l",
+        "HMC5883L",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "计算磁北航向角 0~360°。",
+        "behavior": "计算磁北航向角 0~360°。",
+        "concepts": [
+          "HMC5883L 电子罗盘"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "计算磁北航向角 0~360°。",
+        "unit": "deg"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHmc5883l",
+          "version": "1.0.0",
+          "headers": [
+            "CKHmc5883l.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHmc5883l/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit HMC5883 Unified",
+          "version": "1.2.4",
+          "headers": [
+            "Adafruit_HMC5883_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_HMC5883_Unified-1.2.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHmc5883l.h>"
+          },
+          {
+            "section": "expression",
+            "description": "计算磁北航向角 0~360°。",
+            "template": "CKHmc5883l::headingDeg()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。",
+          "message": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit HMC5883 Unified 官方库读取三轴磁场强度（µT）与航向角。",
+          "expected_behavior": "串口 9600 定期打印 HMC5883L 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hmc5883l_mx",
+      "display_name": "HMC5883L 磁场 X (µT)",
+      "description": "X 轴磁感应强度。",
+      "category": "HMC5883L 电子罗盘",
+      "kind": "value",
+      "keywords": [
+        "HMC5883L 电子罗盘",
+        "ck_hmc5883l",
+        "HMC5883L",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "X 轴磁感应强度。",
+        "behavior": "X 轴磁感应强度。",
+        "concepts": [
+          "HMC5883L 电子罗盘"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "X 轴磁感应强度。",
+        "unit": "uT"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHmc5883l",
+          "version": "1.0.0",
+          "headers": [
+            "CKHmc5883l.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHmc5883l/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit HMC5883 Unified",
+          "version": "1.2.4",
+          "headers": [
+            "Adafruit_HMC5883_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_HMC5883_Unified-1.2.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHmc5883l.h>"
+          },
+          {
+            "section": "expression",
+            "description": "X 轴磁感应强度。",
+            "template": "CKHmc5883l::magX()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。",
+          "message": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit HMC5883 Unified 官方库读取三轴磁场强度（µT）与航向角。",
+          "expected_behavior": "串口 9600 定期打印 HMC5883L 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hmc5883l_my",
+      "display_name": "HMC5883L 磁场 Y (µT)",
+      "description": "Y 轴磁感应强度。",
+      "category": "HMC5883L 电子罗盘",
+      "kind": "value",
+      "keywords": [
+        "HMC5883L 电子罗盘",
+        "ck_hmc5883l",
+        "HMC5883L",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "Y 轴磁感应强度。",
+        "behavior": "Y 轴磁感应强度。",
+        "concepts": [
+          "HMC5883L 电子罗盘"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "Y 轴磁感应强度。",
+        "unit": "uT"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHmc5883l",
+          "version": "1.0.0",
+          "headers": [
+            "CKHmc5883l.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHmc5883l/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit HMC5883 Unified",
+          "version": "1.2.4",
+          "headers": [
+            "Adafruit_HMC5883_U.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_HMC5883_Unified-1.2.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHmc5883l.h>"
+          },
+          {
+            "section": "expression",
+            "description": "Y 轴磁感应强度。",
+            "template": "CKHmc5883l::magY()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。",
+          "message": "上电后先初始化再采样。Honeywell HMC5883L 硬件固定 7 位地址 0x1E (30)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit HMC5883 Unified 官方库读取三轴磁场强度（µT）与航向角。",
+          "expected_behavior": "串口 9600 定期打印 HMC5883L 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

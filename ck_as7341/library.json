@@ -1,0 +1,17 @@
+{
+  "id": "ck_as7341",
+  "name": "AS7341 光谱颜色",
+  "description": "基于 Adafruit AS7341 官方库读取多波段可见光谱、Clear 与近红外 NIR 通道。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKAs7341.h"
+  ],
+  "sentence": "基于 Adafruit AS7341 官方库读取多波段可见光谱、Clear 与近红外 NIR 通道。",
+  "category": "Sensors"
+}

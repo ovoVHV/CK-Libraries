@@ -1,0 +1,71 @@
+[
+  {
+    "type": "ck_mcp3008_begin",
+    "message0": "初始化 MCP3008 通道 %1 CS引脚 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#467054",
+    "tooltip": "在硬件 SPI 上初始化 MCP3008。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mcp3008_read_ch",
+    "message0": "MCP3008 读取原始值(0~1023) 通道 %1 输入路 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ADCCH",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#467054",
+    "tooltip": "读取 10 位 ADC 计数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mcp3008_read_v",
+    "message0": "MCP3008 读取电压(V) 通道 %1 输入路 %2 Vref %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ADCCH",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "VREF",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#467054",
+    "tooltip": "按参考电压计算输入电压。",
+    "helpUrl": ""
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "type": "ck_lsm6ds_begin",
+    "message0": "初始化 LSM6DSOX 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5762A0",
+    "tooltip": "7 位 I²C 地址整数常量，默认 106。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_lsm6ds_sample",
+    "message0": "LSM6DS 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5762A0",
+    "tooltip": "读取最新加速度与角速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_lsm6ds_ready",
+    "message0": "LSM6DS 就绪？",
+    "output": "Boolean",
+    "colour": "#5762A0",
+    "tooltip": "读数有效返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_lsm6ds_ax",
+    "message0": "LSM6DS 加速度 X (m/s²)",
+    "output": "Number",
+    "colour": "#5762A0",
+    "tooltip": "X 轴加速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_lsm6ds_ay",
+    "message0": "LSM6DS 加速度 Y (m/s²)",
+    "output": "Number",
+    "colour": "#5762A0",
+    "tooltip": "Y 轴加速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_lsm6ds_az",
+    "message0": "LSM6DS 加速度 Z (m/s²)",
+    "output": "Number",
+    "colour": "#5762A0",
+    "tooltip": "Z 轴加速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_lsm6ds_gz",
+    "message0": "LSM6DS 角速度 Z (rad/s)",
+    "output": "Number",
+    "colour": "#5762A0",
+    "tooltip": "Z 轴角速度。",
+    "helpUrl": ""
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "type": "ck_ccs811_begin",
+    "message0": "初始化 CCS811 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#466978",
+    "tooltip": "7 位 I²C 地址整数常量，默认 90。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ccs811_sample",
+    "message0": "CCS811 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#466978",
+    "tooltip": "检测并读取最新 eCO2 与 TVOC。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ccs811_ready",
+    "message0": "CCS811 就绪？",
+    "output": "Boolean",
+    "colour": "#466978",
+    "tooltip": "读数有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ccs811_eco2",
+    "message0": "CCS811 eCO2 (ppm)",
+    "output": "Number",
+    "colour": "#466978",
+    "tooltip": "读取 eCO2 浓度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ccs811_tvoc",
+    "message0": "CCS811 TVOC (ppb)",
+    "output": "Number",
+    "colour": "#466978",
+    "tooltip": "读取 TVOC 浓度。",
+    "helpUrl": ""
+  }
+]

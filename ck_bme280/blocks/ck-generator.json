@@ -1,0 +1,62 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_bme280_begin",
+      "kind": "statement",
+      "includes": {
+        "CKBme280.h": "#include <CKBme280.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 118 || ({{value:ADDR}}) == 119, \"CK_BME280_ADDRESS: use 118 (0x76) or 119 (0x77)\");\nCKBme280::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_bme280_sample",
+      "kind": "statement",
+      "includes": {
+        "CKBme280.h": "#include <CKBme280.h>"
+      },
+      "template": "CKBme280::sample();\n"
+    },
+    {
+      "type": "ck_bme280_ready",
+      "kind": "expression",
+      "includes": {
+        "CKBme280.h": "#include <CKBme280.h>"
+      },
+      "template": "CKBme280::ready()"
+    },
+    {
+      "type": "ck_bme280_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKBme280.h": "#include <CKBme280.h>"
+      },
+      "template": "CKBme280::temperature()"
+    },
+    {
+      "type": "ck_bme280_humidity",
+      "kind": "expression",
+      "includes": {
+        "CKBme280.h": "#include <CKBme280.h>"
+      },
+      "template": "CKBme280::humidity()"
+    },
+    {
+      "type": "ck_bme280_pressure",
+      "kind": "expression",
+      "includes": {
+        "CKBme280.h": "#include <CKBme280.h>"
+      },
+      "template": "CKBme280::pressureHpa()"
+    },
+    {
+      "type": "ck_bme280_altitude",
+      "kind": "expression",
+      "includes": {
+        "CKBme280.h": "#include <CKBme280.h>"
+      },
+      "template": "CKBme280::altitude({{value:SEALEVEL}})"
+    }
+  ]
+}

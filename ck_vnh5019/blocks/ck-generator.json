@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_vnh5019_begin",
+      "kind": "statement",
+      "includes": {
+        "CKVnh5019.h": "#include <CKVnh5019.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VNH5019_CHANNEL: use channel 1..2\");\nCKVnh5019::begin<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_vnh5019_speeds",
+      "kind": "statement",
+      "includes": {
+        "CKVnh5019.h": "#include <CKVnh5019.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VNH5019_CHANNEL: use channel 1..2\");\nCKVnh5019::setSpeeds<({{value:CHANNEL}})>({{value:S1}}, {{value:S2}});\n"
+    },
+    {
+      "type": "ck_vnh5019_brake",
+      "kind": "statement",
+      "includes": {
+        "CKVnh5019.h": "#include <CKVnh5019.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VNH5019_CHANNEL: use channel 1..2\");\nCKVnh5019::setBrakes<({{value:CHANNEL}})>({{value:B1}}, {{value:B2}});\n"
+    },
+    {
+      "type": "ck_vnh5019_cur",
+      "kind": "expression",
+      "includes": {
+        "CKVnh5019.h": "#include <CKVnh5019.h>"
+      },
+      "template": "CKVnh5019::currentMa<({{value:CHANNEL}})>({{value:M}})"
+    }
+  ]
+}

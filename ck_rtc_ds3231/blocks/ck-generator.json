@@ -1,0 +1,86 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_rtc_ds3231_begin",
+      "kind": "statement",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 104, \"CK_DS3231_ADDRESS: invalid I2C address\");\nCKRtcDs3231::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_rtc_ds3231_adjust",
+      "kind": "statement",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "CKRtcDs3231::adjustDateTime({{value:Y}}, {{value:M}}, {{value:D}}, {{value:HH}}, {{value:MM}}, {{value:SS}});\n"
+    },
+    {
+      "type": "ck_rtc_ds3231_sample",
+      "kind": "statement",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "CKRtcDs3231::sample();\n"
+    },
+    {
+      "type": "ck_rtc_ds3231_ready",
+      "kind": "expression",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "CKRtcDs3231::ready()"
+    },
+    {
+      "type": "ck_rtc_ds3231_year",
+      "kind": "expression",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "CKRtcDs3231::year()"
+    },
+    {
+      "type": "ck_rtc_ds3231_month",
+      "kind": "expression",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "CKRtcDs3231::month()"
+    },
+    {
+      "type": "ck_rtc_ds3231_day",
+      "kind": "expression",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "CKRtcDs3231::day()"
+    },
+    {
+      "type": "ck_rtc_ds3231_hour",
+      "kind": "expression",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "CKRtcDs3231::hour()"
+    },
+    {
+      "type": "ck_rtc_ds3231_minute",
+      "kind": "expression",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "CKRtcDs3231::minute()"
+    },
+    {
+      "type": "ck_rtc_ds3231_second",
+      "kind": "expression",
+      "includes": {
+        "CKRtcDs3231.h": "#include <CKRtcDs3231.h>"
+      },
+      "template": "CKRtcDs3231::second()"
+    }
+  ]
+}

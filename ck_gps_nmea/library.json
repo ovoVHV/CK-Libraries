@@ -1,0 +1,17 @@
+{
+  "id": "ck_gps_nmea",
+  "name": "GPS 定位模块 (NMEA)",
+  "description": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKGpsNmea.h"
+  ],
+  "sentence": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+  "category": "Sensors"
+}

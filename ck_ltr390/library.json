@@ -1,0 +1,17 @@
+{
+  "id": "ck_ltr390",
+  "name": "LTR390 紫外线 UV",
+  "description": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKLtr390.h"
+  ],
+  "sentence": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
+  "category": "Sensors"
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "type": "ck_tb6612_i2c_begin",
+    "message0": "初始化 TB6612FNG 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#BA5A2A",
+    "tooltip": "7 位 I²C 地址整数常量，默认 20。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tb6612_i2c_run",
+    "message0": "TB6612 运行 路数(1/2) %1 速度(-255~255) %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "MCH",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SPD",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#BA5A2A",
+    "tooltip": "设置指定路电机转动方向和速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tb6612_i2c_stop",
+    "message0": "TB6612 滑行停止 路数(1/2) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "MCH",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#BA5A2A",
+    "tooltip": "断开驱动进入滑行状态。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tb6612_i2c_brake",
+    "message0": "TB6612 电磁刹车 路数(1/2) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "MCH",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#BA5A2A",
+    "tooltip": "短接绕组快速制动。",
+    "helpUrl": ""
+  }
+]

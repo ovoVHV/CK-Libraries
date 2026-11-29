@@ -1,0 +1,17 @@
+{
+  "id": "ck_rtc_ds3231",
+  "name": "DS3231 高精度时钟",
+  "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKRtcDs3231.h"
+  ],
+  "sentence": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+  "category": "Sensors"
+}

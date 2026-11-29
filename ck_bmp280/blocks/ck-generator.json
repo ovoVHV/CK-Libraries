@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_bmp280_begin",
+      "kind": "statement",
+      "includes": {
+        "CKBmp280.h": "#include <CKBmp280.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 118 || ({{value:ADDR}}) == 119, \"CK_BMP280_ADDRESS: invalid I2C address\");\nCKBmp280::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_bmp280_sample",
+      "kind": "statement",
+      "includes": {
+        "CKBmp280.h": "#include <CKBmp280.h>"
+      },
+      "template": "CKBmp280::sample();\n"
+    },
+    {
+      "type": "ck_bmp280_ready",
+      "kind": "expression",
+      "includes": {
+        "CKBmp280.h": "#include <CKBmp280.h>"
+      },
+      "template": "CKBmp280::ready()"
+    },
+    {
+      "type": "ck_bmp280_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKBmp280.h": "#include <CKBmp280.h>"
+      },
+      "template": "CKBmp280::temperature()"
+    },
+    {
+      "type": "ck_bmp280_pressure",
+      "kind": "expression",
+      "includes": {
+        "CKBmp280.h": "#include <CKBmp280.h>"
+      },
+      "template": "CKBmp280::pressureHpa()"
+    },
+    {
+      "type": "ck_bmp280_altitude",
+      "kind": "expression",
+      "includes": {
+        "CKBmp280.h": "#include <CKBmp280.h>"
+      },
+      "template": "CKBmp280::altitude({{value:SEALEVEL}})"
+    }
+  ]
+}

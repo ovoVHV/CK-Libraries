@@ -1,0 +1,58 @@
+[
+  {
+    "type": "ck_adafruit_motor_v2_begin",
+    "message0": "初始化 Motor Shield V2 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#8C4D7A",
+    "tooltip": "7 位 I²C 地址整数常量，默认 96。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_adafruit_motor_v2_run",
+    "message0": "V2 电机扩展板运行 端口(1~4) %1 速度(-255~255) %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "PORT",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SPD",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#8C4D7A",
+    "tooltip": "控制对应端口直流电机正反转和速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_adafruit_motor_v2_release",
+    "message0": "V2 电机扩展板释放 端口(1~4) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "PORT",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#8C4D7A",
+    "tooltip": "释放电机转子停止输出。",
+    "helpUrl": ""
+  }
+]

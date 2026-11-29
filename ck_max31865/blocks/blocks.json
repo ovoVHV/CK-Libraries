@@ -1,0 +1,62 @@
+[
+  {
+    "type": "ck_max31865_begin",
+    "message0": "初始化 MAX31865 线制 %1 CS引脚 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "WIRES",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#A84E32",
+    "tooltip": "在硬件 SPI 上初始化 MAX31865。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max31865_sample",
+    "message0": "MAX31865 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#A84E32",
+    "tooltip": "读取 RTD 原始码并检查故障位。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max31865_ready",
+    "message0": "MAX31865 无故障就绪？",
+    "output": "Boolean",
+    "colour": "#A84E32",
+    "tooltip": "无开路/短路故障时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max31865_temperature",
+    "message0": "MAX31865 温度（℃） 标称Ω %1 参考Ω %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "RNOM",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "RREF",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#A84E32",
+    "tooltip": "计算摄氏温度。",
+    "helpUrl": ""
+  }
+]

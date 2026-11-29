@@ -1,0 +1,39 @@
+{
+  "kind": "category",
+  "name": "DRV2605 触觉震动马达",
+  "colour": "#8E5380",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_drv2605_haptic_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_drv2605_haptic_play",
+      "inputs": {
+        "EFF": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_drv2605_haptic_stop"
+    }
+  ]
+}

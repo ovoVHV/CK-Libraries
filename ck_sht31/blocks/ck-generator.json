@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_sht31_begin",
+      "kind": "statement",
+      "includes": {
+        "CKSht31.h": "#include <CKSht31.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 68 || ({{value:ADDR}}) == 69, \"CK_SHT31_ADDRESS: invalid I2C address\");\nCKSht31::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_sht31_sample",
+      "kind": "statement",
+      "includes": {
+        "CKSht31.h": "#include <CKSht31.h>"
+      },
+      "template": "CKSht31::sample();\n"
+    },
+    {
+      "type": "ck_sht31_ready",
+      "kind": "expression",
+      "includes": {
+        "CKSht31.h": "#include <CKSht31.h>"
+      },
+      "template": "CKSht31::ready()"
+    },
+    {
+      "type": "ck_sht31_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKSht31.h": "#include <CKSht31.h>"
+      },
+      "template": "CKSht31::temperature()"
+    },
+    {
+      "type": "ck_sht31_humidity",
+      "kind": "expression",
+      "includes": {
+        "CKSht31.h": "#include <CKSht31.h>"
+      },
+      "template": "CKSht31::humidity()"
+    },
+    {
+      "type": "ck_sht31_heater",
+      "kind": "statement",
+      "includes": {
+        "CKSht31.h": "#include <CKSht31.h>"
+      },
+      "template": "CKSht31::setHeater(({{value:ON}}) != 0);\n"
+    }
+  ]
+}

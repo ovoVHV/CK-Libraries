@@ -1,0 +1,538 @@
+{
+  "schema_version": 2,
+  "id": "ck_mc33926",
+  "display_name": "MC33926 双路电机驱动",
+  "description": "基于 Pololu DualMC33926MotorShield 官方库控制两路有刷电机并检测过流/故障状态。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_mc33926_begin",
+      "display_name": "初始化 MC33926 通道 %1",
+      "description": "初始化双路 MC33926 扩展板。",
+      "category": "MC33926 双路电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "MC33926 双路电机驱动",
+        "ck_mc33926",
+        "MC33926",
+        "H桥",
+        "Pololu"
+      ],
+      "semantics": {
+        "purpose": "初始化双路 MC33926 扩展板。",
+        "behavior": "初始化双路 MC33926 扩展板。",
+        "concepts": [
+          "MC33926 双路电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMc33926",
+          "version": "1.0.0",
+          "headers": [
+            "CKMc33926.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMc33926/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DualMC33926MotorShield",
+          "version": "4.0.0",
+          "headers": [
+            "DualMC33926MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DualMC33926/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用官方扩展板标准引脚（Uno D4/7/8/9/10/12 与 A0/A1）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMc33926.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化双路 MC33926 扩展板。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MC33926_CHANNEL: use channel 1..2\");\nCKMc33926::begin<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围 -400~+400；检测到故障标志时应停止输出排查短路/过温。通道号须为 1 或 2。",
+          "message": "速度范围 -400~+400；检测到故障标志时应停止输出排查短路/过温。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DualMC33926MotorShield 官方库控制两路有刷电机并检测过流/故障状态。",
+          "expected_behavior": "驱动 M1/M2 循环调速运行。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_MC33926_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_mc33926_speeds",
+      "display_name": "MC33926 设置双路速度 通道 %1 M1 %2 M2 %3",
+      "description": "同时设置两路速度。",
+      "category": "MC33926 双路电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "MC33926 双路电机驱动",
+        "ck_mc33926",
+        "MC33926",
+        "H桥",
+        "Pololu"
+      ],
+      "semantics": {
+        "purpose": "同时设置两路速度。",
+        "behavior": "同时设置两路速度。",
+        "concepts": [
+          "MC33926 双路电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "S1",
+          "kind": "value",
+          "description": "M1 速度 -400~400。",
+          "check": "Number",
+          "required": true,
+          "default": 200
+        },
+        {
+          "name": "S2",
+          "kind": "value",
+          "description": "M2 速度 -400~400。",
+          "check": "Number",
+          "required": true,
+          "default": -200
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMc33926",
+          "version": "1.0.0",
+          "headers": [
+            "CKMc33926.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMc33926/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DualMC33926MotorShield",
+          "version": "4.0.0",
+          "headers": [
+            "DualMC33926MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DualMC33926/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用官方扩展板标准引脚（Uno D4/7/8/9/10/12 与 A0/A1）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMc33926.h>"
+          },
+          {
+            "section": "statement",
+            "description": "同时设置两路速度。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MC33926_CHANNEL: use channel 1..2\");\nCKMc33926::setSpeeds<({{value:CHANNEL}})>({{value:S1}}, {{value:S2}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围 -400~+400；检测到故障标志时应停止输出排查短路/过温。通道号须为 1 或 2。",
+          "message": "速度范围 -400~+400；检测到故障标志时应停止输出排查短路/过温。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DualMC33926MotorShield 官方库控制两路有刷电机并检测过流/故障状态。",
+          "expected_behavior": "驱动 M1/M2 循环调速运行。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_MC33926_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_mc33926_cur",
+      "display_name": "MC33926 电流(mA) 通道 %1 电机(1/2) %2",
+      "description": "读取电流反馈值。",
+      "category": "MC33926 双路电机驱动",
+      "kind": "value",
+      "keywords": [
+        "MC33926 双路电机驱动",
+        "ck_mc33926",
+        "MC33926",
+        "H桥",
+        "Pololu"
+      ],
+      "semantics": {
+        "purpose": "读取电流反馈值。",
+        "behavior": "读取电流反馈值。",
+        "concepts": [
+          "MC33926 双路电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "M",
+          "kind": "value",
+          "description": "电机号 1 或 2。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取电流反馈值。",
+        "unit": "mA"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMc33926",
+          "version": "1.0.0",
+          "headers": [
+            "CKMc33926.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMc33926/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DualMC33926MotorShield",
+          "version": "4.0.0",
+          "headers": [
+            "DualMC33926MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DualMC33926/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用官方扩展板标准引脚（Uno D4/7/8/9/10/12 与 A0/A1）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMc33926.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取电流反馈值。",
+            "template": "CKMc33926::currentMa<({{value:CHANNEL}})>({{value:M}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围 -400~+400；检测到故障标志时应停止输出排查短路/过温。通道号须为 1 或 2。",
+          "message": "速度范围 -400~+400；检测到故障标志时应停止输出排查短路/过温。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DualMC33926MotorShield 官方库控制两路有刷电机并检测过流/故障状态。",
+          "expected_behavior": "驱动 M1/M2 循环调速运行。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_mc33926_fault",
+      "display_name": "MC33926 发生故障？ 通道 %1",
+      "description": "驱动器出现过流或欠压故障返回真。",
+      "category": "MC33926 双路电机驱动",
+      "kind": "value",
+      "keywords": [
+        "MC33926 双路电机驱动",
+        "ck_mc33926",
+        "MC33926",
+        "H桥",
+        "Pololu"
+      ],
+      "semantics": {
+        "purpose": "驱动器出现过流或欠压故障返回真。",
+        "behavior": "驱动器出现过流或欠压故障返回真。",
+        "concepts": [
+          "MC33926 双路电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "驱动器出现过流或欠压故障返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMc33926",
+          "version": "1.0.0",
+          "headers": [
+            "CKMc33926.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMc33926/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DualMC33926MotorShield",
+          "version": "4.0.0",
+          "headers": [
+            "DualMC33926MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DualMC33926/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用官方扩展板标准引脚（Uno D4/7/8/9/10/12 与 A0/A1）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMc33926.h>"
+          },
+          {
+            "section": "expression",
+            "description": "驱动器出现过流或欠压故障返回真。",
+            "template": "CKMc33926::hasFault<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围 -400~+400；检测到故障标志时应停止输出排查短路/过温。通道号须为 1 或 2。",
+          "message": "速度范围 -400~+400；检测到故障标志时应停止输出排查短路/过温。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DualMC33926MotorShield 官方库控制两路有刷电机并检测过流/故障状态。",
+          "expected_behavior": "驱动 M1/M2 循环调速运行。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

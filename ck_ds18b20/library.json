@@ -1,0 +1,17 @@
+{
+  "id": "ck_ds18b20",
+  "name": "DS18B20 防水温度",
+  "description": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKDs18b20.h"
+  ],
+  "sentence": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
+  "category": "Sensors"
+}

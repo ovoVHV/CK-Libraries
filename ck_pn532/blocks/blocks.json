@@ -1,0 +1,56 @@
+[
+  {
+    "type": "ck_pn532_begin",
+    "message0": "初始化 PN532 (SPI) 通道 %1 CS引脚 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#345A85",
+    "tooltip": "在硬件 SPI 上初始化 PN532。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_pn532_scan",
+    "message0": "PN532 读到 NFC 卡？ 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#345A85",
+    "tooltip": "读到卡片后缓存 UID 并返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_pn532_uid",
+    "message0": "PN532 最近卡号 UID 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#345A85",
+    "tooltip": "读取最近一次缓存的卡号数值。",
+    "helpUrl": ""
+  }
+]

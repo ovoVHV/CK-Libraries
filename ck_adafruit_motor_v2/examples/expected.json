@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_adafruit_motor_v2-config",
+  "input": "ADDR",
+  "invalid": 95,
+  "repair": 96,
+  "errorCode": "CK_AFMS_V2_ADDRESS"
+}

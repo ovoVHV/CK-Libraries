@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_tsl2591_begin",
+      "kind": "statement",
+      "includes": {
+        "CKTsl2591.h": "#include <CKTsl2591.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 41, \"CK_TSL2591_ADDRESS: invalid I2C address\");\nCKTsl2591::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_tsl2591_sample",
+      "kind": "statement",
+      "includes": {
+        "CKTsl2591.h": "#include <CKTsl2591.h>"
+      },
+      "template": "CKTsl2591::sample();\n"
+    },
+    {
+      "type": "ck_tsl2591_ready",
+      "kind": "expression",
+      "includes": {
+        "CKTsl2591.h": "#include <CKTsl2591.h>"
+      },
+      "template": "CKTsl2591::ready()"
+    },
+    {
+      "type": "ck_tsl2591_lux",
+      "kind": "expression",
+      "includes": {
+        "CKTsl2591.h": "#include <CKTsl2591.h>"
+      },
+      "template": "CKTsl2591::lux()"
+    },
+    {
+      "type": "ck_tsl2591_visible",
+      "kind": "expression",
+      "includes": {
+        "CKTsl2591.h": "#include <CKTsl2591.h>"
+      },
+      "template": "CKTsl2591::visible()"
+    },
+    {
+      "type": "ck_tsl2591_infrared",
+      "kind": "expression",
+      "includes": {
+        "CKTsl2591.h": "#include <CKTsl2591.h>"
+      },
+      "template": "CKTsl2591::infrared()"
+    }
+  ]
+}

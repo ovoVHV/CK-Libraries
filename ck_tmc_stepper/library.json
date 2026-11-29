@@ -1,0 +1,17 @@
+{
+  "id": "ck_tmc_stepper",
+  "name": "TMC2209 静音步进 (UART)",
+  "description": "基于 teemuatlut/TMCStepper 官方库通过单线 UART 动态配置 TMC2209 电流、细分与无脉冲巡航。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKTmcStepper.h"
+  ],
+  "sentence": "基于 teemuatlut/TMCStepper 官方库通过单线 UART 动态配置 TMC2209 电流、细分与无脉冲巡航。",
+  "category": "Actuators"
+}

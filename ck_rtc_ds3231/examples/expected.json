@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_rtc_ds3231-config",
+  "input": "ADDR",
+  "invalid": 105,
+  "repair": 104,
+  "errorCode": "CK_DS3231_ADDRESS"
+}

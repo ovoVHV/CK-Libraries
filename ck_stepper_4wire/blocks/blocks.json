@@ -1,0 +1,88 @@
+[
+  {
+    "type": "ck_stepper_4wire_begin",
+    "message0": "初始化四线步进 通道 %1 每圈步数 %2 IN1 %3 IN2 %4 IN3 %5 IN4 %6",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SPR",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "P1",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "P2",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "P3",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "P4",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4B7C82",
+    "tooltip": "初始化四相步进电机驱动引脚。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_stepper_4wire_rpm",
+    "message0": "四线步进转速(RPM) 通道 %1 转速 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "RPM",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4B7C82",
+    "tooltip": "设置步进转动速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_stepper_4wire_step",
+    "message0": "四线步进运转 通道 %1 步数 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "STEPS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4B7C82",
+    "tooltip": "驱动电机运转指定步数。",
+    "helpUrl": ""
+  }
+]

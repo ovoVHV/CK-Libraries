@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_ltr390_begin",
+      "kind": "statement",
+      "includes": {
+        "CKLtr390.h": "#include <CKLtr390.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 83, \"CK_LTR390_ADDRESS: invalid I2C address\");\nCKLtr390::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_ltr390_sample",
+      "kind": "statement",
+      "includes": {
+        "CKLtr390.h": "#include <CKLtr390.h>"
+      },
+      "template": "CKLtr390::sample();\n"
+    },
+    {
+      "type": "ck_ltr390_ready",
+      "kind": "expression",
+      "includes": {
+        "CKLtr390.h": "#include <CKLtr390.h>"
+      },
+      "template": "CKLtr390::ready()"
+    },
+    {
+      "type": "ck_ltr390_uv",
+      "kind": "expression",
+      "includes": {
+        "CKLtr390.h": "#include <CKLtr390.h>"
+      },
+      "template": "CKLtr390::uvRaw()"
+    },
+    {
+      "type": "ck_ltr390_als",
+      "kind": "expression",
+      "includes": {
+        "CKLtr390.h": "#include <CKLtr390.h>"
+      },
+      "template": "CKLtr390::ambientRaw()"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ck_ina260",
+  "name": "INA260 精密电流功率",
+  "description": "基于 Adafruit INA260 官方库读取内置 2mΩ 分流电阻的直流电压（mV）、电流与功率。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKIna260.h"
+  ],
+  "sentence": "基于 Adafruit INA260 官方库读取内置 2mΩ 分流电阻的直流电压（mV）、电流与功率。",
+  "category": "Sensors"
+}

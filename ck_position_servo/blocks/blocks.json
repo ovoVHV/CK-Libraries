@@ -1,0 +1,79 @@
+[
+  {
+    "type": "ck_position_servo_begin",
+    "message0": "绑定位置舵机 通道 %1 引脚 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "PIN",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D97B29",
+    "tooltip": "将舵机对象绑定到指定引脚。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_position_servo_write",
+    "message0": "位置舵机转到角度 通道 %1 角度 %2 °",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ANGLE",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D97B29",
+    "tooltip": "设置舵机目标角度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_position_servo_read",
+    "message0": "位置舵机当前角度 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#D97B29",
+    "tooltip": "读取最近一次写入的目标角度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_position_servo_detach",
+    "message0": "位置舵机释放力矩 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D97B29",
+    "tooltip": "断开 PWM 输出让舵机自由旋转。",
+    "helpUrl": ""
+  }
+]

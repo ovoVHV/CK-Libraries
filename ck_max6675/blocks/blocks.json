@@ -1,0 +1,83 @@
+[
+  {
+    "type": "ck_max6675_begin",
+    "message0": "初始化 MAX6675 通道 %1 SCK %2 CS %3 SO %4",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SCK",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CS",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MISO",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#B55B34",
+    "tooltip": "绑定 MAX6675 通道和引脚。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max6675_sample",
+    "message0": "MAX6675 更新采样 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#B55B34",
+    "tooltip": "读取热电偶当前温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max6675_ready",
+    "message0": "MAX6675 就绪？ 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#B55B34",
+    "tooltip": "热电偶未开路且读数有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_max6675_temperature",
+    "message0": "MAX6675 温度（℃） 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#B55B34",
+    "tooltip": "读取 K 型热电偶温度。",
+    "helpUrl": ""
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "type": "ck_servo_easing_begin",
+    "message0": "初始化缓动舵机 通道 %1 引脚 %2 初始角 %3 °",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "PIN",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "START",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C77A2B",
+    "tooltip": "绑定舵机并设定起始位置。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_servo_easing_speed",
+    "message0": "缓动舵机角速度 通道 %1 速度(°/s) %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SPEED",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C77A2B",
+    "tooltip": "设定平滑运动角速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_servo_easing_ease",
+    "message0": "缓动平滑转到 通道 %1 目标角 %2 °",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "TARGET",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C77A2B",
+    "tooltip": "平滑缓动运行到目标角度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_servo_easing_angle",
+    "message0": "缓动舵机当前角度 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#C77A2B",
+    "tooltip": "读取当前实时角度。",
+    "helpUrl": ""
+  }
+]

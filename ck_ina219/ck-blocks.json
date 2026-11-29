@@ -1,0 +1,862 @@
+{
+  "schema_version": 2,
+  "id": "ck_ina219",
+  "display_name": "INA219 电流功率监测",
+  "description": "基于 Adafruit INA219 官方库高侧监测直流总线电压（V）、电流（mA）与功率（mW）。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_ina219_begin",
+      "display_name": "初始化 INA219 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 64。",
+      "category": "INA219 电流功率监测",
+      "kind": "statement",
+      "keywords": [
+        "INA219 电流功率监测",
+        "ck_ina219",
+        "INA219",
+        "电流",
+        "电压",
+        "功率",
+        "电量计",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 64。",
+        "behavior": "7 位 I²C 地址整数常量，默认 64。",
+        "concepts": [
+          "INA219 电流功率监测"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 64。",
+          "check": "Number",
+          "required": true,
+          "default": 64
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKIna219",
+          "version": "1.0.0",
+          "headers": [
+            "CKIna219.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKIna219/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit INA219",
+          "version": "1.2.3",
+          "headers": [
+            "Adafruit_INA219.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_INA219-1.2.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKIna219.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 64。",
+            "template": "static_assert(({{value:ADDR}}) >= 64 && ({{value:ADDR}}) <= 79, \"CK_INA219_ADDRESS: invalid I2C address\");\nCKIna219::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。",
+          "message": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit INA219 官方库高侧监测直流总线电压（V）、电流（mA）与功率（mW）。",
+          "expected_behavior": "串口 9600 定期打印 INA219 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_INA219_ADDRESS",
+          "severity": "error",
+          "message": "INA219 I²C 地址须在 64~79 (0x40~0x4F) 之间。",
+          "cause": "TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。",
+          "recovery": "将地址改回 64~79（默认 64）。"
+        }
+      ]
+    },
+    {
+      "type": "ck_ina219_sample",
+      "display_name": "INA219 更新采样",
+      "description": "读取电压、电流与功率。",
+      "category": "INA219 电流功率监测",
+      "kind": "statement",
+      "keywords": [
+        "INA219 电流功率监测",
+        "ck_ina219",
+        "INA219",
+        "电流",
+        "电压",
+        "功率",
+        "电量计",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取电压、电流与功率。",
+        "behavior": "读取电压、电流与功率。",
+        "concepts": [
+          "INA219 电流功率监测"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKIna219",
+          "version": "1.0.0",
+          "headers": [
+            "CKIna219.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKIna219/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit INA219",
+          "version": "1.2.3",
+          "headers": [
+            "Adafruit_INA219.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_INA219-1.2.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKIna219.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取电压、电流与功率。",
+            "template": "CKIna219::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。",
+          "message": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit INA219 官方库高侧监测直流总线电压（V）、电流（mA）与功率（mW）。",
+          "expected_behavior": "串口 9600 定期打印 INA219 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ina219_ready",
+      "display_name": "INA219 就绪？",
+      "description": "采样有效返回真。",
+      "category": "INA219 电流功率监测",
+      "kind": "value",
+      "keywords": [
+        "INA219 电流功率监测",
+        "ck_ina219",
+        "INA219",
+        "电流",
+        "电压",
+        "功率",
+        "电量计",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "采样有效返回真。",
+        "behavior": "采样有效返回真。",
+        "concepts": [
+          "INA219 电流功率监测"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "采样有效返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKIna219",
+          "version": "1.0.0",
+          "headers": [
+            "CKIna219.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKIna219/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit INA219",
+          "version": "1.2.3",
+          "headers": [
+            "Adafruit_INA219.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_INA219-1.2.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKIna219.h>"
+          },
+          {
+            "section": "expression",
+            "description": "采样有效返回真。",
+            "template": "CKIna219::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。",
+          "message": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit INA219 官方库高侧监测直流总线电压（V）、电流（mA）与功率（mW）。",
+          "expected_behavior": "串口 9600 定期打印 INA219 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ina219_voltage",
+      "display_name": "INA219 总线电压 (V)",
+      "description": "读取直流电压。",
+      "category": "INA219 电流功率监测",
+      "kind": "value",
+      "keywords": [
+        "INA219 电流功率监测",
+        "ck_ina219",
+        "INA219",
+        "电流",
+        "电压",
+        "功率",
+        "电量计",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取直流电压。",
+        "behavior": "读取直流电压。",
+        "concepts": [
+          "INA219 电流功率监测"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取直流电压。",
+        "unit": "V"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKIna219",
+          "version": "1.0.0",
+          "headers": [
+            "CKIna219.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKIna219/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit INA219",
+          "version": "1.2.3",
+          "headers": [
+            "Adafruit_INA219.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_INA219-1.2.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKIna219.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取直流电压。",
+            "template": "CKIna219::busVoltageV()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。",
+          "message": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit INA219 官方库高侧监测直流总线电压（V）、电流（mA）与功率（mW）。",
+          "expected_behavior": "串口 9600 定期打印 INA219 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ina219_current",
+      "display_name": "INA219 电流 (mA)",
+      "description": "读取电流（毫安）。",
+      "category": "INA219 电流功率监测",
+      "kind": "value",
+      "keywords": [
+        "INA219 电流功率监测",
+        "ck_ina219",
+        "INA219",
+        "电流",
+        "电压",
+        "功率",
+        "电量计",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取电流（毫安）。",
+        "behavior": "读取电流（毫安）。",
+        "concepts": [
+          "INA219 电流功率监测"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取电流（毫安）。",
+        "unit": "mA"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKIna219",
+          "version": "1.0.0",
+          "headers": [
+            "CKIna219.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKIna219/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit INA219",
+          "version": "1.2.3",
+          "headers": [
+            "Adafruit_INA219.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_INA219-1.2.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKIna219.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取电流（毫安）。",
+            "template": "CKIna219::currentMa()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。",
+          "message": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit INA219 官方库高侧监测直流总线电压（V）、电流（mA）与功率（mW）。",
+          "expected_behavior": "串口 9600 定期打印 INA219 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ina219_power",
+      "display_name": "INA219 功率 (mW)",
+      "description": "读取功率（毫瓦）。",
+      "category": "INA219 电流功率监测",
+      "kind": "value",
+      "keywords": [
+        "INA219 电流功率监测",
+        "ck_ina219",
+        "INA219",
+        "电流",
+        "电压",
+        "功率",
+        "电量计",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取功率（毫瓦）。",
+        "behavior": "读取功率（毫瓦）。",
+        "concepts": [
+          "INA219 电流功率监测"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取功率（毫瓦）。",
+        "unit": "mW"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKIna219",
+          "version": "1.0.0",
+          "headers": [
+            "CKIna219.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKIna219/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit INA219",
+          "version": "1.2.3",
+          "headers": [
+            "Adafruit_INA219.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_INA219-1.2.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKIna219.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取功率（毫瓦）。",
+            "template": "CKIna219::powerMw()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。",
+          "message": "使用前先初始化。TI INA219 通过 A0/A1 引脚支持 0x40~0x4F 地址。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit INA219 官方库高侧监测直流总线电压（V）、电流（mA）与功率（mW）。",
+          "expected_behavior": "串口 9600 定期打印 INA219 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

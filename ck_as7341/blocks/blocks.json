@@ -1,0 +1,68 @@
+[
+  {
+    "type": "ck_as7341_begin",
+    "message0": "初始化 AS7341 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5B62A8",
+    "tooltip": "7 位 I²C 地址整数常量，默认 57。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as7341_sample",
+    "message0": "AS7341 扫描全部光谱通道",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5B62A8",
+    "tooltip": "同步采样可见光与 NIR 通道。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as7341_ready",
+    "message0": "AS7341 就绪？",
+    "output": "Boolean",
+    "colour": "#5B62A8",
+    "tooltip": "光谱扫描成功时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as7341_red",
+    "message0": "AS7341 红色波段 (630nm)",
+    "output": "Number",
+    "colour": "#5B62A8",
+    "tooltip": "读取 F7 红色波段计数值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as7341_green",
+    "message0": "AS7341 绿色波段 (515nm)",
+    "output": "Number",
+    "colour": "#5B62A8",
+    "tooltip": "读取 F4 绿色波段计数值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as7341_blue",
+    "message0": "AS7341 蓝色波段 (445nm)",
+    "output": "Number",
+    "colour": "#5B62A8",
+    "tooltip": "读取 F2 蓝色波段计数值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_as7341_nir",
+    "message0": "AS7341 近红外波段 (NIR)",
+    "output": "Number",
+    "colour": "#5B62A8",
+    "tooltip": "读取近红外通道计数值。",
+    "helpUrl": ""
+  }
+]

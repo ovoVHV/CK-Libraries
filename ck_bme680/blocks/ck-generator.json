@@ -1,0 +1,62 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_bme680_begin",
+      "kind": "statement",
+      "includes": {
+        "CKBme680.h": "#include <CKBme680.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 118 || ({{value:ADDR}}) == 119, \"CK_BME680_ADDRESS: invalid I2C address\");\nCKBme680::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_bme680_sample",
+      "kind": "statement",
+      "includes": {
+        "CKBme680.h": "#include <CKBme680.h>"
+      },
+      "template": "CKBme680::sample();\n"
+    },
+    {
+      "type": "ck_bme680_ready",
+      "kind": "expression",
+      "includes": {
+        "CKBme680.h": "#include <CKBme680.h>"
+      },
+      "template": "CKBme680::ready()"
+    },
+    {
+      "type": "ck_bme680_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKBme680.h": "#include <CKBme680.h>"
+      },
+      "template": "CKBme680::temperature()"
+    },
+    {
+      "type": "ck_bme680_humidity",
+      "kind": "expression",
+      "includes": {
+        "CKBme680.h": "#include <CKBme680.h>"
+      },
+      "template": "CKBme680::humidity()"
+    },
+    {
+      "type": "ck_bme680_pressure",
+      "kind": "expression",
+      "includes": {
+        "CKBme680.h": "#include <CKBme680.h>"
+      },
+      "template": "CKBme680::pressureHpa()"
+    },
+    {
+      "type": "ck_bme680_gas",
+      "kind": "expression",
+      "includes": {
+        "CKBme680.h": "#include <CKBme680.h>"
+      },
+      "template": "CKBme680::gasKOhm()"
+    }
+  ]
+}

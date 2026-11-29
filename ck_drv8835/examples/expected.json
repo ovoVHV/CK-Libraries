@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_drv8835-config",
+  "input": "CHANNEL",
+  "invalid": 3,
+  "repair": 1,
+  "errorCode": "CK_DRV8835_CHANNEL"
+}

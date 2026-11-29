@@ -1,0 +1,60 @@
+[
+  {
+    "type": "ck_ina260_begin",
+    "message0": "初始化 INA260 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#A86E28",
+    "tooltip": "7 位 I²C 地址整数常量，默认 64。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ina260_sample",
+    "message0": "INA260 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#A86E28",
+    "tooltip": "读取电压、电流与功率。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ina260_ready",
+    "message0": "INA260 就绪？",
+    "output": "Boolean",
+    "colour": "#A86E28",
+    "tooltip": "采样有效返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ina260_voltage",
+    "message0": "INA260 总线电压 (mV)",
+    "output": "Number",
+    "colour": "#A86E28",
+    "tooltip": "读取总线电压（毫伏）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ina260_current",
+    "message0": "INA260 电流 (mA)",
+    "output": "Number",
+    "colour": "#A86E28",
+    "tooltip": "读取电流（毫安）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ina260_power",
+    "message0": "INA260 功率 (mW)",
+    "output": "Number",
+    "colour": "#A86E28",
+    "tooltip": "读取功率（毫瓦）。",
+    "helpUrl": ""
+  }
+]

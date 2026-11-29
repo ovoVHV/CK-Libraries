@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_drv2605_haptic_begin",
+      "kind": "statement",
+      "includes": {
+        "CKDrv2605Haptic.h": "#include <CKDrv2605Haptic.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 90, \"CK_DRV2605_ADDRESS: invalid I2C address\");\nCKDrv2605Haptic::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_drv2605_haptic_play",
+      "kind": "statement",
+      "includes": {
+        "CKDrv2605Haptic.h": "#include <CKDrv2605Haptic.h>"
+      },
+      "template": "CKDrv2605Haptic::playEffect({{value:EFF}});\n"
+    },
+    {
+      "type": "ck_drv2605_haptic_stop",
+      "kind": "statement",
+      "includes": {
+        "CKDrv2605Haptic.h": "#include <CKDrv2605Haptic.h>"
+      },
+      "template": "CKDrv2605Haptic::stop();\n"
+    }
+  ]
+}

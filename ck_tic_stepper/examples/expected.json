@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_tic_stepper-config",
+  "input": "ADDR",
+  "invalid": 128,
+  "repair": 14,
+  "errorCode": "CK_TIC_ADDRESS"
+}

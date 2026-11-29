@@ -1,0 +1,76 @@
+[
+  {
+    "type": "ck_bme280_begin",
+    "message0": "初始化 BME280 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2B6E7D",
+    "tooltip": "按给定 7 位地址初始化默认 Wire 上的 BME280 传感器。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme280_sample",
+    "message0": "BME280 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2B6E7D",
+    "tooltip": "向传感器读取并缓存最新一次温度、湿度和气压测量值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme280_ready",
+    "message0": "BME280 就绪？",
+    "output": "Boolean",
+    "colour": "#2B6E7D",
+    "tooltip": "传感器初始化成功且最近一次读数有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme280_temperature",
+    "message0": "BME280 温度（℃）",
+    "output": "Number",
+    "colour": "#2B6E7D",
+    "tooltip": "读取最近一次缓存的摄氏温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme280_humidity",
+    "message0": "BME280 相对湿度（%）",
+    "output": "Number",
+    "colour": "#2B6E7D",
+    "tooltip": "读取最近一次缓存的相对湿度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme280_pressure",
+    "message0": "BME280 气压（hPa）",
+    "output": "Number",
+    "colour": "#2B6E7D",
+    "tooltip": "读取最近一次缓存的大气压（百帕）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme280_altitude",
+    "message0": "BME280 海拔（m） 海平面气压 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "SEALEVEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#2B6E7D",
+    "tooltip": "根据当前气压与参考海平面气压估算海拔高度。",
+    "helpUrl": ""
+  }
+]

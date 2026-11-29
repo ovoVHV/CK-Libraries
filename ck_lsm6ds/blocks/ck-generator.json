@@ -1,0 +1,62 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_lsm6ds_begin",
+      "kind": "statement",
+      "includes": {
+        "CKLsm6ds.h": "#include <CKLsm6ds.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 106 || ({{value:ADDR}}) == 107, \"CK_LSM6DS_ADDRESS: invalid I2C address\");\nCKLsm6ds::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_lsm6ds_sample",
+      "kind": "statement",
+      "includes": {
+        "CKLsm6ds.h": "#include <CKLsm6ds.h>"
+      },
+      "template": "CKLsm6ds::sample();\n"
+    },
+    {
+      "type": "ck_lsm6ds_ready",
+      "kind": "expression",
+      "includes": {
+        "CKLsm6ds.h": "#include <CKLsm6ds.h>"
+      },
+      "template": "CKLsm6ds::ready()"
+    },
+    {
+      "type": "ck_lsm6ds_ax",
+      "kind": "expression",
+      "includes": {
+        "CKLsm6ds.h": "#include <CKLsm6ds.h>"
+      },
+      "template": "CKLsm6ds::accelX()"
+    },
+    {
+      "type": "ck_lsm6ds_ay",
+      "kind": "expression",
+      "includes": {
+        "CKLsm6ds.h": "#include <CKLsm6ds.h>"
+      },
+      "template": "CKLsm6ds::accelY()"
+    },
+    {
+      "type": "ck_lsm6ds_az",
+      "kind": "expression",
+      "includes": {
+        "CKLsm6ds.h": "#include <CKLsm6ds.h>"
+      },
+      "template": "CKLsm6ds::accelZ()"
+    },
+    {
+      "type": "ck_lsm6ds_gz",
+      "kind": "expression",
+      "includes": {
+        "CKLsm6ds.h": "#include <CKLsm6ds.h>"
+      },
+      "template": "CKLsm6ds::gyroZ()"
+    }
+  ]
+}

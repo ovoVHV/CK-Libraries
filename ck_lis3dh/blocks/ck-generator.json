@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_lis3dh_begin",
+      "kind": "statement",
+      "includes": {
+        "CKLis3dh.h": "#include <CKLis3dh.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 24 || ({{value:ADDR}}) == 25, \"CK_LIS3DH_ADDRESS: invalid I2C address\");\nCKLis3dh::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_lis3dh_sample",
+      "kind": "statement",
+      "includes": {
+        "CKLis3dh.h": "#include <CKLis3dh.h>"
+      },
+      "template": "CKLis3dh::sample();\n"
+    },
+    {
+      "type": "ck_lis3dh_ready",
+      "kind": "expression",
+      "includes": {
+        "CKLis3dh.h": "#include <CKLis3dh.h>"
+      },
+      "template": "CKLis3dh::ready()"
+    },
+    {
+      "type": "ck_lis3dh_ax",
+      "kind": "expression",
+      "includes": {
+        "CKLis3dh.h": "#include <CKLis3dh.h>"
+      },
+      "template": "CKLis3dh::accelX()"
+    },
+    {
+      "type": "ck_lis3dh_ay",
+      "kind": "expression",
+      "includes": {
+        "CKLis3dh.h": "#include <CKLis3dh.h>"
+      },
+      "template": "CKLis3dh::accelY()"
+    },
+    {
+      "type": "ck_lis3dh_az",
+      "kind": "expression",
+      "includes": {
+        "CKLis3dh.h": "#include <CKLis3dh.h>"
+      },
+      "template": "CKLis3dh::accelZ()"
+    }
+  ]
+}

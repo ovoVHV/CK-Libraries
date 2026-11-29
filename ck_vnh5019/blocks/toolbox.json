@@ -1,0 +1,103 @@
+{
+  "kind": "category",
+  "name": "VNH5019 大功率电机扩展板",
+  "colour": "#9E4730",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_vnh5019_begin",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_vnh5019_speeds",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "S1": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 200
+            }
+          }
+        },
+        "S2": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 200
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_vnh5019_brake",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "B1": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 400
+            }
+          }
+        },
+        "B2": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 400
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_vnh5019_cur",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "M": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "type": "ck_i2c_relay_begin",
+    "message0": "初始化 I2C 继电器 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5B7A54",
+    "tooltip": "7 位 I²C 地址整数常量，默认 17。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_i2c_relay_on",
+    "message0": "I2C 继电器吸合 通道(1~8) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CH",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5B7A54",
+    "tooltip": "闭合指定路数继电器。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_i2c_relay_off",
+    "message0": "I2C 继电器断开 通道(1~8) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CH",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5B7A54",
+    "tooltip": "断开指定路数继电器。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_i2c_relay_mask",
+    "message0": "I2C 继电器按位控制 掩码 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "MASK",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5B7A54",
+    "tooltip": "一次性按位掩码设置所有通道状态。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_i2c_relay_state",
+    "message0": "I2C 继电器当前状态掩码",
+    "output": "Number",
+    "colour": "#5B7A54",
+    "tooltip": "读取当前通道开关状态字节。",
+    "helpUrl": ""
+  }
+]

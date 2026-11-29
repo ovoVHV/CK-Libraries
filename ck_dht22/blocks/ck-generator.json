@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_dht22_begin",
+      "kind": "statement",
+      "includes": {
+        "CKDht22.h": "#include <CKDht22.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DHT22_CHANNEL: use channel 1..2\");\nCKDht22::begin<({{value:CHANNEL}})>({{value:PIN}});\n"
+    },
+    {
+      "type": "ck_dht22_sample",
+      "kind": "statement",
+      "includes": {
+        "CKDht22.h": "#include <CKDht22.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DHT22_CHANNEL: use channel 1..2\");\nCKDht22::sample<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_dht22_ready",
+      "kind": "expression",
+      "includes": {
+        "CKDht22.h": "#include <CKDht22.h>"
+      },
+      "template": "CKDht22::ready<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_dht22_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKDht22.h": "#include <CKDht22.h>"
+      },
+      "template": "CKDht22::temperature<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_dht22_humidity",
+      "kind": "expression",
+      "includes": {
+        "CKDht22.h": "#include <CKDht22.h>"
+      },
+      "template": "CKDht22::humidity<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_dht22_heat_index",
+      "kind": "expression",
+      "includes": {
+        "CKDht22.h": "#include <CKDht22.h>"
+      },
+      "template": "CKDht22::heatIndex<({{value:CHANNEL}})>()"
+    }
+  ]
+}

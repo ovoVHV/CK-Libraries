@@ -1,0 +1,41 @@
+{
+  "kind": "category",
+  "name": "INA260 精密电流功率",
+  "colour": "#A86E28",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_ina260_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 64
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina260_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina260_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina260_voltage"
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina260_current"
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina260_power"
+    }
+  ]
+}

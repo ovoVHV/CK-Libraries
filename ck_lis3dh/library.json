@@ -1,0 +1,17 @@
+{
+  "id": "ck_lis3dh",
+  "name": "LIS3DH 三轴加速度",
+  "description": "基于 Adafruit LIS3DH 官方库读取低功耗三轴加速度（m/s²）。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKLis3dh.h"
+  ],
+  "sentence": "基于 Adafruit LIS3DH 官方库读取低功耗三轴加速度（m/s²）。",
+  "category": "Sensors"
+}

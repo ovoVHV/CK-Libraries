@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_aht20_begin",
+      "kind": "statement",
+      "includes": {
+        "CKAht20.h": "#include <CKAht20.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 56 || ({{value:ADDR}}) == 57, \"CK_AHT20_ADDRESS: invalid I2C address\");\nCKAht20::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_aht20_sample",
+      "kind": "statement",
+      "includes": {
+        "CKAht20.h": "#include <CKAht20.h>"
+      },
+      "template": "CKAht20::sample();\n"
+    },
+    {
+      "type": "ck_aht20_ready",
+      "kind": "expression",
+      "includes": {
+        "CKAht20.h": "#include <CKAht20.h>"
+      },
+      "template": "CKAht20::ready()"
+    },
+    {
+      "type": "ck_aht20_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKAht20.h": "#include <CKAht20.h>"
+      },
+      "template": "CKAht20::temperature()"
+    },
+    {
+      "type": "ck_aht20_humidity",
+      "kind": "expression",
+      "includes": {
+        "CKAht20.h": "#include <CKAht20.h>"
+      },
+      "template": "CKAht20::humidity()"
+    }
+  ]
+}

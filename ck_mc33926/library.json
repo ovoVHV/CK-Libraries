@@ -1,0 +1,17 @@
+{
+  "id": "ck_mc33926",
+  "name": "MC33926 双路电机驱动",
+  "description": "基于 Pololu DualMC33926MotorShield 官方库控制两路有刷电机并检测过流/故障状态。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKMc33926.h"
+  ],
+  "sentence": "基于 Pololu DualMC33926MotorShield 官方库控制两路有刷电机并检测过流/故障状态。",
+  "category": "Actuators"
+}

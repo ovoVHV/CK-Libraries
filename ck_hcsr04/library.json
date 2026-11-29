@@ -1,0 +1,17 @@
+{
+  "id": "ck_hcsr04",
+  "name": "HC-SR04 超声波测距",
+  "description": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKHcsr04.h"
+  ],
+  "sentence": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
+  "category": "Sensors"
+}

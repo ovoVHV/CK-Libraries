@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_veml7700_begin",
+      "kind": "statement",
+      "includes": {
+        "CKVeml7700.h": "#include <CKVeml7700.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 16, \"CK_VEML7700_ADDRESS: invalid I2C address\");\nCKVeml7700::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_veml7700_sample",
+      "kind": "statement",
+      "includes": {
+        "CKVeml7700.h": "#include <CKVeml7700.h>"
+      },
+      "template": "CKVeml7700::sample();\n"
+    },
+    {
+      "type": "ck_veml7700_ready",
+      "kind": "expression",
+      "includes": {
+        "CKVeml7700.h": "#include <CKVeml7700.h>"
+      },
+      "template": "CKVeml7700::ready()"
+    },
+    {
+      "type": "ck_veml7700_lux",
+      "kind": "expression",
+      "includes": {
+        "CKVeml7700.h": "#include <CKVeml7700.h>"
+      },
+      "template": "CKVeml7700::lux()"
+    },
+    {
+      "type": "ck_veml7700_white",
+      "kind": "expression",
+      "includes": {
+        "CKVeml7700.h": "#include <CKVeml7700.h>"
+      },
+      "template": "CKVeml7700::white()"
+    }
+  ]
+}

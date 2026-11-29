@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_mpr121_begin",
+      "kind": "statement",
+      "includes": {
+        "CKMpr121.h": "#include <CKMpr121.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 90 && ({{value:ADDR}}) <= 93, \"CK_MPR121_ADDRESS: invalid I2C address\");\nCKMpr121::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_mpr121_sample",
+      "kind": "statement",
+      "includes": {
+        "CKMpr121.h": "#include <CKMpr121.h>"
+      },
+      "template": "CKMpr121::sample();\n"
+    },
+    {
+      "type": "ck_mpr121_ready",
+      "kind": "expression",
+      "includes": {
+        "CKMpr121.h": "#include <CKMpr121.h>"
+      },
+      "template": "CKMpr121::ready()"
+    },
+    {
+      "type": "ck_mpr121_touched",
+      "kind": "expression",
+      "includes": {
+        "CKMpr121.h": "#include <CKMpr121.h>"
+      },
+      "template": "CKMpr121::isTouched({{value:PAD}})"
+    },
+    {
+      "type": "ck_mpr121_mask",
+      "kind": "expression",
+      "includes": {
+        "CKMpr121.h": "#include <CKMpr121.h>"
+      },
+      "template": "CKMpr121::touchedMask()"
+    }
+  ]
+}

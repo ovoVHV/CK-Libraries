@@ -1,0 +1,94 @@
+[
+  {
+    "type": "ck_vnh5019_begin",
+    "message0": "初始化 VNH5019 扩展板 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#9E4730",
+    "tooltip": "初始化扩展板方向、PWM 与电流检测引脚。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_vnh5019_speeds",
+    "message0": "VNH5019 双路速度 通道 %1 M1 %2 M2 %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "S1",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "S2",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#9E4730",
+    "tooltip": "同时设置 M1/M2 速度与方向。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_vnh5019_brake",
+    "message0": "VNH5019 刹车 通道 %1 M1力度 %2 M2力度 %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "B1",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "B2",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#9E4730",
+    "tooltip": "施加双路主动电磁制动。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_vnh5019_cur",
+    "message0": "VNH5019 电机电流(mA) 通道 %1 电机(1/2) %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "M",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#9E4730",
+    "tooltip": "估算指定通道电机电流（毫安）。",
+    "helpUrl": ""
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_bh1750_begin",
+      "kind": "statement",
+      "includes": {
+        "CKBh1750.h": "#include <CKBh1750.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 35 || ({{value:ADDR}}) == 92, \"CK_BH1750_ADDRESS: invalid I2C address\");\nCKBh1750::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_bh1750_sample",
+      "kind": "statement",
+      "includes": {
+        "CKBh1750.h": "#include <CKBh1750.h>"
+      },
+      "template": "CKBh1750::sample();\n"
+    },
+    {
+      "type": "ck_bh1750_ready",
+      "kind": "expression",
+      "includes": {
+        "CKBh1750.h": "#include <CKBh1750.h>"
+      },
+      "template": "CKBh1750::ready()"
+    },
+    {
+      "type": "ck_bh1750_lux",
+      "kind": "expression",
+      "includes": {
+        "CKBh1750.h": "#include <CKBh1750.h>"
+      },
+      "template": "CKBh1750::lux()"
+    }
+  ]
+}

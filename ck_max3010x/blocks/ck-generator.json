@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_max3010x_begin",
+      "kind": "statement",
+      "includes": {
+        "CKMax3010x.h": "#include <CKMax3010x.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 87, \"CK_MAX3010X_ADDRESS: invalid I2C address\");\nCKMax3010x::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_max3010x_sample",
+      "kind": "statement",
+      "includes": {
+        "CKMax3010x.h": "#include <CKMax3010x.h>"
+      },
+      "template": "CKMax3010x::sample();\n"
+    },
+    {
+      "type": "ck_max3010x_ready",
+      "kind": "expression",
+      "includes": {
+        "CKMax3010x.h": "#include <CKMax3010x.h>"
+      },
+      "template": "CKMax3010x::ready()"
+    },
+    {
+      "type": "ck_max3010x_ir",
+      "kind": "expression",
+      "includes": {
+        "CKMax3010x.h": "#include <CKMax3010x.h>"
+      },
+      "template": "CKMax3010x::irValue()"
+    },
+    {
+      "type": "ck_max3010x_red",
+      "kind": "expression",
+      "includes": {
+        "CKMax3010x.h": "#include <CKMax3010x.h>"
+      },
+      "template": "CKMax3010x::redValue()"
+    }
+  ]
+}

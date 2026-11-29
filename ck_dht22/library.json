@@ -1,0 +1,17 @@
+{
+  "id": "ck_dht22",
+  "name": "DHT22 温湿度",
+  "description": "基于 Adafruit 官方 DHT sensor library 读取 DHT22 温度、湿度与体感热指数。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKDht22.h"
+  ],
+  "sentence": "基于 Adafruit 官方 DHT sensor library 读取 DHT22 温度、湿度与体感热指数。",
+  "category": "Sensors"
+}

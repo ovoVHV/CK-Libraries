@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_hmc5883l-config",
+  "input": "ADDR",
+  "invalid": 31,
+  "repair": 30,
+  "errorCode": "CK_HMC5883L_ADDRESS"
+}

@@ -1,0 +1,559 @@
+{
+  "schema_version": 2,
+  "id": "ck_vnh5019",
+  "display_name": "VNH5019 大功率电机扩展板",
+  "description": "基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_vnh5019_begin",
+      "display_name": "初始化 VNH5019 扩展板 通道 %1",
+      "description": "初始化扩展板方向、PWM 与电流检测引脚。",
+      "category": "VNH5019 大功率电机扩展板",
+      "kind": "statement",
+      "keywords": [
+        "VNH5019 大功率电机扩展板",
+        "ck_vnh5019",
+        "VNH5019",
+        "大电流电机",
+        "电流检测"
+      ],
+      "semantics": {
+        "purpose": "初始化扩展板方向、PWM 与电流检测引脚。",
+        "behavior": "初始化扩展板方向、PWM 与电流检测引脚。",
+        "concepts": [
+          "VNH5019 大功率电机扩展板"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKVnh5019",
+          "version": "1.0.0",
+          "headers": [
+            "CKVnh5019.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKVnh5019/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DualVNH5019MotorShield",
+          "version": "3.0.0",
+          "headers": [
+            "DualVNH5019MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DualVNH5019/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用官方扩展板标准引脚映射（Uno D2/4/6/7/8/9/10/12 与 A0/A1）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKVnh5019.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化扩展板方向、PWM 与电流检测引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VNH5019_CHANNEL: use channel 1..2\");\nCKVnh5019::begin<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围为 -400~+400，电流检测通过 A0/A1 读取；通道号须为 1 或 2。",
+          "message": "速度范围为 -400~+400，电流检测通过 A0/A1 读取；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。",
+          "expected_behavior": "M1/M2 周期正反转运转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_VNH5019_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_vnh5019_speeds",
+      "display_name": "VNH5019 双路速度 通道 %1 M1 %2 M2 %3",
+      "description": "同时设置 M1/M2 速度与方向。",
+      "category": "VNH5019 大功率电机扩展板",
+      "kind": "statement",
+      "keywords": [
+        "VNH5019 大功率电机扩展板",
+        "ck_vnh5019",
+        "VNH5019",
+        "大电流电机",
+        "电流检测"
+      ],
+      "semantics": {
+        "purpose": "同时设置 M1/M2 速度与方向。",
+        "behavior": "同时设置 M1/M2 速度与方向。",
+        "concepts": [
+          "VNH5019 大功率电机扩展板"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "S1",
+          "kind": "value",
+          "description": "M1 速度 -400~400。",
+          "check": "Number",
+          "required": true,
+          "default": 200
+        },
+        {
+          "name": "S2",
+          "kind": "value",
+          "description": "M2 速度 -400~400。",
+          "check": "Number",
+          "required": true,
+          "default": 200
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKVnh5019",
+          "version": "1.0.0",
+          "headers": [
+            "CKVnh5019.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKVnh5019/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DualVNH5019MotorShield",
+          "version": "3.0.0",
+          "headers": [
+            "DualVNH5019MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DualVNH5019/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用官方扩展板标准引脚映射（Uno D2/4/6/7/8/9/10/12 与 A0/A1）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKVnh5019.h>"
+          },
+          {
+            "section": "statement",
+            "description": "同时设置 M1/M2 速度与方向。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VNH5019_CHANNEL: use channel 1..2\");\nCKVnh5019::setSpeeds<({{value:CHANNEL}})>({{value:S1}}, {{value:S2}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围为 -400~+400，电流检测通过 A0/A1 读取；通道号须为 1 或 2。",
+          "message": "速度范围为 -400~+400，电流检测通过 A0/A1 读取；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。",
+          "expected_behavior": "M1/M2 周期正反转运转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_VNH5019_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_vnh5019_brake",
+      "display_name": "VNH5019 刹车 通道 %1 M1力度 %2 M2力度 %3",
+      "description": "施加双路主动电磁制动。",
+      "category": "VNH5019 大功率电机扩展板",
+      "kind": "statement",
+      "keywords": [
+        "VNH5019 大功率电机扩展板",
+        "ck_vnh5019",
+        "VNH5019",
+        "大电流电机",
+        "电流检测"
+      ],
+      "semantics": {
+        "purpose": "施加双路主动电磁制动。",
+        "behavior": "施加双路主动电磁制动。",
+        "concepts": [
+          "VNH5019 大功率电机扩展板"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "B1",
+          "kind": "value",
+          "description": "M1 刹车力度 0~400。",
+          "check": "Number",
+          "required": true,
+          "default": 400
+        },
+        {
+          "name": "B2",
+          "kind": "value",
+          "description": "M2 刹车力度 0~400。",
+          "check": "Number",
+          "required": true,
+          "default": 400
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKVnh5019",
+          "version": "1.0.0",
+          "headers": [
+            "CKVnh5019.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKVnh5019/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DualVNH5019MotorShield",
+          "version": "3.0.0",
+          "headers": [
+            "DualVNH5019MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DualVNH5019/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用官方扩展板标准引脚映射（Uno D2/4/6/7/8/9/10/12 与 A0/A1）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKVnh5019.h>"
+          },
+          {
+            "section": "statement",
+            "description": "施加双路主动电磁制动。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VNH5019_CHANNEL: use channel 1..2\");\nCKVnh5019::setBrakes<({{value:CHANNEL}})>({{value:B1}}, {{value:B2}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围为 -400~+400，电流检测通过 A0/A1 读取；通道号须为 1 或 2。",
+          "message": "速度范围为 -400~+400，电流检测通过 A0/A1 读取；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。",
+          "expected_behavior": "M1/M2 周期正反转运转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_VNH5019_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_vnh5019_cur",
+      "display_name": "VNH5019 电机电流(mA) 通道 %1 电机(1/2) %2",
+      "description": "估算指定通道电机电流（毫安）。",
+      "category": "VNH5019 大功率电机扩展板",
+      "kind": "value",
+      "keywords": [
+        "VNH5019 大功率电机扩展板",
+        "ck_vnh5019",
+        "VNH5019",
+        "大电流电机",
+        "电流检测"
+      ],
+      "semantics": {
+        "purpose": "估算指定通道电机电流（毫安）。",
+        "behavior": "估算指定通道电机电流（毫安）。",
+        "concepts": [
+          "VNH5019 大功率电机扩展板"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "M",
+          "kind": "value",
+          "description": "电机号 1 或 2。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "估算指定通道电机电流（毫安）。",
+        "unit": "mA"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKVnh5019",
+          "version": "1.0.0",
+          "headers": [
+            "CKVnh5019.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKVnh5019/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DualVNH5019MotorShield",
+          "version": "3.0.0",
+          "headers": [
+            "DualVNH5019MotorShield.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DualVNH5019/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用官方扩展板标准引脚映射（Uno D2/4/6/7/8/9/10/12 与 A0/A1）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKVnh5019.h>"
+          },
+          {
+            "section": "expression",
+            "description": "估算指定通道电机电流（毫安）。",
+            "template": "CKVnh5019::currentMa<({{value:CHANNEL}})>({{value:M}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "速度范围为 -400~+400，电流检测通过 A0/A1 读取；通道号须为 1 或 2。",
+          "message": "速度范围为 -400~+400，电流检测通过 A0/A1 读取；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。",
+          "expected_behavior": "M1/M2 周期正反转运转。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_ccs811_begin",
+      "kind": "statement",
+      "includes": {
+        "CKCcs811.h": "#include <CKCcs811.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 90 || ({{value:ADDR}}) == 91, \"CK_CCS811_ADDRESS: invalid I2C address\");\nCKCcs811::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_ccs811_sample",
+      "kind": "statement",
+      "includes": {
+        "CKCcs811.h": "#include <CKCcs811.h>"
+      },
+      "template": "CKCcs811::sample();\n"
+    },
+    {
+      "type": "ck_ccs811_ready",
+      "kind": "expression",
+      "includes": {
+        "CKCcs811.h": "#include <CKCcs811.h>"
+      },
+      "template": "CKCcs811::ready()"
+    },
+    {
+      "type": "ck_ccs811_eco2",
+      "kind": "expression",
+      "includes": {
+        "CKCcs811.h": "#include <CKCcs811.h>"
+      },
+      "template": "CKCcs811::eco2()"
+    },
+    {
+      "type": "ck_ccs811_tvoc",
+      "kind": "expression",
+      "includes": {
+        "CKCcs811.h": "#include <CKCcs811.h>"
+      },
+      "template": "CKCcs811::tvoc()"
+    }
+  ]
+}

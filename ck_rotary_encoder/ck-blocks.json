@@ -1,0 +1,711 @@
+{
+  "schema_version": 2,
+  "id": "ck_rotary_encoder",
+  "display_name": "旋转编码器",
+  "description": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_rotary_encoder_begin",
+      "display_name": "初始化旋转编码器 通道 %1 A相 %2 B相 %3",
+      "description": "绑定编码器 A/B 相数字输入引脚。",
+      "category": "旋转编码器",
+      "kind": "statement",
+      "keywords": [
+        "旋转编码器",
+        "ck_rotary_encoder",
+        "编码器",
+        "EC11",
+        "正交脉冲"
+      ],
+      "semantics": {
+        "purpose": "绑定编码器 A/B 相数字输入引脚。",
+        "behavior": "绑定编码器 A/B 相数字输入引脚。",
+        "concepts": [
+          "旋转编码器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "PINA",
+          "kind": "value",
+          "description": "编码器 A 相引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 2
+        },
+        {
+          "name": "PINB",
+          "kind": "value",
+          "description": "编码器 B 相引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRotaryEncoder",
+          "version": "1.0.0",
+          "headers": [
+            "CKRotaryEncoder.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRotaryEncoder/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RotaryEncoder",
+          "version": "1.6.0",
+          "headers": [
+            "RotaryEncoder.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/RotaryEncoder-1.6.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "pina",
+            "description": "编码器 A 相",
+            "source": {
+              "kind": "input",
+              "name": "PINA"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "pinb",
+            "description": "编码器 B 相",
+            "source": {
+              "kind": "input",
+              "name": "PINB"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "pina",
+              "resource": {
+                "kind": "input",
+                "name": "PINA",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            },
+            {
+              "id": "pinb",
+              "resource": {
+                "kind": "input",
+                "name": "PINB",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路编码器独占 A/B 两路数字输入引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRotaryEncoder.h>"
+          },
+          {
+            "section": "statement",
+            "description": "绑定编码器 A/B 相数字输入引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ENC_CHANNEL: use channel 1..2\");\nCKRotaryEncoder::begin<({{value:CHANNEL}})>({{value:PINA}}, {{value:PINB}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。",
+          "message": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
+          "expected_behavior": "串口 9600 输出编码器当前累计步数与方向。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ENC_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_rotary_encoder_tick",
+      "display_name": "编码器轮询采样 通道 %1",
+      "description": "读取当前引脚状态并更新计数。",
+      "category": "旋转编码器",
+      "kind": "statement",
+      "keywords": [
+        "旋转编码器",
+        "ck_rotary_encoder",
+        "编码器",
+        "EC11",
+        "正交脉冲"
+      ],
+      "semantics": {
+        "purpose": "读取当前引脚状态并更新计数。",
+        "behavior": "读取当前引脚状态并更新计数。",
+        "concepts": [
+          "旋转编码器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRotaryEncoder",
+          "version": "1.0.0",
+          "headers": [
+            "CKRotaryEncoder.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRotaryEncoder/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RotaryEncoder",
+          "version": "1.6.0",
+          "headers": [
+            "RotaryEncoder.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/RotaryEncoder-1.6.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路编码器独占 A/B 两路数字输入引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRotaryEncoder.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取当前引脚状态并更新计数。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ENC_CHANNEL: use channel 1..2\");\nCKRotaryEncoder::tick<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。",
+          "message": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
+          "expected_behavior": "串口 9600 输出编码器当前累计步数与方向。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ENC_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_rotary_encoder_position",
+      "display_name": "编码器位置 通道 %1",
+      "description": "读取当前累计步数。",
+      "category": "旋转编码器",
+      "kind": "value",
+      "keywords": [
+        "旋转编码器",
+        "ck_rotary_encoder",
+        "编码器",
+        "EC11",
+        "正交脉冲"
+      ],
+      "semantics": {
+        "purpose": "读取当前累计步数。",
+        "behavior": "读取当前累计步数。",
+        "concepts": [
+          "旋转编码器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取当前累计步数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRotaryEncoder",
+          "version": "1.0.0",
+          "headers": [
+            "CKRotaryEncoder.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRotaryEncoder/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RotaryEncoder",
+          "version": "1.6.0",
+          "headers": [
+            "RotaryEncoder.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/RotaryEncoder-1.6.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路编码器独占 A/B 两路数字输入引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRotaryEncoder.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取当前累计步数。",
+            "template": "CKRotaryEncoder::position<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。",
+          "message": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
+          "expected_behavior": "串口 9600 输出编码器当前累计步数与方向。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rotary_encoder_direction",
+      "display_name": "编码器方向 通道 %1",
+      "description": "返回 1 (顺时针)、-1 (逆时针) 或 0。",
+      "category": "旋转编码器",
+      "kind": "value",
+      "keywords": [
+        "旋转编码器",
+        "ck_rotary_encoder",
+        "编码器",
+        "EC11",
+        "正交脉冲"
+      ],
+      "semantics": {
+        "purpose": "返回 1 (顺时针)、-1 (逆时针) 或 0。",
+        "behavior": "返回 1 (顺时针)、-1 (逆时针) 或 0。",
+        "concepts": [
+          "旋转编码器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "返回 1 (顺时针)、-1 (逆时针) 或 0。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRotaryEncoder",
+          "version": "1.0.0",
+          "headers": [
+            "CKRotaryEncoder.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRotaryEncoder/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RotaryEncoder",
+          "version": "1.6.0",
+          "headers": [
+            "RotaryEncoder.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/RotaryEncoder-1.6.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路编码器独占 A/B 两路数字输入引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRotaryEncoder.h>"
+          },
+          {
+            "section": "expression",
+            "description": "返回 1 (顺时针)、-1 (逆时针) 或 0。",
+            "template": "CKRotaryEncoder::direction<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。",
+          "message": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
+          "expected_behavior": "串口 9600 输出编码器当前累计步数与方向。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rotary_encoder_reset",
+      "display_name": "编码器置零位置 通道 %1 目标 %2",
+      "description": "重设编码器计数起点。",
+      "category": "旋转编码器",
+      "kind": "statement",
+      "keywords": [
+        "旋转编码器",
+        "ck_rotary_encoder",
+        "编码器",
+        "EC11",
+        "正交脉冲"
+      ],
+      "semantics": {
+        "purpose": "重设编码器计数起点。",
+        "behavior": "重设编码器计数起点。",
+        "concepts": [
+          "旋转编码器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "POS",
+          "kind": "value",
+          "description": "新基准位置。",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRotaryEncoder",
+          "version": "1.0.0",
+          "headers": [
+            "CKRotaryEncoder.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRotaryEncoder/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "RotaryEncoder",
+          "version": "1.6.0",
+          "headers": [
+            "RotaryEncoder.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/RotaryEncoder-1.6.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路编码器独占 A/B 两路数字输入引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRotaryEncoder.h>"
+          },
+          {
+            "section": "statement",
+            "description": "重设编码器计数起点。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ENC_CHANNEL: use channel 1..2\");\nCKRotaryEncoder::setPosition<({{value:CHANNEL}})>({{value:POS}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。",
+          "message": "需在主循环高频率调用“轮询编码器”避免丢步；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
+          "expected_behavior": "串口 9600 输出编码器当前累计步数与方向。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ENC_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    }
+  ]
+}

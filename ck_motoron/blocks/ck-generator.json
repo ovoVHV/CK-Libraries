@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_motoron_begin",
+      "kind": "statement",
+      "includes": {
+        "CKMotoron.h": "#include <CKMotoron.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 1 && ({{value:ADDR}}) <= 127, \"CK_MOTORON_ADDRESS: use 1..127 (default 16)\");\nCKMotoron::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_motoron_speed",
+      "kind": "statement",
+      "includes": {
+        "CKMotoron.h": "#include <CKMotoron.h>"
+      },
+      "template": "CKMotoron::setSpeed({{value:MCH}}, {{value:SPD}});\n"
+    },
+    {
+      "type": "ck_motoron_stop",
+      "kind": "statement",
+      "includes": {
+        "CKMotoron.h": "#include <CKMotoron.h>"
+      },
+      "template": "CKMotoron::stopAll();\n"
+    }
+  ]
+}

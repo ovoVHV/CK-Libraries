@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_apds9960_begin",
+      "kind": "statement",
+      "includes": {
+        "CKApds9960.h": "#include <CKApds9960.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 57, \"CK_APDS9960_ADDRESS: invalid I2C address\");\nCKApds9960::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_apds9960_sample",
+      "kind": "statement",
+      "includes": {
+        "CKApds9960.h": "#include <CKApds9960.h>"
+      },
+      "template": "CKApds9960::sample();\n"
+    },
+    {
+      "type": "ck_apds9960_ready",
+      "kind": "expression",
+      "includes": {
+        "CKApds9960.h": "#include <CKApds9960.h>"
+      },
+      "template": "CKApds9960::ready()"
+    },
+    {
+      "type": "ck_apds9960_prox",
+      "kind": "expression",
+      "includes": {
+        "CKApds9960.h": "#include <CKApds9960.h>"
+      },
+      "template": "CKApds9960::proximity()"
+    },
+    {
+      "type": "ck_apds9960_gest",
+      "kind": "expression",
+      "includes": {
+        "CKApds9960.h": "#include <CKApds9960.h>"
+      },
+      "template": "CKApds9960::gesture()"
+    },
+    {
+      "type": "ck_apds9960_red",
+      "kind": "expression",
+      "includes": {
+        "CKApds9960.h": "#include <CKApds9960.h>"
+      },
+      "template": "CKApds9960::red()"
+    }
+  ]
+}

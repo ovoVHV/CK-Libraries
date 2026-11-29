@@ -1,0 +1,41 @@
+{
+  "kind": "category",
+  "name": "HMC5883L 电子罗盘",
+  "colour": "#4E7C8C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_hmc5883l_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 30
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hmc5883l_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_hmc5883l_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_hmc5883l_heading"
+    },
+    {
+      "kind": "block",
+      "type": "ck_hmc5883l_mx"
+    },
+    {
+      "kind": "block",
+      "type": "ck_hmc5883l_my"
+    }
+  ]
+}

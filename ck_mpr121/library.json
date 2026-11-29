@@ -1,0 +1,17 @@
+{
+  "id": "ck_mpr121",
+  "name": "MPR121 12路电容触摸",
+  "description": "基于 Adafruit MPR121 官方库读取 12 路电容式触摸电极状态与按位掩码。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKMpr121.h"
+  ],
+  "sentence": "基于 Adafruit MPR121 官方库读取 12 路电容式触摸电极状态与按位掩码。",
+  "category": "Sensors"
+}

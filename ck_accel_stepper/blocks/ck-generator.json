@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_accel_stepper_begin",
+      "kind": "statement",
+      "includes": {
+        "CKAccelStepper.h": "#include <CKAccelStepper.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ACCELSTEP_CHANNEL: use channel 1..2\");\nCKAccelStepper::begin<({{value:CHANNEL}})>({{value:STEP}}, {{value:DIR}}, {{value:MAXSPD}}, {{value:ACCEL}});\n"
+    },
+    {
+      "type": "ck_accel_stepper_move_to",
+      "kind": "statement",
+      "includes": {
+        "CKAccelStepper.h": "#include <CKAccelStepper.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ACCELSTEP_CHANNEL: use channel 1..2\");\nCKAccelStepper::moveTo<({{value:CHANNEL}})>({{value:POS}});\n"
+    },
+    {
+      "type": "ck_accel_stepper_run_blocking",
+      "kind": "statement",
+      "includes": {
+        "CKAccelStepper.h": "#include <CKAccelStepper.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ACCELSTEP_CHANNEL: use channel 1..2\");\nCKAccelStepper::runBlocking<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_accel_stepper_run_step",
+      "kind": "expression",
+      "includes": {
+        "CKAccelStepper.h": "#include <CKAccelStepper.h>"
+      },
+      "template": "CKAccelStepper::runStep<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_accel_stepper_pos",
+      "kind": "expression",
+      "includes": {
+        "CKAccelStepper.h": "#include <CKAccelStepper.h>"
+      },
+      "template": "CKAccelStepper::position<({{value:CHANNEL}})>()"
+    }
+  ]
+}

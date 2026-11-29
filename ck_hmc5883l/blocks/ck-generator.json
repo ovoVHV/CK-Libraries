@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_hmc5883l_begin",
+      "kind": "statement",
+      "includes": {
+        "CKHmc5883l.h": "#include <CKHmc5883l.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 30, \"CK_HMC5883L_ADDRESS: invalid I2C address\");\nCKHmc5883l::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_hmc5883l_sample",
+      "kind": "statement",
+      "includes": {
+        "CKHmc5883l.h": "#include <CKHmc5883l.h>"
+      },
+      "template": "CKHmc5883l::sample();\n"
+    },
+    {
+      "type": "ck_hmc5883l_ready",
+      "kind": "expression",
+      "includes": {
+        "CKHmc5883l.h": "#include <CKHmc5883l.h>"
+      },
+      "template": "CKHmc5883l::ready()"
+    },
+    {
+      "type": "ck_hmc5883l_heading",
+      "kind": "expression",
+      "includes": {
+        "CKHmc5883l.h": "#include <CKHmc5883l.h>"
+      },
+      "template": "CKHmc5883l::headingDeg()"
+    },
+    {
+      "type": "ck_hmc5883l_mx",
+      "kind": "expression",
+      "includes": {
+        "CKHmc5883l.h": "#include <CKHmc5883l.h>"
+      },
+      "template": "CKHmc5883l::magX()"
+    },
+    {
+      "type": "ck_hmc5883l_my",
+      "kind": "expression",
+      "includes": {
+        "CKHmc5883l.h": "#include <CKHmc5883l.h>"
+      },
+      "template": "CKHmc5883l::magY()"
+    }
+  ]
+}

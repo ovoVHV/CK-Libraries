@@ -1,0 +1,69 @@
+[
+  {
+    "type": "ck_sht31_begin",
+    "message0": "初始化 SHT31 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2F8066",
+    "tooltip": "7 位 I²C 地址整数常量，当前默认 68。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sht31_sample",
+    "message0": "SHT31 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2F8066",
+    "tooltip": "向传感器请求并缓存最新一次测量数据。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sht31_ready",
+    "message0": "SHT31 就绪？",
+    "output": "Boolean",
+    "colour": "#2F8066",
+    "tooltip": "传感器初始化成功且读数有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sht31_temperature",
+    "message0": "SHT31 温度（℃）",
+    "output": "Number",
+    "colour": "#2F8066",
+    "tooltip": "读取摄氏温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sht31_humidity",
+    "message0": "SHT31 湿度（%RH）",
+    "output": "Number",
+    "colour": "#2F8066",
+    "tooltip": "读取相对湿度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sht31_heater",
+    "message0": "SHT31 加热器 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ON",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2F8066",
+    "tooltip": "控制内置加热器。",
+    "helpUrl": ""
+  }
+]

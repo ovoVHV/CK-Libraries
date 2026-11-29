@@ -1,0 +1,100 @@
+[
+  {
+    "type": "ck_rotary_encoder_begin",
+    "message0": "初始化旋转编码器 通道 %1 A相 %2 B相 %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "PINA",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "PINB",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4F637D",
+    "tooltip": "绑定编码器 A/B 相数字输入引脚。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rotary_encoder_tick",
+    "message0": "编码器轮询采样 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4F637D",
+    "tooltip": "读取当前引脚状态并更新计数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rotary_encoder_position",
+    "message0": "编码器位置 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#4F637D",
+    "tooltip": "读取当前累计步数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rotary_encoder_direction",
+    "message0": "编码器方向 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#4F637D",
+    "tooltip": "返回 1 (顺时针)、-1 (逆时针) 或 0。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rotary_encoder_reset",
+    "message0": "编码器置零位置 通道 %1 目标 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "POS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4F637D",
+    "tooltip": "重设编码器计数起点。",
+    "helpUrl": ""
+  }
+]

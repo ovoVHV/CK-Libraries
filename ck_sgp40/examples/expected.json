@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_sgp40-config",
+  "input": "ADDR",
+  "invalid": 90,
+  "repair": 89,
+  "errorCode": "CK_SGP40_ADDRESS"
+}

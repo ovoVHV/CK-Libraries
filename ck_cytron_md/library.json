@@ -1,0 +1,17 @@
+{
+  "id": "ck_cytron_md",
+  "name": "Cytron MD 直流电机驱动",
+  "description": "基于 Cytron Motor Drivers 官方库控制 Cytron MD10C/MD13S/MDD10A 等 PWM+DIR 大电流驱动器。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKCytronMd.h"
+  ],
+  "sentence": "基于 Cytron Motor Drivers 官方库控制 Cytron MD10C/MD13S/MDD10A 等 PWM+DIR 大电流驱动器。",
+  "category": "Actuators"
+}

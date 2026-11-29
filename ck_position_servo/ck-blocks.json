@@ -1,0 +1,555 @@
+{
+  "schema_version": 2,
+  "id": "ck_position_servo",
+  "display_name": "标准位置舵机 (AVR)",
+  "description": "基于 Arduino 官方 Servo 库在 AVR 主控上控制 0~180° 位置舵机（ESP32 请选用 ESP32 舵机或 ServoEasing 库）。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr"
+    ],
+    "boards": [
+      "arduino:avr:uno"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_position_servo_begin",
+      "display_name": "绑定位置舵机 通道 %1 引脚 %2",
+      "description": "将舵机对象绑定到指定引脚。",
+      "category": "标准位置舵机 (AVR)",
+      "kind": "statement",
+      "keywords": [
+        "标准位置舵机 (AVR)",
+        "ck_position_servo",
+        "舵机",
+        "Servo",
+        "PWM",
+        "角度"
+      ],
+      "semantics": {
+        "purpose": "将舵机对象绑定到指定引脚。",
+        "behavior": "将舵机对象绑定到指定引脚。",
+        "concepts": [
+          "标准位置舵机 (AVR)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "PIN",
+          "kind": "value",
+          "description": "舵机信号引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 9
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKPositionServo",
+          "version": "1.0.0",
+          "headers": [
+            "CKPositionServo.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKPositionServo/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Servo",
+          "version": "1.3.0",
+          "headers": [
+            "Servo.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/Servo-1.3.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "pin",
+            "description": "舵机信号引脚",
+            "source": {
+              "kind": "input",
+              "name": "PIN"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "pin",
+              "resource": {
+                "kind": "input",
+                "name": "PIN",
+                "valueType": "id"
+              },
+              "role": "servo-signal",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno"
+        ],
+        "architectures": [
+          "avr"
+        ],
+        "notes": [
+          "每次绑定占用 1 路数字 PWM/舵机输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKPositionServo.h>"
+          },
+          {
+            "section": "statement",
+            "description": "将舵机对象绑定到指定引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_SERVO_CHANNEL: use channel 1..2\");\nCKPositionServo::attach<({{value:CHANNEL}})>({{value:PIN}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "大功率舵机请使用外部 5V 独立电源并共地；AVR 上占用 Timer1（可能影响 Pin 9/10 PWM）。通道号须为 1 或 2。",
+          "message": "大功率舵机请使用外部 5V 独立电源并共地；AVR 上占用 Timer1（可能影响 Pin 9/10 PWM）。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Arduino 官方 Servo 库在 AVR 主控上控制 0~180° 位置舵机（ESP32 请选用 ESP32 舵机或 ServoEasing 库）。",
+          "expected_behavior": "舵机每隔 1 秒在 30° 与 120° 之间往复转动。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_SERVO_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_position_servo_write",
+      "display_name": "位置舵机转到角度 通道 %1 角度 %2 °",
+      "description": "设置舵机目标角度。",
+      "category": "标准位置舵机 (AVR)",
+      "kind": "statement",
+      "keywords": [
+        "标准位置舵机 (AVR)",
+        "ck_position_servo",
+        "舵机",
+        "Servo",
+        "PWM",
+        "角度"
+      ],
+      "semantics": {
+        "purpose": "设置舵机目标角度。",
+        "behavior": "设置舵机目标角度。",
+        "concepts": [
+          "标准位置舵机 (AVR)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "ANGLE",
+          "kind": "value",
+          "description": "目标角度 0~180°。",
+          "check": "Number",
+          "required": true,
+          "default": 90
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKPositionServo",
+          "version": "1.0.0",
+          "headers": [
+            "CKPositionServo.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKPositionServo/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Servo",
+          "version": "1.3.0",
+          "headers": [
+            "Servo.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/Servo-1.3.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno"
+        ],
+        "architectures": [
+          "avr"
+        ],
+        "notes": [
+          "每次绑定占用 1 路数字 PWM/舵机输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKPositionServo.h>"
+          },
+          {
+            "section": "statement",
+            "description": "设置舵机目标角度。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_SERVO_CHANNEL: use channel 1..2\");\nCKPositionServo::writeAngle<({{value:CHANNEL}})>({{value:ANGLE}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "大功率舵机请使用外部 5V 独立电源并共地；AVR 上占用 Timer1（可能影响 Pin 9/10 PWM）。通道号须为 1 或 2。",
+          "message": "大功率舵机请使用外部 5V 独立电源并共地；AVR 上占用 Timer1（可能影响 Pin 9/10 PWM）。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Arduino 官方 Servo 库在 AVR 主控上控制 0~180° 位置舵机（ESP32 请选用 ESP32 舵机或 ServoEasing 库）。",
+          "expected_behavior": "舵机每隔 1 秒在 30° 与 120° 之间往复转动。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_SERVO_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_position_servo_read",
+      "display_name": "位置舵机当前角度 通道 %1",
+      "description": "读取最近一次写入的目标角度。",
+      "category": "标准位置舵机 (AVR)",
+      "kind": "value",
+      "keywords": [
+        "标准位置舵机 (AVR)",
+        "ck_position_servo",
+        "舵机",
+        "Servo",
+        "PWM",
+        "角度"
+      ],
+      "semantics": {
+        "purpose": "读取最近一次写入的目标角度。",
+        "behavior": "读取最近一次写入的目标角度。",
+        "concepts": [
+          "标准位置舵机 (AVR)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取最近一次写入的目标角度。",
+        "unit": "deg"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKPositionServo",
+          "version": "1.0.0",
+          "headers": [
+            "CKPositionServo.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKPositionServo/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Servo",
+          "version": "1.3.0",
+          "headers": [
+            "Servo.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/Servo-1.3.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno"
+        ],
+        "architectures": [
+          "avr"
+        ],
+        "notes": [
+          "每次绑定占用 1 路数字 PWM/舵机输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKPositionServo.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取最近一次写入的目标角度。",
+            "template": "CKPositionServo::readAngle<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "大功率舵机请使用外部 5V 独立电源并共地；AVR 上占用 Timer1（可能影响 Pin 9/10 PWM）。通道号须为 1 或 2。",
+          "message": "大功率舵机请使用外部 5V 独立电源并共地；AVR 上占用 Timer1（可能影响 Pin 9/10 PWM）。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Arduino 官方 Servo 库在 AVR 主控上控制 0~180° 位置舵机（ESP32 请选用 ESP32 舵机或 ServoEasing 库）。",
+          "expected_behavior": "舵机每隔 1 秒在 30° 与 120° 之间往复转动。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_position_servo_detach",
+      "display_name": "位置舵机释放力矩 通道 %1",
+      "description": "断开 PWM 输出让舵机自由旋转。",
+      "category": "标准位置舵机 (AVR)",
+      "kind": "statement",
+      "keywords": [
+        "标准位置舵机 (AVR)",
+        "ck_position_servo",
+        "舵机",
+        "Servo",
+        "PWM",
+        "角度"
+      ],
+      "semantics": {
+        "purpose": "断开 PWM 输出让舵机自由旋转。",
+        "behavior": "断开 PWM 输出让舵机自由旋转。",
+        "concepts": [
+          "标准位置舵机 (AVR)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKPositionServo",
+          "version": "1.0.0",
+          "headers": [
+            "CKPositionServo.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKPositionServo/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Servo",
+          "version": "1.3.0",
+          "headers": [
+            "Servo.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/Servo-1.3.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno"
+        ],
+        "architectures": [
+          "avr"
+        ],
+        "notes": [
+          "每次绑定占用 1 路数字 PWM/舵机输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKPositionServo.h>"
+          },
+          {
+            "section": "statement",
+            "description": "断开 PWM 输出让舵机自由旋转。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_SERVO_CHANNEL: use channel 1..2\");\nCKPositionServo::detach<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "大功率舵机请使用外部 5V 独立电源并共地；AVR 上占用 Timer1（可能影响 Pin 9/10 PWM）。通道号须为 1 或 2。",
+          "message": "大功率舵机请使用外部 5V 独立电源并共地；AVR 上占用 Timer1（可能影响 Pin 9/10 PWM）。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Arduino 官方 Servo 库在 AVR 主控上控制 0~180° 位置舵机（ESP32 请选用 ESP32 舵机或 ServoEasing 库）。",
+          "expected_behavior": "舵机每隔 1 秒在 30° 与 120° 之间往复转动。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_SERVO_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    }
+  ]
+}

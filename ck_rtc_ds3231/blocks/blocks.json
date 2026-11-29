@@ -1,0 +1,126 @@
+[
+  {
+    "type": "ck_rtc_ds3231_begin",
+    "message0": "初始化 DS3231 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4E6B85",
+    "tooltip": "7 位 I²C 地址整数常量，默认 104。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rtc_ds3231_adjust",
+    "message0": "DS3231 校时 年 %1 月 %2 日 %3 时 %4 分 %5 秒 %6",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "Y",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "M",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "D",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "HH",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MM",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4E6B85",
+    "tooltip": "写入日期和时间到 DS3231。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rtc_ds3231_sample",
+    "message0": "DS3231 更新时间读取",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4E6B85",
+    "tooltip": "读取并缓存当前时间与温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rtc_ds3231_ready",
+    "message0": "DS3231 就绪？",
+    "output": "Boolean",
+    "colour": "#4E6B85",
+    "tooltip": "时间有效返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rtc_ds3231_year",
+    "message0": "DS3231 年",
+    "output": "Number",
+    "colour": "#4E6B85",
+    "tooltip": "读取年份。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rtc_ds3231_month",
+    "message0": "DS3231 月",
+    "output": "Number",
+    "colour": "#4E6B85",
+    "tooltip": "读取月份。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rtc_ds3231_day",
+    "message0": "DS3231 日",
+    "output": "Number",
+    "colour": "#4E6B85",
+    "tooltip": "读取日期。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rtc_ds3231_hour",
+    "message0": "DS3231 时",
+    "output": "Number",
+    "colour": "#4E6B85",
+    "tooltip": "读取小时。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rtc_ds3231_minute",
+    "message0": "DS3231 分",
+    "output": "Number",
+    "colour": "#4E6B85",
+    "tooltip": "读取分钟。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rtc_ds3231_second",
+    "message0": "DS3231 秒",
+    "output": "Number",
+    "colour": "#4E6B85",
+    "tooltip": "读取秒数。",
+    "helpUrl": ""
+  }
+]

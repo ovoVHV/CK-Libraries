@@ -1,0 +1,73 @@
+[
+  {
+    "type": "ck_a4988_stepper_begin",
+    "message0": "初始化 A4988 细分 %1 整步/圈 %2 DIR %3 STEP %4 转速(RPM) %5",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "MICROSTEP",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SPR",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DIR",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "STEP",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "RPM",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4E7B8C",
+    "tooltip": "配置 A4988 参数并初始化。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_a4988_stepper_rotate",
+    "message0": "A4988 旋转角度 (°) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "DEG",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4E7B8C",
+    "tooltip": "按细分与转速旋转指定角度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_a4988_stepper_move",
+    "message0": "A4988 移动微步数 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "STEPS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4E7B8C",
+    "tooltip": "直接运行指定微步数。",
+    "helpUrl": ""
+  }
+]

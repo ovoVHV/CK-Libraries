@@ -1,0 +1,83 @@
+[
+  {
+    "type": "ck_mc33926_begin",
+    "message0": "初始化 MC33926 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#A15035",
+    "tooltip": "初始化双路 MC33926 扩展板。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mc33926_speeds",
+    "message0": "MC33926 设置双路速度 通道 %1 M1 %2 M2 %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "S1",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "S2",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#A15035",
+    "tooltip": "同时设置两路速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mc33926_cur",
+    "message0": "MC33926 电流(mA) 通道 %1 电机(1/2) %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "M",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#A15035",
+    "tooltip": "读取电流反馈值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mc33926_fault",
+    "message0": "MC33926 发生故障？ 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#A15035",
+    "tooltip": "驱动器出现过流或欠压故障返回真。",
+    "helpUrl": ""
+  }
+]

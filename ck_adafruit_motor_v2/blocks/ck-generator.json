@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_adafruit_motor_v2_begin",
+      "kind": "statement",
+      "includes": {
+        "CKAdafruitMotorV2.h": "#include <CKAdafruitMotorV2.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 96 && ({{value:ADDR}}) <= 127, \"CK_AFMS_V2_ADDRESS: invalid I2C address\");\nCKAdafruitMotorV2::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_adafruit_motor_v2_run",
+      "kind": "statement",
+      "includes": {
+        "CKAdafruitMotorV2.h": "#include <CKAdafruitMotorV2.h>"
+      },
+      "template": "CKAdafruitMotorV2::runMotor({{value:PORT}}, {{value:SPD}});\n"
+    },
+    {
+      "type": "ck_adafruit_motor_v2_release",
+      "kind": "statement",
+      "includes": {
+        "CKAdafruitMotorV2.h": "#include <CKAdafruitMotorV2.h>"
+      },
+      "template": "CKAdafruitMotorV2::releaseMotor({{value:PORT}});\n"
+    }
+  ]
+}

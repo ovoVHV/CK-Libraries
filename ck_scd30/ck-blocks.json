@@ -1,0 +1,856 @@
+{
+  "schema_version": 2,
+  "id": "ck_scd30",
+  "display_name": "SCD30 NDIR CO2",
+  "description": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_scd30_begin",
+      "display_name": "初始化 SCD30 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 97。",
+      "category": "SCD30 NDIR CO2",
+      "kind": "statement",
+      "keywords": [
+        "SCD30 NDIR CO2",
+        "ck_scd30",
+        "SCD30",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 97。",
+        "behavior": "7 位 I²C 地址整数常量，默认 97。",
+        "concepts": [
+          "SCD30 NDIR CO2"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 97。",
+          "check": "Number",
+          "required": true,
+          "default": 97
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd30",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd30.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd30/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD30",
+          "version": "1.1.1",
+          "headers": [
+            "SensirionI2cScd30.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD30-1.1.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd30.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 97。",
+            "template": "static_assert(({{value:ADDR}}) == 97, \"CK_SCD30_ADDRESS: invalid I2C address\");\nCKScd30::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD30 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_SCD30_ADDRESS",
+          "severity": "error",
+          "message": "SCD30 固定 I²C 地址为 97 (0x61)。",
+          "cause": "Sensirion SCD30 芯片固定地址为 0x61 (97)。",
+          "recovery": "将地址改回 97。"
+        }
+      ]
+    },
+    {
+      "type": "ck_scd30_sample",
+      "display_name": "SCD30 更新采样",
+      "description": "检测数据就绪并刷新 CO2 与温湿度缓存。",
+      "category": "SCD30 NDIR CO2",
+      "kind": "statement",
+      "keywords": [
+        "SCD30 NDIR CO2",
+        "ck_scd30",
+        "SCD30",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "检测数据就绪并刷新 CO2 与温湿度缓存。",
+        "behavior": "检测数据就绪并刷新 CO2 与温湿度缓存。",
+        "concepts": [
+          "SCD30 NDIR CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd30",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd30.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd30/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD30",
+          "version": "1.1.1",
+          "headers": [
+            "SensirionI2cScd30.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD30-1.1.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd30.h>"
+          },
+          {
+            "section": "statement",
+            "description": "检测数据就绪并刷新 CO2 与温湿度缓存。",
+            "template": "CKScd30::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD30 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_scd30_ready",
+      "display_name": "SCD30 就绪？",
+      "description": "读数有效时返回真。",
+      "category": "SCD30 NDIR CO2",
+      "kind": "value",
+      "keywords": [
+        "SCD30 NDIR CO2",
+        "ck_scd30",
+        "SCD30",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读数有效时返回真。",
+        "behavior": "读数有效时返回真。",
+        "concepts": [
+          "SCD30 NDIR CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "读数有效时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd30",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd30.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd30/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD30",
+          "version": "1.1.1",
+          "headers": [
+            "SensirionI2cScd30.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD30-1.1.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd30.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读数有效时返回真。",
+            "template": "CKScd30::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD30 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_scd30_co2",
+      "display_name": "SCD30 CO2 (ppm)",
+      "description": "读取 CO2 浓度。",
+      "category": "SCD30 NDIR CO2",
+      "kind": "value",
+      "keywords": [
+        "SCD30 NDIR CO2",
+        "ck_scd30",
+        "SCD30",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 CO2 浓度。",
+        "behavior": "读取 CO2 浓度。",
+        "concepts": [
+          "SCD30 NDIR CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 CO2 浓度。",
+        "unit": "ppm"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd30",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd30.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd30/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD30",
+          "version": "1.1.1",
+          "headers": [
+            "SensirionI2cScd30.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD30-1.1.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd30.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 CO2 浓度。",
+            "template": "CKScd30::co2()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD30 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_scd30_temperature",
+      "display_name": "SCD30 温度（℃）",
+      "description": "读取温度。",
+      "category": "SCD30 NDIR CO2",
+      "kind": "value",
+      "keywords": [
+        "SCD30 NDIR CO2",
+        "ck_scd30",
+        "SCD30",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取温度。",
+        "behavior": "读取温度。",
+        "concepts": [
+          "SCD30 NDIR CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取温度。",
+        "unit": "°C"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd30",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd30.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd30/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD30",
+          "version": "1.1.1",
+          "headers": [
+            "SensirionI2cScd30.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD30-1.1.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd30.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取温度。",
+            "template": "CKScd30::temperature()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD30 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_scd30_humidity",
+      "display_name": "SCD30 湿度（%RH）",
+      "description": "读取湿度。",
+      "category": "SCD30 NDIR CO2",
+      "kind": "value",
+      "keywords": [
+        "SCD30 NDIR CO2",
+        "ck_scd30",
+        "SCD30",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取湿度。",
+        "behavior": "读取湿度。",
+        "concepts": [
+          "SCD30 NDIR CO2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取湿度。",
+        "unit": "%"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKScd30",
+          "version": "1.0.0",
+          "headers": [
+            "CKScd30.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKScd30/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion I2C SCD30",
+          "version": "1.1.1",
+          "headers": [
+            "SensirionI2cScd30.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_I2C_SCD30-1.1.1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Sensirion Core",
+          "version": "0.7.3",
+          "headers": [
+            "SensirionCore.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Sensirion_Core-0.7.3/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKScd30.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取湿度。",
+            "template": "CKScd30::humidity()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。Sensirion SCD30 芯片固定地址为 0x61 (97)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+          "expected_behavior": "串口 9600 定期打印 SCD30 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,775 @@
+{
+  "schema_version": 2,
+  "id": "ck_qtr_line",
+  "display_name": "QTR 红外巡线阵列",
+  "description": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_qtr_line_begin",
+      "display_name": "初始化 QTR 巡线 通道 %1 S0 %2 S1 %3 S2 %4 S3 %5",
+      "description": "配置 4 路模拟型巡线阵列引脚。",
+      "category": "QTR 红外巡线阵列",
+      "kind": "statement",
+      "keywords": [
+        "QTR 红外巡线阵列",
+        "ck_qtr_line",
+        "QTR",
+        "巡线",
+        "灰度传感器"
+      ],
+      "semantics": {
+        "purpose": "配置 4 路模拟型巡线阵列引脚。",
+        "behavior": "配置 4 路模拟型巡线阵列引脚。",
+        "concepts": [
+          "QTR 红外巡线阵列"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "P0",
+          "kind": "value",
+          "description": "第 1 路传感器引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 14
+        },
+        {
+          "name": "P1",
+          "kind": "value",
+          "description": "第 2 路传感器引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 15
+        },
+        {
+          "name": "P2",
+          "kind": "value",
+          "description": "第 3 路传感器引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 16
+        },
+        {
+          "name": "P3",
+          "kind": "value",
+          "description": "第 4 路传感器引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 17
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKQtrLine",
+          "version": "1.0.0",
+          "headers": [
+            "CKQtrLine.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKQtrLine/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QTRSensors",
+          "version": "4.0.0",
+          "headers": [
+            "QTRSensors.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/QTRSensors-4.0.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "p0",
+            "description": "巡线 S0",
+            "source": {
+              "kind": "input",
+              "name": "P0"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "analog-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "p1",
+            "description": "巡线 S1",
+            "source": {
+              "kind": "input",
+              "name": "P1"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "analog-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "p2",
+            "description": "巡线 S2",
+            "source": {
+              "kind": "input",
+              "name": "P2"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "analog-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "p3",
+            "description": "巡线 S3",
+            "source": {
+              "kind": "input",
+              "name": "P3"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "analog-input"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "p0",
+              "resource": {
+                "kind": "input",
+                "name": "P0",
+                "valueType": "id"
+              },
+              "role": "analog-input",
+              "exclusive": true
+            },
+            {
+              "id": "p1",
+              "resource": {
+                "kind": "input",
+                "name": "P1",
+                "valueType": "id"
+              },
+              "role": "analog-input",
+              "exclusive": true
+            },
+            {
+              "id": "p2",
+              "resource": {
+                "kind": "input",
+                "name": "P2",
+                "valueType": "id"
+              },
+              "role": "analog-input",
+              "exclusive": true
+            },
+            {
+              "id": "p3",
+              "resource": {
+                "kind": "input",
+                "name": "P3",
+                "valueType": "id"
+              },
+              "role": "analog-input",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "独占 4 路模拟输入引脚用于传感器阵列采样。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKQtrLine.h>"
+          },
+          {
+            "section": "statement",
+            "description": "配置 4 路模拟型巡线阵列引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_QTR_CHANNEL: use channel 1..2\");\nCKQtrLine::begin<({{value:CHANNEL}})>({{value:P0}}, {{value:P1}}, {{value:P2}}, {{value:P3}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。",
+          "message": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
+          "expected_behavior": "串口 9600 输出 0 号通道反射读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_QTR_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_qtr_line_calibrate",
+      "display_name": "QTR 校准巡线 通道 %1",
+      "description": "采集一次最大/最小反射阈值用于校准。",
+      "category": "QTR 红外巡线阵列",
+      "kind": "statement",
+      "keywords": [
+        "QTR 红外巡线阵列",
+        "ck_qtr_line",
+        "QTR",
+        "巡线",
+        "灰度传感器"
+      ],
+      "semantics": {
+        "purpose": "采集一次最大/最小反射阈值用于校准。",
+        "behavior": "采集一次最大/最小反射阈值用于校准。",
+        "concepts": [
+          "QTR 红外巡线阵列"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKQtrLine",
+          "version": "1.0.0",
+          "headers": [
+            "CKQtrLine.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKQtrLine/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QTRSensors",
+          "version": "4.0.0",
+          "headers": [
+            "QTRSensors.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/QTRSensors-4.0.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "独占 4 路模拟输入引脚用于传感器阵列采样。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKQtrLine.h>"
+          },
+          {
+            "section": "statement",
+            "description": "采集一次最大/最小反射阈值用于校准。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_QTR_CHANNEL: use channel 1..2\");\nCKQtrLine::calibrate<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。",
+          "message": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
+          "expected_behavior": "串口 9600 输出 0 号通道反射读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_QTR_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_qtr_line_sample",
+      "display_name": "QTR 更新原始读数 通道 %1",
+      "description": "读取 4 路模拟原始反射值。",
+      "category": "QTR 红外巡线阵列",
+      "kind": "statement",
+      "keywords": [
+        "QTR 红外巡线阵列",
+        "ck_qtr_line",
+        "QTR",
+        "巡线",
+        "灰度传感器"
+      ],
+      "semantics": {
+        "purpose": "读取 4 路模拟原始反射值。",
+        "behavior": "读取 4 路模拟原始反射值。",
+        "concepts": [
+          "QTR 红外巡线阵列"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKQtrLine",
+          "version": "1.0.0",
+          "headers": [
+            "CKQtrLine.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKQtrLine/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QTRSensors",
+          "version": "4.0.0",
+          "headers": [
+            "QTRSensors.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/QTRSensors-4.0.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "独占 4 路模拟输入引脚用于传感器阵列采样。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKQtrLine.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取 4 路模拟原始反射值。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_QTR_CHANNEL: use channel 1..2\");\nCKQtrLine::sample<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。",
+          "message": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
+          "expected_behavior": "串口 9600 输出 0 号通道反射读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_QTR_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_qtr_line_channel",
+      "display_name": "QTR 路数读数 通道 %1 索引 %2",
+      "description": "获取指定路数的反射读数。",
+      "category": "QTR 红外巡线阵列",
+      "kind": "value",
+      "keywords": [
+        "QTR 红外巡线阵列",
+        "ck_qtr_line",
+        "QTR",
+        "巡线",
+        "灰度传感器"
+      ],
+      "semantics": {
+        "purpose": "获取指定路数的反射读数。",
+        "behavior": "获取指定路数的反射读数。",
+        "concepts": [
+          "QTR 红外巡线阵列"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "IDX",
+          "kind": "value",
+          "description": "传感器索引 0~3。",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "获取指定路数的反射读数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKQtrLine",
+          "version": "1.0.0",
+          "headers": [
+            "CKQtrLine.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKQtrLine/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QTRSensors",
+          "version": "4.0.0",
+          "headers": [
+            "QTRSensors.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/QTRSensors-4.0.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "独占 4 路模拟输入引脚用于传感器阵列采样。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKQtrLine.h>"
+          },
+          {
+            "section": "expression",
+            "description": "获取指定路数的反射读数。",
+            "template": "CKQtrLine::channelValue<({{value:CHANNEL}})>({{value:IDX}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。",
+          "message": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
+          "expected_behavior": "串口 9600 输出 0 号通道反射读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_qtr_line_line_pos",
+      "display_name": "QTR 黑线位置 (0~3000) 通道 %1",
+      "description": "返回校准后的黑线中心位置。",
+      "category": "QTR 红外巡线阵列",
+      "kind": "value",
+      "keywords": [
+        "QTR 红外巡线阵列",
+        "ck_qtr_line",
+        "QTR",
+        "巡线",
+        "灰度传感器"
+      ],
+      "semantics": {
+        "purpose": "返回校准后的黑线中心位置。",
+        "behavior": "返回校准后的黑线中心位置。",
+        "concepts": [
+          "QTR 红外巡线阵列"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "返回校准后的黑线中心位置。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKQtrLine",
+          "version": "1.0.0",
+          "headers": [
+            "CKQtrLine.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKQtrLine/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QTRSensors",
+          "version": "4.0.0",
+          "headers": [
+            "QTRSensors.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/QTRSensors-4.0.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "独占 4 路模拟输入引脚用于传感器阵列采样。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKQtrLine.h>"
+          },
+          {
+            "section": "expression",
+            "description": "返回校准后的黑线中心位置。",
+            "template": "CKQtrLine::linePosition<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。",
+          "message": "使用“黑线位置”前请先旋转摆动阵列并调用几次“校准巡线阵列”；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
+          "expected_behavior": "串口 9600 输出 0 号通道反射读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

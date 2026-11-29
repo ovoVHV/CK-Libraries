@@ -1,0 +1,688 @@
+{
+  "schema_version": 2,
+  "id": "ck_i2c_relay",
+  "display_name": "I2C 多路继电器执行器",
+  "description": "基于 Seeed Multi Channel Relay 官方库通过 I²C 开关控制最多 8 路继电器触点输出。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_i2c_relay_begin",
+      "display_name": "初始化 I2C 继电器 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 17。",
+      "category": "I2C 多路继电器执行器",
+      "kind": "statement",
+      "keywords": [
+        "I2C 多路继电器执行器",
+        "ck_i2c_relay",
+        "I2C 继电器",
+        "继电器",
+        "开关控制",
+        "I2C执行器",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 17。",
+        "behavior": "7 位 I²C 地址整数常量，默认 17。",
+        "concepts": [
+          "I2C 多路继电器执行器"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 17。",
+          "check": "Number",
+          "required": true,
+          "default": 17
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKI2cRelay",
+          "version": "1.0.0",
+          "headers": [
+            "CKI2cRelay.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKI2cRelay/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Multi Channel Relay Arduino Library",
+          "version": "1.1.0",
+          "headers": [
+            "multi_channel_relay.h"
+          ],
+          "license": "GPL-2.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/Multi_Channel_Relay/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKI2cRelay.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 17。",
+            "template": "static_assert(({{value:ADDR}}) >= 1 && ({{value:ADDR}}) <= 127, \"CK_I2C_RELAY_ADDRESS: invalid I2C address\");\nCKI2cRelay::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。",
+          "message": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Seeed Multi Channel Relay 官方库通过 I²C 开关控制最多 8 路继电器触点输出。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 I2C 继电器 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_I2C_RELAY_ADDRESS",
+          "severity": "error",
+          "message": "I2C 继电器地址须为 1~127 的有效 7 位地址（默认 17 / 0x11）。",
+          "cause": "Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。",
+          "recovery": "将地址改回 17。"
+        }
+      ]
+    },
+    {
+      "type": "ck_i2c_relay_on",
+      "display_name": "I2C 继电器吸合 通道(1~8) %1",
+      "description": "闭合指定路数继电器。",
+      "category": "I2C 多路继电器执行器",
+      "kind": "statement",
+      "keywords": [
+        "I2C 多路继电器执行器",
+        "ck_i2c_relay",
+        "I2C 继电器",
+        "继电器",
+        "开关控制",
+        "I2C执行器",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "闭合指定路数继电器。",
+        "behavior": "闭合指定路数继电器。",
+        "concepts": [
+          "I2C 多路继电器执行器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CH",
+          "kind": "value",
+          "description": "继电器路数 1~8。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKI2cRelay",
+          "version": "1.0.0",
+          "headers": [
+            "CKI2cRelay.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKI2cRelay/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Multi Channel Relay Arduino Library",
+          "version": "1.1.0",
+          "headers": [
+            "multi_channel_relay.h"
+          ],
+          "license": "GPL-2.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/Multi_Channel_Relay/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKI2cRelay.h>"
+          },
+          {
+            "section": "statement",
+            "description": "闭合指定路数继电器。",
+            "template": "CKI2cRelay::turnOn({{value:CH}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。",
+          "message": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Seeed Multi Channel Relay 官方库通过 I²C 开关控制最多 8 路继电器触点输出。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 I2C 继电器 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_i2c_relay_off",
+      "display_name": "I2C 继电器断开 通道(1~8) %1",
+      "description": "断开指定路数继电器。",
+      "category": "I2C 多路继电器执行器",
+      "kind": "statement",
+      "keywords": [
+        "I2C 多路继电器执行器",
+        "ck_i2c_relay",
+        "I2C 继电器",
+        "继电器",
+        "开关控制",
+        "I2C执行器",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "断开指定路数继电器。",
+        "behavior": "断开指定路数继电器。",
+        "concepts": [
+          "I2C 多路继电器执行器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CH",
+          "kind": "value",
+          "description": "继电器路数 1~8。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKI2cRelay",
+          "version": "1.0.0",
+          "headers": [
+            "CKI2cRelay.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKI2cRelay/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Multi Channel Relay Arduino Library",
+          "version": "1.1.0",
+          "headers": [
+            "multi_channel_relay.h"
+          ],
+          "license": "GPL-2.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/Multi_Channel_Relay/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKI2cRelay.h>"
+          },
+          {
+            "section": "statement",
+            "description": "断开指定路数继电器。",
+            "template": "CKI2cRelay::turnOff({{value:CH}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。",
+          "message": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Seeed Multi Channel Relay 官方库通过 I²C 开关控制最多 8 路继电器触点输出。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 I2C 继电器 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_i2c_relay_mask",
+      "display_name": "I2C 继电器按位控制 掩码 %1",
+      "description": "一次性按位掩码设置所有通道状态。",
+      "category": "I2C 多路继电器执行器",
+      "kind": "statement",
+      "keywords": [
+        "I2C 多路继电器执行器",
+        "ck_i2c_relay",
+        "I2C 继电器",
+        "继电器",
+        "开关控制",
+        "I2C执行器",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "一次性按位掩码设置所有通道状态。",
+        "behavior": "一次性按位掩码设置所有通道状态。",
+        "concepts": [
+          "I2C 多路继电器执行器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "MASK",
+          "kind": "value",
+          "description": "二进制掩码 0~255 控制 8 路开关。",
+          "check": "Number",
+          "required": true,
+          "default": 15
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKI2cRelay",
+          "version": "1.0.0",
+          "headers": [
+            "CKI2cRelay.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKI2cRelay/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Multi Channel Relay Arduino Library",
+          "version": "1.1.0",
+          "headers": [
+            "multi_channel_relay.h"
+          ],
+          "license": "GPL-2.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/Multi_Channel_Relay/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKI2cRelay.h>"
+          },
+          {
+            "section": "statement",
+            "description": "一次性按位掩码设置所有通道状态。",
+            "template": "CKI2cRelay::setMask({{value:MASK}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。",
+          "message": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Seeed Multi Channel Relay 官方库通过 I²C 开关控制最多 8 路继电器触点输出。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 I2C 继电器 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_i2c_relay_state",
+      "display_name": "I2C 继电器当前状态掩码",
+      "description": "读取当前通道开关状态字节。",
+      "category": "I2C 多路继电器执行器",
+      "kind": "value",
+      "keywords": [
+        "I2C 多路继电器执行器",
+        "ck_i2c_relay",
+        "I2C 继电器",
+        "继电器",
+        "开关控制",
+        "I2C执行器",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取当前通道开关状态字节。",
+        "behavior": "读取当前通道开关状态字节。",
+        "concepts": [
+          "I2C 多路继电器执行器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取当前通道开关状态字节。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKI2cRelay",
+          "version": "1.0.0",
+          "headers": [
+            "CKI2cRelay.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKI2cRelay/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Multi Channel Relay Arduino Library",
+          "version": "1.1.0",
+          "headers": [
+            "multi_channel_relay.h"
+          ],
+          "license": "GPL-2.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/Multi_Channel_Relay/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKI2cRelay.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取当前通道开关状态字节。",
+            "template": "CKI2cRelay::currentState()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。",
+          "message": "执行机构请使用独立功率电源并与主控共地。Seeed Grove 4/8 路继电器出厂默认 I²C 地址为 0x11 (17)，支持 1~127。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Seeed Multi Channel Relay 官方库通过 I²C 开关控制最多 8 路继电器触点输出。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 I2C 继电器 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

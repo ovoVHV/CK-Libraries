@@ -1,0 +1,37 @@
+{
+  "kind": "category",
+  "name": "MLX90614 红外测温",
+  "colour": "#B5533E",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_mlx90614_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_mlx90614_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_mlx90614_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_mlx90614_object_temp"
+    },
+    {
+      "kind": "block",
+      "type": "ck_mlx90614_ambient_temp"
+    }
+  ]
+}

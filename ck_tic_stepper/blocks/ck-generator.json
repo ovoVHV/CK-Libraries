@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_tic_stepper_begin",
+      "kind": "statement",
+      "includes": {
+        "CKTicStepper.h": "#include <CKTicStepper.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 1 && ({{value:ADDR}}) <= 127, \"CK_TIC_ADDRESS: invalid I2C address\");\nCKTicStepper::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_tic_stepper_target_pos",
+      "kind": "statement",
+      "includes": {
+        "CKTicStepper.h": "#include <CKTicStepper.h>"
+      },
+      "template": "CKTicStepper::setTargetPosition({{value:POS}});\n"
+    },
+    {
+      "type": "ck_tic_stepper_target_vel",
+      "kind": "statement",
+      "includes": {
+        "CKTicStepper.h": "#include <CKTicStepper.h>"
+      },
+      "template": "CKTicStepper::setTargetVelocity({{value:VEL}});\n"
+    },
+    {
+      "type": "ck_tic_stepper_keepalive",
+      "kind": "statement",
+      "includes": {
+        "CKTicStepper.h": "#include <CKTicStepper.h>"
+      },
+      "template": "CKTicStepper::keepAlive();\n"
+    },
+    {
+      "type": "ck_tic_stepper_pos",
+      "kind": "expression",
+      "includes": {
+        "CKTicStepper.h": "#include <CKTicStepper.h>"
+      },
+      "template": "CKTicStepper::currentPosition()"
+    }
+  ]
+}

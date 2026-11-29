@@ -1,0 +1,83 @@
+[
+  {
+    "type": "ck_drv8835_begin",
+    "message0": "初始化 DRV8835 通道 %1 M1DIR %2 M1PWM %3 M2DIR %4 M2PWM %5",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "M1D",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "M1P",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "M2D",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "M2P",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#B55B34",
+    "tooltip": "绑定 DRV8835 4 路控制引脚。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_drv8835_speeds",
+    "message0": "DRV8835 设置双路速度 通道 %1 M1(-400~400) %2 M2 %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "S1",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "S2",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#B55B34",
+    "tooltip": "同步更新两路电机转速与方向。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_drv8835_stop",
+    "message0": "DRV8835 全部停止 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#B55B34",
+    "tooltip": "将 M1/M2 速度归零。",
+    "helpUrl": ""
+  }
+]

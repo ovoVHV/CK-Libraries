@@ -1,0 +1,17 @@
+{
+  "id": "ck_drv2605_haptic",
+  "name": "DRV2605 触觉震动马达",
+  "description": "基于 Adafruit DRV2605 官方库通过 I²C 播放内置 123 种精密震动波形，驱动 ERM 或 LRA 震动马达。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKDrv2605Haptic.h"
+  ],
+  "sentence": "基于 Adafruit DRV2605 官方库通过 I²C 播放内置 123 种精密震动波形，驱动 ERM 或 LRA 震动马达。",
+  "category": "Actuators"
+}

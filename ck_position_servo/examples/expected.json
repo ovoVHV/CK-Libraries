@@ -1,0 +1,13 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_position_servo-config",
+  "input": "CHANNEL",
+  "invalid": 3,
+  "repair": 1,
+  "errorCode": "CK_SERVO_CHANNEL"
+}

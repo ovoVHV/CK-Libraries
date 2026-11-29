@@ -1,0 +1,68 @@
+[
+  {
+    "type": "ck_bmp280_begin",
+    "message0": "初始化 BMP280 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2B6E7D",
+    "tooltip": "7 位 I²C 地址：118 (0x76) 或 119 (0x77)。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bmp280_sample",
+    "message0": "BMP280 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#2B6E7D",
+    "tooltip": "读取并缓存最新温度与气压。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bmp280_ready",
+    "message0": "BMP280 就绪？",
+    "output": "Boolean",
+    "colour": "#2B6E7D",
+    "tooltip": "读数有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bmp280_temperature",
+    "message0": "BMP280 温度（℃）",
+    "output": "Number",
+    "colour": "#2B6E7D",
+    "tooltip": "读取摄氏温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bmp280_pressure",
+    "message0": "BMP280 气压（hPa）",
+    "output": "Number",
+    "colour": "#2B6E7D",
+    "tooltip": "读取气压（百帕）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bmp280_altitude",
+    "message0": "BMP280 估算海拔（m） 基准气压 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "SEALEVEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#2B6E7D",
+    "tooltip": "按基准海平面气压估算海拔。",
+    "helpUrl": ""
+  }
+]

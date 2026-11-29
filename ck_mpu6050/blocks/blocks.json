@@ -1,0 +1,84 @@
+[
+  {
+    "type": "ck_mpu6050_begin",
+    "message0": "初始化 MPU6050 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5C67A3",
+    "tooltip": "7 位 I²C 地址整数常量，默认 104。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpu6050_sample",
+    "message0": "MPU6050 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5C67A3",
+    "tooltip": "刷新加速度、角速度与芯片温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpu6050_ready",
+    "message0": "MPU6050 就绪？",
+    "output": "Boolean",
+    "colour": "#5C67A3",
+    "tooltip": "采样成功返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpu6050_ax",
+    "message0": "MPU6050 加速度 X (m/s²)",
+    "output": "Number",
+    "colour": "#5C67A3",
+    "tooltip": "X 轴加速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpu6050_ay",
+    "message0": "MPU6050 加速度 Y (m/s²)",
+    "output": "Number",
+    "colour": "#5C67A3",
+    "tooltip": "Y 轴加速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpu6050_az",
+    "message0": "MPU6050 加速度 Z (m/s²)",
+    "output": "Number",
+    "colour": "#5C67A3",
+    "tooltip": "Z 轴加速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpu6050_gx",
+    "message0": "MPU6050 角速度 X (rad/s)",
+    "output": "Number",
+    "colour": "#5C67A3",
+    "tooltip": "X 轴角速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpu6050_gy",
+    "message0": "MPU6050 角速度 Y (rad/s)",
+    "output": "Number",
+    "colour": "#5C67A3",
+    "tooltip": "Y 轴角速度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mpu6050_gz",
+    "message0": "MPU6050 角速度 Z (rad/s)",
+    "output": "Number",
+    "colour": "#5C67A3",
+    "tooltip": "Z 轴角速度。",
+    "helpUrl": ""
+  }
+]

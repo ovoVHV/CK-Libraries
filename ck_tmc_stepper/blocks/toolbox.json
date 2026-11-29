@@ -1,0 +1,81 @@
+{
+  "kind": "category",
+  "name": "TMC2209 静音步进 (UART)",
+  "colour": "#2F5E78",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_tmc_stepper_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "RX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 4
+            }
+          }
+        },
+        "TX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 5
+            }
+          }
+        },
+        "MA": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 600
+            }
+          }
+        },
+        "MS": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_tmc_stepper_vel",
+      "inputs": {
+        "VEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 20000
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_tmc_stepper_cur",
+      "inputs": {
+        "MA": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 600
+            }
+          }
+        }
+      }
+    }
+  ]
+}

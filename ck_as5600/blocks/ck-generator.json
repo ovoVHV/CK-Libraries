@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_as5600_begin",
+      "kind": "statement",
+      "includes": {
+        "CKAs5600.h": "#include <CKAs5600.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 54, \"CK_AS5600_ADDRESS: invalid I2C address\");\nCKAs5600::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_as5600_sample",
+      "kind": "statement",
+      "includes": {
+        "CKAs5600.h": "#include <CKAs5600.h>"
+      },
+      "template": "CKAs5600::sample();\n"
+    },
+    {
+      "type": "ck_as5600_ready",
+      "kind": "expression",
+      "includes": {
+        "CKAs5600.h": "#include <CKAs5600.h>"
+      },
+      "template": "CKAs5600::ready()"
+    },
+    {
+      "type": "ck_as5600_angle",
+      "kind": "expression",
+      "includes": {
+        "CKAs5600.h": "#include <CKAs5600.h>"
+      },
+      "template": "CKAs5600::angleDeg()"
+    },
+    {
+      "type": "ck_as5600_rpm",
+      "kind": "expression",
+      "includes": {
+        "CKAs5600.h": "#include <CKAs5600.h>"
+      },
+      "template": "CKAs5600::rpm()"
+    },
+    {
+      "type": "ck_as5600_magnet",
+      "kind": "expression",
+      "includes": {
+        "CKAs5600.h": "#include <CKAs5600.h>"
+      },
+      "template": "CKAs5600::magnetDetected()"
+    }
+  ]
+}

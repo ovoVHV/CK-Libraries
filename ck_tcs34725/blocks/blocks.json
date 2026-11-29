@@ -1,0 +1,68 @@
+[
+  {
+    "type": "ck_tcs34725_begin",
+    "message0": "初始化 TCS34725 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#9C5B9E",
+    "tooltip": "7 位 I²C 地址整数常量，默认 41。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tcs34725_sample",
+    "message0": "TCS34725 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#9C5B9E",
+    "tooltip": "读取 RGBC 与色温。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tcs34725_ready",
+    "message0": "TCS34725 就绪？",
+    "output": "Boolean",
+    "colour": "#9C5B9E",
+    "tooltip": "采样成功时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tcs34725_red",
+    "message0": "TCS34725 R 红色分量",
+    "output": "Number",
+    "colour": "#9C5B9E",
+    "tooltip": "读取红色原始计数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tcs34725_green",
+    "message0": "TCS34725 G 绿色分量",
+    "output": "Number",
+    "colour": "#9C5B9E",
+    "tooltip": "读取绿色原始计数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tcs34725_blue",
+    "message0": "TCS34725 B 蓝色分量",
+    "output": "Number",
+    "colour": "#9C5B9E",
+    "tooltip": "读取蓝色原始计数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tcs34725_ct",
+    "message0": "TCS34725 色温 (K)",
+    "output": "Number",
+    "colour": "#9C5B9E",
+    "tooltip": "估算相关色温（开尔文）。",
+    "helpUrl": ""
+  }
+]

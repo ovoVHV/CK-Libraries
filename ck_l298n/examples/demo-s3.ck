@@ -1,0 +1,10 @@
+{
+  "format": "ck-project",
+  "schema_version": 1,
+  "migration_version": 1,
+  "name": "L298N 直流电机驱动 演示",
+  "options": "{}",
+  "board": "esp32:esp32:esp32s3",
+  "board_package_id": "esp32:esp32:esp32s3",
+  "xml": "{\"blocks\":{\"languageVersion\":0,\"blocks\":[{\"type\":\"controls_setup_custom\",\"id\":\"ck_l298n-setup\",\"inputs\":{\"DO\":{\"block\":{\"type\":\"serial_setup\",\"id\":\"s\",\"inputs\":{\"BAUD\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":9600}}}},\"next\":{\"block\":{\"type\":\"ck_l298n_begin\",\"id\":\"ck_l298n-config\",\"inputs\":{\"CHANNEL\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}},\"ENA\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":5}}},\"IN1\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":6}}},\"IN2\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":7}}}}}}}}},\"x\":36,\"y\":38},{\"type\":\"controls_loop_custom\",\"id\":\"ck_l298n-loop\",\"inputs\":{\"DO\":{\"block\":{\"type\":\"ck_l298n_drive\",\"id\":\"ck_l298n-d1\",\"inputs\":{\"CHANNEL\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}},\"SPD\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":180}}}},\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"w1\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1000}}}},\"next\":{\"block\":{\"type\":\"ck_l298n_stop\",\"id\":\"ck_l298n-sp\",\"inputs\":{\"CHANNEL\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}}},\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"w2\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":500}}}},\"next\":{\"block\":{\"type\":\"ck_l298n_drive\",\"id\":\"ck_l298n-d2\",\"inputs\":{\"CHANNEL\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}},\"SPD\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":-180}}}},\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"w3\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1000}}}}}}}}}}}}}}}}},\"x\":520,\"y\":38}]}}"
+}

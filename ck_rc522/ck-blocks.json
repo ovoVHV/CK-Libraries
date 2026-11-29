@@ -1,0 +1,492 @@
+{
+  "schema_version": 2,
+  "id": "ck_rc522",
+  "display_name": "RC522 RFID 读卡器",
+  "description": "基于 MFRC522 官方库读取 13.56MHz MIFARE 射频卡 UID。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_rc522_begin",
+      "display_name": "初始化 RC522 通道 %1 CS(SDA) %2 RST %3",
+      "description": "初始化 MFRC522 射频模块。",
+      "category": "RC522 RFID 读卡器",
+      "kind": "statement",
+      "keywords": [
+        "RC522 RFID 读卡器",
+        "ck_rc522",
+        "RC522",
+        "RFID",
+        "MIFARE",
+        "SPI"
+      ],
+      "semantics": {
+        "purpose": "初始化 MFRC522 射频模块。",
+        "behavior": "初始化 MFRC522 射频模块。",
+        "concepts": [
+          "RC522 RFID 读卡器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "CS",
+          "kind": "value",
+          "description": "SPI 片选 SDA 引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 10
+        },
+        {
+          "name": "RST",
+          "kind": "value",
+          "description": "硬件复位 RST 引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 9
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRc522",
+          "version": "1.0.0",
+          "headers": [
+            "CKRc522.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRc522/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MFRC522",
+          "version": "1.4.12",
+          "headers": [
+            "MFRC522.h"
+          ],
+          "license": "Unlicense",
+          "reason": "完整原版上游源码内置于 libraries/MFRC522-1.4.12/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "spi",
+            "id": "spi",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "硬件 SPI 总线（MOSI/MISO/SCK）可共享，片选引脚须独占。"
+          },
+          {
+            "kind": "gpio",
+            "id": "cs",
+            "description": "RC522 片选 SS",
+            "source": {
+              "kind": "input",
+              "name": "CS"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "rst",
+            "description": "RC522 RST",
+            "source": {
+              "kind": "input",
+              "name": "RST"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "cs",
+              "resource": {
+                "kind": "input",
+                "name": "CS",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "rst",
+              "resource": {
+                "kind": "input",
+                "name": "RST",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占片选 SDA(SS) 与复位 RST 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRc522.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 MFRC522 射频模块。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_RC522_CHANNEL: use channel 1..2\");\nCKRc522::begin<({{value:CHANNEL}})>({{value:CS}}, {{value:RST}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "注意 RC522 仅支持 3.3V 供电；通道号须为 1 或 2。",
+          "message": "注意 RC522 仅支持 3.3V 供电；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 MFRC522 官方库读取 13.56MHz MIFARE 射频卡 UID。",
+          "expected_behavior": "串口 9600 检测到刷卡后输出卡片 UID。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_RC522_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_rc522_scan",
+      "display_name": "RC522 扫描到新卡？ 通道 %1",
+      "description": "检测并读取卡片 UID，成功返回真。",
+      "category": "RC522 RFID 读卡器",
+      "kind": "value",
+      "keywords": [
+        "RC522 RFID 读卡器",
+        "ck_rc522",
+        "RC522",
+        "RFID",
+        "MIFARE",
+        "SPI"
+      ],
+      "semantics": {
+        "purpose": "检测并读取卡片 UID，成功返回真。",
+        "behavior": "检测并读取卡片 UID，成功返回真。",
+        "concepts": [
+          "RC522 RFID 读卡器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "检测并读取卡片 UID，成功返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRc522",
+          "version": "1.0.0",
+          "headers": [
+            "CKRc522.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRc522/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MFRC522",
+          "version": "1.4.12",
+          "headers": [
+            "MFRC522.h"
+          ],
+          "license": "Unlicense",
+          "reason": "完整原版上游源码内置于 libraries/MFRC522-1.4.12/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占片选 SDA(SS) 与复位 RST 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRc522.h>"
+          },
+          {
+            "section": "expression",
+            "description": "检测并读取卡片 UID，成功返回真。",
+            "template": "CKRc522::scanCard<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "注意 RC522 仅支持 3.3V 供电；通道号须为 1 或 2。",
+          "message": "注意 RC522 仅支持 3.3V 供电；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 MFRC522 官方库读取 13.56MHz MIFARE 射频卡 UID。",
+          "expected_behavior": "串口 9600 检测到刷卡后输出卡片 UID。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_rc522_uid",
+      "display_name": "RC522 最近卡号 UID 通道 %1",
+      "description": "读取最近一次扫描到的 32 位卡号整数。",
+      "category": "RC522 RFID 读卡器",
+      "kind": "value",
+      "keywords": [
+        "RC522 RFID 读卡器",
+        "ck_rc522",
+        "RC522",
+        "RFID",
+        "MIFARE",
+        "SPI"
+      ],
+      "semantics": {
+        "purpose": "读取最近一次扫描到的 32 位卡号整数。",
+        "behavior": "读取最近一次扫描到的 32 位卡号整数。",
+        "concepts": [
+          "RC522 RFID 读卡器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取最近一次扫描到的 32 位卡号整数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKRc522",
+          "version": "1.0.0",
+          "headers": [
+            "CKRc522.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKRc522/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MFRC522",
+          "version": "1.4.12",
+          "headers": [
+            "MFRC522.h"
+          ],
+          "license": "Unlicense",
+          "reason": "完整原版上游源码内置于 libraries/MFRC522-1.4.12/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占片选 SDA(SS) 与复位 RST 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKRc522.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取最近一次扫描到的 32 位卡号整数。",
+            "template": "CKRc522::uidNumber<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "注意 RC522 仅支持 3.3V 供电；通道号须为 1 或 2。",
+          "message": "注意 RC522 仅支持 3.3V 供电；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 MFRC522 官方库读取 13.56MHz MIFARE 射频卡 UID。",
+          "expected_behavior": "串口 9600 检测到刷卡后输出卡片 UID。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ck_a4988_stepper",
+  "name": "A4988 / DRV8825 步进",
+  "description": "基于 laurb9/StepperDriver 官方库驱动 A4988/DRV8825 步进模块，支持角度和细分旋转。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKA4988Stepper.h"
+  ],
+  "sentence": "基于 laurb9/StepperDriver 官方库驱动 A4988/DRV8825 步进模块，支持角度和细分旋转。",
+  "category": "Actuators"
+}

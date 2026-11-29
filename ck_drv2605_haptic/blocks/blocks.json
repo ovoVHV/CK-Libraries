@@ -1,0 +1,45 @@
+[
+  {
+    "type": "ck_drv2605_haptic_begin",
+    "message0": "初始化 DRV2605 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#8E5380",
+    "tooltip": "7 位 I²C 地址整数常量，默认 90。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_drv2605_haptic_play",
+    "message0": "DRV2605 播放震动波形(1~123) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "EFF",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#8E5380",
+    "tooltip": "触发单次指定编号的震动反馈波形。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_drv2605_haptic_stop",
+    "message0": "DRV2605 停止震动",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#8E5380",
+    "tooltip": "立即终止当前波形播放。",
+    "helpUrl": ""
+  }
+]

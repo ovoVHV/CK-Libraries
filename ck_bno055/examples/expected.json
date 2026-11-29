@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_bno055-config",
+  "input": "ADDR",
+  "invalid": 42,
+  "repair": 40,
+  "errorCode": "CK_BNO055_ADDRESS"
+}

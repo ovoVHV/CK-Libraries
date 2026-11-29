@@ -1,0 +1,45 @@
+{
+  "kind": "category",
+  "name": "TCS34725 RGB 颜色",
+  "colour": "#9C5B9E",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_tcs34725_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 41
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_tcs34725_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_tcs34725_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_tcs34725_red"
+    },
+    {
+      "kind": "block",
+      "type": "ck_tcs34725_green"
+    },
+    {
+      "kind": "block",
+      "type": "ck_tcs34725_blue"
+    },
+    {
+      "kind": "block",
+      "type": "ck_tcs34725_ct"
+    }
+  ]
+}

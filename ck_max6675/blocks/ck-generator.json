@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_max6675_begin",
+      "kind": "statement",
+      "includes": {
+        "CKMax6675.h": "#include <CKMax6675.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MAX6675_CHANNEL: use channel 1..2\");\nCKMax6675::begin<({{value:CHANNEL}})>({{value:SCK}}, {{value:CS}}, {{value:MISO}});\n"
+    },
+    {
+      "type": "ck_max6675_sample",
+      "kind": "statement",
+      "includes": {
+        "CKMax6675.h": "#include <CKMax6675.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MAX6675_CHANNEL: use channel 1..2\");\nCKMax6675::sample<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_max6675_ready",
+      "kind": "expression",
+      "includes": {
+        "CKMax6675.h": "#include <CKMax6675.h>"
+      },
+      "template": "CKMax6675::ready<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_max6675_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKMax6675.h": "#include <CKMax6675.h>"
+      },
+      "template": "CKMax6675::temperature<({{value:CHANNEL}})>()"
+    }
+  ]
+}

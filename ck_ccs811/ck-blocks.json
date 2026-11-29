@@ -1,0 +1,729 @@
+{
+  "schema_version": 2,
+  "id": "ck_ccs811",
+  "display_name": "CCS811 空气质量",
+  "description": "基于 Adafruit CCS811 官方库读取 eCO2 与 TVOC 空气质量指标。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_ccs811_begin",
+      "display_name": "初始化 CCS811 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 90。",
+      "category": "CCS811 空气质量",
+      "kind": "statement",
+      "keywords": [
+        "CCS811 空气质量",
+        "ck_ccs811",
+        "CCS811",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 90。",
+        "behavior": "7 位 I²C 地址整数常量，默认 90。",
+        "concepts": [
+          "CCS811 空气质量"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 90。",
+          "check": "Number",
+          "required": true,
+          "default": 90
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKCcs811",
+          "version": "1.0.0",
+          "headers": [
+            "CKCcs811.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKCcs811/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit CCS811 Library",
+          "version": "1.1.3",
+          "headers": [
+            "Adafruit_CCS811.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_CCS811_Library-1.1.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKCcs811.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 90。",
+            "template": "static_assert(({{value:ADDR}}) == 90 || ({{value:ADDR}}) == 91, \"CK_CCS811_ADDRESS: invalid I2C address\");\nCKCcs811::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit CCS811 官方库读取 eCO2 与 TVOC 空气质量指标。",
+          "expected_behavior": "串口 9600 定期打印 CCS811 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_CCS811_ADDRESS",
+          "severity": "error",
+          "message": "CCS811 I²C 地址须为 90 (0x5A) 或 91 (0x5B)。",
+          "cause": "CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。",
+          "recovery": "将地址改回 90 或 91。"
+        }
+      ]
+    },
+    {
+      "type": "ck_ccs811_sample",
+      "display_name": "CCS811 更新采样",
+      "description": "检测并读取最新 eCO2 与 TVOC。",
+      "category": "CCS811 空气质量",
+      "kind": "statement",
+      "keywords": [
+        "CCS811 空气质量",
+        "ck_ccs811",
+        "CCS811",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "检测并读取最新 eCO2 与 TVOC。",
+        "behavior": "检测并读取最新 eCO2 与 TVOC。",
+        "concepts": [
+          "CCS811 空气质量"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKCcs811",
+          "version": "1.0.0",
+          "headers": [
+            "CKCcs811.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKCcs811/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit CCS811 Library",
+          "version": "1.1.3",
+          "headers": [
+            "Adafruit_CCS811.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_CCS811_Library-1.1.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKCcs811.h>"
+          },
+          {
+            "section": "statement",
+            "description": "检测并读取最新 eCO2 与 TVOC。",
+            "template": "CKCcs811::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit CCS811 官方库读取 eCO2 与 TVOC 空气质量指标。",
+          "expected_behavior": "串口 9600 定期打印 CCS811 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ccs811_ready",
+      "display_name": "CCS811 就绪？",
+      "description": "读数有效时返回真。",
+      "category": "CCS811 空气质量",
+      "kind": "value",
+      "keywords": [
+        "CCS811 空气质量",
+        "ck_ccs811",
+        "CCS811",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读数有效时返回真。",
+        "behavior": "读数有效时返回真。",
+        "concepts": [
+          "CCS811 空气质量"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "读数有效时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKCcs811",
+          "version": "1.0.0",
+          "headers": [
+            "CKCcs811.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKCcs811/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit CCS811 Library",
+          "version": "1.1.3",
+          "headers": [
+            "Adafruit_CCS811.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_CCS811_Library-1.1.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKCcs811.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读数有效时返回真。",
+            "template": "CKCcs811::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit CCS811 官方库读取 eCO2 与 TVOC 空气质量指标。",
+          "expected_behavior": "串口 9600 定期打印 CCS811 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ccs811_eco2",
+      "display_name": "CCS811 eCO2 (ppm)",
+      "description": "读取 eCO2 浓度。",
+      "category": "CCS811 空气质量",
+      "kind": "value",
+      "keywords": [
+        "CCS811 空气质量",
+        "ck_ccs811",
+        "CCS811",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 eCO2 浓度。",
+        "behavior": "读取 eCO2 浓度。",
+        "concepts": [
+          "CCS811 空气质量"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 eCO2 浓度。",
+        "unit": "ppm"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKCcs811",
+          "version": "1.0.0",
+          "headers": [
+            "CKCcs811.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKCcs811/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit CCS811 Library",
+          "version": "1.1.3",
+          "headers": [
+            "Adafruit_CCS811.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_CCS811_Library-1.1.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKCcs811.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 eCO2 浓度。",
+            "template": "CKCcs811::eco2()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit CCS811 官方库读取 eCO2 与 TVOC 空气质量指标。",
+          "expected_behavior": "串口 9600 定期打印 CCS811 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ccs811_tvoc",
+      "display_name": "CCS811 TVOC (ppb)",
+      "description": "读取 TVOC 浓度。",
+      "category": "CCS811 空气质量",
+      "kind": "value",
+      "keywords": [
+        "CCS811 空气质量",
+        "ck_ccs811",
+        "CCS811",
+        "气体",
+        "空气质量",
+        "CO2",
+        "VOC",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 TVOC 浓度。",
+        "behavior": "读取 TVOC 浓度。",
+        "concepts": [
+          "CCS811 空气质量"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 TVOC 浓度。",
+        "unit": "ppb"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKCcs811",
+          "version": "1.0.0",
+          "headers": [
+            "CKCcs811.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKCcs811/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit CCS811 Library",
+          "version": "1.1.3",
+          "headers": [
+            "Adafruit_CCS811.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_CCS811_Library-1.1.3/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKCcs811.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 TVOC 浓度。",
+            "template": "CKCcs811::tvoc()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。",
+          "message": "使用前先初始化；部分空气质量传感器需要预热时间。CCS811 由 ADDR 引脚选择 0x5A 或 0x5B。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit CCS811 官方库读取 eCO2 与 TVOC 空气质量指标。",
+          "expected_behavior": "串口 9600 定期打印 CCS811 气体/环境读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

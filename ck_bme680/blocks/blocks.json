@@ -1,0 +1,68 @@
+[
+  {
+    "type": "ck_bme680_begin",
+    "message0": "初始化 BME680 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3A6E7C",
+    "tooltip": "7 位 I²C 地址整数常量，默认 118。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme680_sample",
+    "message0": "BME680 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3A6E7C",
+    "tooltip": "执行一次完整温湿度气压气体采样。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme680_ready",
+    "message0": "BME680 就绪？",
+    "output": "Boolean",
+    "colour": "#3A6E7C",
+    "tooltip": "采样有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme680_temperature",
+    "message0": "BME680 温度（℃）",
+    "output": "Number",
+    "colour": "#3A6E7C",
+    "tooltip": "读取温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme680_humidity",
+    "message0": "BME680 湿度（%RH）",
+    "output": "Number",
+    "colour": "#3A6E7C",
+    "tooltip": "读取湿度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme680_pressure",
+    "message0": "BME680 气压（hPa）",
+    "output": "Number",
+    "colour": "#3A6E7C",
+    "tooltip": "读取气压。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bme680_gas",
+    "message0": "BME680 气敏电阻（kΩ）",
+    "output": "Number",
+    "colour": "#3A6E7C",
+    "tooltip": "读取气体传感器阻值。",
+    "helpUrl": ""
+  }
+]

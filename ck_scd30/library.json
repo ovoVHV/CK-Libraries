@@ -1,0 +1,17 @@
+{
+  "id": "ck_scd30",
+  "name": "SCD30 NDIR CO2",
+  "description": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKScd30.h"
+  ],
+  "sentence": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+  "category": "Sensors"
+}

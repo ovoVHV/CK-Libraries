@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_lsm6ds-config",
+  "input": "ADDR",
+  "invalid": 108,
+  "repair": 106,
+  "errorCode": "CK_LSM6DS_ADDRESS"
+}

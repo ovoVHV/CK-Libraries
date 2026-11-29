@@ -1,0 +1,37 @@
+{
+  "kind": "category",
+  "name": "AHT20 温湿度",
+  "colour": "#32826B",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_aht20_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 56
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_aht20_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_aht20_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_aht20_temperature"
+    },
+    {
+      "kind": "block",
+      "type": "ck_aht20_humidity"
+    }
+  ]
+}

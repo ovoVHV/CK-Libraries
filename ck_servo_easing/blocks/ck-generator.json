@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_servo_easing_begin",
+      "kind": "statement",
+      "includes": {
+        "CKServoEasing.h": "#include <CKServoEasing.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_SERVOEASE_CHANNEL: use channel 1..2\");\nCKServoEasing::attach<({{value:CHANNEL}})>({{value:PIN}}, {{value:START}});\n"
+    },
+    {
+      "type": "ck_servo_easing_speed",
+      "kind": "statement",
+      "includes": {
+        "CKServoEasing.h": "#include <CKServoEasing.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_SERVOEASE_CHANNEL: use channel 1..2\");\nCKServoEasing::setSpeed<({{value:CHANNEL}})>({{value:SPEED}});\n"
+    },
+    {
+      "type": "ck_servo_easing_ease",
+      "kind": "statement",
+      "includes": {
+        "CKServoEasing.h": "#include <CKServoEasing.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_SERVOEASE_CHANNEL: use channel 1..2\");\nCKServoEasing::easeTo<({{value:CHANNEL}})>({{value:TARGET}});\n"
+    },
+    {
+      "type": "ck_servo_easing_angle",
+      "kind": "expression",
+      "includes": {
+        "CKServoEasing.h": "#include <CKServoEasing.h>"
+      },
+      "template": "CKServoEasing::currentAngle<({{value:CHANNEL}})>()"
+    }
+  ]
+}

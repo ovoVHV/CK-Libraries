@@ -1,0 +1,13 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_tb6612_i2c-config",
+  "input": "ADDR",
+  "invalid": 128,
+  "repair": 20,
+  "errorCode": "CK_TB6612_ADDRESS"
+}

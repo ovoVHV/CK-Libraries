@@ -1,0 +1,17 @@
+{
+  "id": "ck_pca9685_pwm",
+  "name": "PCA9685 16路PWM/舵机板",
+  "description": "基于 Adafruit PWM Servo Driver 官方库通过 I²C 控制 16 路 12 位 PWM 或舵机角度。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKPca9685Pwm.h"
+  ],
+  "sentence": "基于 Adafruit PWM Servo Driver 官方库通过 I²C 控制 16 路 12 位 PWM 或舵机角度。",
+  "category": "Actuators"
+}

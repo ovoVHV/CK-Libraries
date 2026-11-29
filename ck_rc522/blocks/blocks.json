@@ -1,0 +1,61 @@
+[
+  {
+    "type": "ck_rc522_begin",
+    "message0": "初始化 RC522 通道 %1 CS(SDA) %2 RST %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CS",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "RST",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3F638C",
+    "tooltip": "初始化 MFRC522 射频模块。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rc522_scan",
+    "message0": "RC522 扫描到新卡？ 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#3F638C",
+    "tooltip": "检测并读取卡片 UID，成功返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_rc522_uid",
+    "message0": "RC522 最近卡号 UID 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#3F638C",
+    "tooltip": "读取最近一次扫描到的 32 位卡号整数。",
+    "helpUrl": ""
+  }
+]

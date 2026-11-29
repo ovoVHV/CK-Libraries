@@ -1,0 +1,41 @@
+{
+  "kind": "category",
+  "name": "INA219 电流功率监测",
+  "colour": "#B57B2E",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_ina219_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 64
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina219_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina219_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina219_voltage"
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina219_current"
+    },
+    {
+      "kind": "block",
+      "type": "ck_ina219_power"
+    }
+  ]
+}

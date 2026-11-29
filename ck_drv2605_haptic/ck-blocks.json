@@ -1,0 +1,469 @@
+{
+  "schema_version": 2,
+  "id": "ck_drv2605_haptic",
+  "display_name": "DRV2605 触觉震动马达",
+  "description": "基于 Adafruit DRV2605 官方库通过 I²C 播放内置 123 种精密震动波形，驱动 ERM 或 LRA 震动马达。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_drv2605_haptic_begin",
+      "display_name": "初始化 DRV2605 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 90。",
+      "category": "DRV2605 触觉震动马达",
+      "kind": "statement",
+      "keywords": [
+        "DRV2605 触觉震动马达",
+        "ck_drv2605_haptic",
+        "DRV2605",
+        "触觉反馈",
+        "震动马达",
+        "LRA",
+        "ERM",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 90。",
+        "behavior": "7 位 I²C 地址整数常量，默认 90。",
+        "concepts": [
+          "DRV2605 触觉震动马达"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 90。",
+          "check": "Number",
+          "required": true,
+          "default": 90
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDrv2605Haptic",
+          "version": "1.0.0",
+          "headers": [
+            "CKDrv2605Haptic.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDrv2605Haptic/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit DRV2605 Library",
+          "version": "1.2.4",
+          "headers": [
+            "Adafruit_DRV2605.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_DRV2605_Library-1.2.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDrv2605Haptic.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 90。",
+            "template": "static_assert(({{value:ADDR}}) == 90, \"CK_DRV2605_ADDRESS: invalid I2C address\");\nCKDrv2605Haptic::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。TI DRV2605L 硬件固定 I²C 地址为 0x5A (90)。",
+          "message": "执行机构请使用独立功率电源并与主控共地。TI DRV2605L 硬件固定 I²C 地址为 0x5A (90)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit DRV2605 官方库通过 I²C 播放内置 123 种精密震动波形，驱动 ERM 或 LRA 震动马达。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 DRV2605 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_DRV2605_ADDRESS",
+          "severity": "error",
+          "message": "DRV2605 固定 I²C 地址为 90 (0x5A)。",
+          "cause": "TI DRV2605L 硬件固定 I²C 地址为 0x5A (90)。",
+          "recovery": "将地址改回 90。"
+        }
+      ]
+    },
+    {
+      "type": "ck_drv2605_haptic_play",
+      "display_name": "DRV2605 播放震动波形(1~123) %1",
+      "description": "触发单次指定编号的震动反馈波形。",
+      "category": "DRV2605 触觉震动马达",
+      "kind": "statement",
+      "keywords": [
+        "DRV2605 触觉震动马达",
+        "ck_drv2605_haptic",
+        "DRV2605",
+        "触觉反馈",
+        "震动马达",
+        "LRA",
+        "ERM",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "触发单次指定编号的震动反馈波形。",
+        "behavior": "触发单次指定编号的震动反馈波形。",
+        "concepts": [
+          "DRV2605 触觉震动马达"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "EFF",
+          "kind": "value",
+          "description": "内置波形库效果 ID 1~123（例如 1=强点击，14=强嗡鸣）。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDrv2605Haptic",
+          "version": "1.0.0",
+          "headers": [
+            "CKDrv2605Haptic.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDrv2605Haptic/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit DRV2605 Library",
+          "version": "1.2.4",
+          "headers": [
+            "Adafruit_DRV2605.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_DRV2605_Library-1.2.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDrv2605Haptic.h>"
+          },
+          {
+            "section": "statement",
+            "description": "触发单次指定编号的震动反馈波形。",
+            "template": "CKDrv2605Haptic::playEffect({{value:EFF}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。TI DRV2605L 硬件固定 I²C 地址为 0x5A (90)。",
+          "message": "执行机构请使用独立功率电源并与主控共地。TI DRV2605L 硬件固定 I²C 地址为 0x5A (90)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit DRV2605 官方库通过 I²C 播放内置 123 种精密震动波形，驱动 ERM 或 LRA 震动马达。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 DRV2605 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_drv2605_haptic_stop",
+      "display_name": "DRV2605 停止震动",
+      "description": "立即终止当前波形播放。",
+      "category": "DRV2605 触觉震动马达",
+      "kind": "statement",
+      "keywords": [
+        "DRV2605 触觉震动马达",
+        "ck_drv2605_haptic",
+        "DRV2605",
+        "触觉反馈",
+        "震动马达",
+        "LRA",
+        "ERM",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "立即终止当前波形播放。",
+        "behavior": "立即终止当前波形播放。",
+        "concepts": [
+          "DRV2605 触觉震动马达"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDrv2605Haptic",
+          "version": "1.0.0",
+          "headers": [
+            "CKDrv2605Haptic.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDrv2605Haptic/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit DRV2605 Library",
+          "version": "1.2.4",
+          "headers": [
+            "Adafruit_DRV2605.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_DRV2605_Library-1.2.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDrv2605Haptic.h>"
+          },
+          {
+            "section": "statement",
+            "description": "立即终止当前波形播放。",
+            "template": "CKDrv2605Haptic::stop();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。TI DRV2605L 硬件固定 I²C 地址为 0x5A (90)。",
+          "message": "执行机构请使用独立功率电源并与主控共地。TI DRV2605L 硬件固定 I²C 地址为 0x5A (90)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit DRV2605 官方库通过 I²C 播放内置 123 种精密震动波形，驱动 ERM 或 LRA 震动马达。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 DRV2605 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

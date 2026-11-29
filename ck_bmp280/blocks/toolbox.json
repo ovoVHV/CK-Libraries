@@ -1,0 +1,51 @@
+{
+  "kind": "category",
+  "name": "BMP280 气压温度",
+  "colour": "#2B6E7D",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_bmp280_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 118
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_bmp280_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bmp280_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bmp280_temperature"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bmp280_pressure"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bmp280_altitude",
+      "inputs": {
+        "SEALEVEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1013.25
+            }
+          }
+        }
+      }
+    }
+  ]
+}

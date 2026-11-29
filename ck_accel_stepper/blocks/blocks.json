@@ -1,0 +1,110 @@
+[
+  {
+    "type": "ck_accel_stepper_begin",
+    "message0": "初始化加减速步进 通道 %1 STEP %2 DIR %3 最大速度 %4 加速度 %5",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "STEP",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DIR",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MAXSPD",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ACCEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3B7285",
+    "tooltip": "配置 STEP/DIR 驱动引脚与速度参数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_accel_stepper_move_to",
+    "message0": "步进绝对目标 通道 %1 位置 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "POS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3B7285",
+    "tooltip": "设定绝对目标位置。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_accel_stepper_run_blocking",
+    "message0": "步进阻塞到位 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#3B7285",
+    "tooltip": "带加减速运行直至到达目标位置。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_accel_stepper_run_step",
+    "message0": "步进轮询单步 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#3B7285",
+    "tooltip": "在主循环中高频调用推进脉冲，未到位返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_accel_stepper_pos",
+    "message0": "步进当前位置 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#3B7285",
+    "tooltip": "读取当前累计步数位置。",
+    "helpUrl": ""
+  }
+]

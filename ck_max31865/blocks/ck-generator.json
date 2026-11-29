@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_max31865_begin",
+      "kind": "statement",
+      "includes": {
+        "CKMax31865.h": "#include <CKMax31865.h>"
+      },
+      "template": "static_assert(({{value:WIRES}}) == 2 || ({{value:WIRES}}) == 3 || ({{value:WIRES}}) == 4, \"CK_MAX31865_WIRES: use 2, 3, or 4 wires\");\nCKMax31865::begin({{value:WIRES}}, {{value:CS}});\n"
+    },
+    {
+      "type": "ck_max31865_sample",
+      "kind": "statement",
+      "includes": {
+        "CKMax31865.h": "#include <CKMax31865.h>"
+      },
+      "template": "CKMax31865::sample();\n"
+    },
+    {
+      "type": "ck_max31865_ready",
+      "kind": "expression",
+      "includes": {
+        "CKMax31865.h": "#include <CKMax31865.h>"
+      },
+      "template": "CKMax31865::ready()"
+    },
+    {
+      "type": "ck_max31865_temperature",
+      "kind": "expression",
+      "includes": {
+        "CKMax31865.h": "#include <CKMax31865.h>"
+      },
+      "template": "CKMax31865::temperature({{value:RNOM}}, {{value:RREF}})"
+    }
+  ]
+}

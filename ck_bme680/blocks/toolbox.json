@@ -1,0 +1,45 @@
+{
+  "kind": "category",
+  "name": "BME680 气体环境",
+  "colour": "#3A6E7C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_bme680_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 118
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_bme680_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bme680_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bme680_temperature"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bme680_humidity"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bme680_pressure"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bme680_gas"
+    }
+  ]
+}

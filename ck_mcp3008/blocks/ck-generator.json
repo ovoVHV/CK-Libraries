@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_mcp3008_begin",
+      "kind": "statement",
+      "includes": {
+        "CKMcp3008.h": "#include <CKMcp3008.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MCP3008_CHANNEL: use channel 1..2\");\nCKMcp3008::begin<({{value:CHANNEL}})>({{value:CS}});\n"
+    },
+    {
+      "type": "ck_mcp3008_read_ch",
+      "kind": "expression",
+      "includes": {
+        "CKMcp3008.h": "#include <CKMcp3008.h>"
+      },
+      "template": "CKMcp3008::readChannel<({{value:CHANNEL}})>({{value:ADCCH}})"
+    },
+    {
+      "type": "ck_mcp3008_read_v",
+      "kind": "expression",
+      "includes": {
+        "CKMcp3008.h": "#include <CKMcp3008.h>"
+      },
+      "template": "CKMcp3008::readVolts<({{value:CHANNEL}})>({{value:ADCCH}}, {{value:VREF}})"
+    }
+  ]
+}

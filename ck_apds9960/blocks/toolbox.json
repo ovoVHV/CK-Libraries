@@ -1,0 +1,41 @@
+{
+  "kind": "category",
+  "name": "APDS9960 手势接近颜色",
+  "colour": "#7E57A6",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_apds9960_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 57
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_apds9960_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_apds9960_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_apds9960_prox"
+    },
+    {
+      "kind": "block",
+      "type": "ck_apds9960_gest"
+    },
+    {
+      "kind": "block",
+      "type": "ck_apds9960_red"
+    }
+  ]
+}

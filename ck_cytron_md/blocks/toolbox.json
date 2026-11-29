@@ -1,0 +1,59 @@
+{
+  "kind": "category",
+  "name": "Cytron MD 直流电机驱动",
+  "colour": "#C25F38",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_cytron_md_begin",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "PWM": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 3
+            }
+          }
+        },
+        "DIR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_cytron_md_speed",
+      "inputs": {
+        "CHANNEL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "SPD": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 150
+            }
+          }
+        }
+      }
+    }
+  ]
+}

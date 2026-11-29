@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_esp32_servo_begin",
+      "kind": "statement",
+      "includes": {
+        "CKEsp32Servo.h": "#include <CKEsp32Servo.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ESP32_SERVO_CHANNEL: use channel 1..2\");\nCKEsp32Servo::attach<({{value:CHANNEL}})>({{value:PIN}});\n"
+    },
+    {
+      "type": "ck_esp32_servo_write",
+      "kind": "statement",
+      "includes": {
+        "CKEsp32Servo.h": "#include <CKEsp32Servo.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ESP32_SERVO_CHANNEL: use channel 1..2\");\nCKEsp32Servo::writeAngle<({{value:CHANNEL}})>({{value:ANGLE}});\n"
+    },
+    {
+      "type": "ck_esp32_servo_write_us",
+      "kind": "statement",
+      "includes": {
+        "CKEsp32Servo.h": "#include <CKEsp32Servo.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ESP32_SERVO_CHANNEL: use channel 1..2\");\nCKEsp32Servo::writeUs<({{value:CHANNEL}})>({{value:US}});\n"
+    },
+    {
+      "type": "ck_esp32_servo_read",
+      "kind": "expression",
+      "includes": {
+        "CKEsp32Servo.h": "#include <CKEsp32Servo.h>"
+      },
+      "template": "CKEsp32Servo::readAngle<({{value:CHANNEL}})>()"
+    }
+  ]
+}

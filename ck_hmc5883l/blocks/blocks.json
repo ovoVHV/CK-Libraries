@@ -1,0 +1,60 @@
+[
+  {
+    "type": "ck_hmc5883l_begin",
+    "message0": "初始化 HMC5883L 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4E7C8C",
+    "tooltip": "7 位 I²C 地址整数常量，默认 30。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_hmc5883l_sample",
+    "message0": "HMC5883L 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4E7C8C",
+    "tooltip": "读取三轴磁场并计算水平航向角。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_hmc5883l_ready",
+    "message0": "HMC5883L 就绪？",
+    "output": "Boolean",
+    "colour": "#4E7C8C",
+    "tooltip": "采样成功返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_hmc5883l_heading",
+    "message0": "HMC5883L 航向角 (°)",
+    "output": "Number",
+    "colour": "#4E7C8C",
+    "tooltip": "计算磁北航向角 0~360°。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_hmc5883l_mx",
+    "message0": "HMC5883L 磁场 X (µT)",
+    "output": "Number",
+    "colour": "#4E7C8C",
+    "tooltip": "X 轴磁感应强度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_hmc5883l_my",
+    "message0": "HMC5883L 磁场 Y (µT)",
+    "output": "Number",
+    "colour": "#4E7C8C",
+    "tooltip": "Y 轴磁感应强度。",
+    "helpUrl": ""
+  }
+]

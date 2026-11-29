@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_qtr_line_begin",
+      "kind": "statement",
+      "includes": {
+        "CKQtrLine.h": "#include <CKQtrLine.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_QTR_CHANNEL: use channel 1..2\");\nCKQtrLine::begin<({{value:CHANNEL}})>({{value:P0}}, {{value:P1}}, {{value:P2}}, {{value:P3}});\n"
+    },
+    {
+      "type": "ck_qtr_line_calibrate",
+      "kind": "statement",
+      "includes": {
+        "CKQtrLine.h": "#include <CKQtrLine.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_QTR_CHANNEL: use channel 1..2\");\nCKQtrLine::calibrate<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_qtr_line_sample",
+      "kind": "statement",
+      "includes": {
+        "CKQtrLine.h": "#include <CKQtrLine.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_QTR_CHANNEL: use channel 1..2\");\nCKQtrLine::sample<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_qtr_line_channel",
+      "kind": "expression",
+      "includes": {
+        "CKQtrLine.h": "#include <CKQtrLine.h>"
+      },
+      "template": "CKQtrLine::channelValue<({{value:CHANNEL}})>({{value:IDX}})"
+    },
+    {
+      "type": "ck_qtr_line_line_pos",
+      "kind": "expression",
+      "includes": {
+        "CKQtrLine.h": "#include <CKQtrLine.h>"
+      },
+      "template": "CKQtrLine::linePosition<({{value:CHANNEL}})>()"
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+{
+  "schema_version": 2,
+  "id": "ck_ltr390",
+  "display_name": "LTR390 紫外线 UV",
+  "description": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_ltr390_begin",
+      "display_name": "初始化 LTR390 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 83。",
+      "category": "LTR390 紫外线 UV",
+      "kind": "statement",
+      "keywords": [
+        "LTR390 紫外线 UV",
+        "ck_ltr390",
+        "LTR390",
+        "紫外线",
+        "UV",
+        "环境光",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 83。",
+        "behavior": "7 位 I²C 地址整数常量，默认 83。",
+        "concepts": [
+          "LTR390 紫外线 UV"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 83。",
+          "check": "Number",
+          "required": true,
+          "default": 83
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKLtr390",
+          "version": "1.0.0",
+          "headers": [
+            "CKLtr390.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKLtr390/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit LTR390 Library",
+          "version": "1.1.2",
+          "headers": [
+            "Adafruit_LTR390.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_LTR390_Library-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKLtr390.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 83。",
+            "template": "static_assert(({{value:ADDR}}) == 83, \"CK_LTR390_ADDRESS: invalid I2C address\");\nCKLtr390::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。",
+          "message": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
+          "expected_behavior": "串口 9600 定期打印 LTR390 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_LTR390_ADDRESS",
+          "severity": "error",
+          "message": "LTR390 固定 I²C 地址为 83 (0x53)。",
+          "cause": "Lite-On LTR390 硬件固定地址为 0x53 (83)。",
+          "recovery": "将地址改回 83。"
+        }
+      ]
+    },
+    {
+      "type": "ck_ltr390_sample",
+      "display_name": "LTR390 更新采样",
+      "description": "读取 UV 与环境光原始数据。",
+      "category": "LTR390 紫外线 UV",
+      "kind": "statement",
+      "keywords": [
+        "LTR390 紫外线 UV",
+        "ck_ltr390",
+        "LTR390",
+        "紫外线",
+        "UV",
+        "环境光",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 UV 与环境光原始数据。",
+        "behavior": "读取 UV 与环境光原始数据。",
+        "concepts": [
+          "LTR390 紫外线 UV"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKLtr390",
+          "version": "1.0.0",
+          "headers": [
+            "CKLtr390.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKLtr390/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit LTR390 Library",
+          "version": "1.1.2",
+          "headers": [
+            "Adafruit_LTR390.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_LTR390_Library-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKLtr390.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取 UV 与环境光原始数据。",
+            "template": "CKLtr390::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。",
+          "message": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
+          "expected_behavior": "串口 9600 定期打印 LTR390 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ltr390_ready",
+      "display_name": "LTR390 就绪？",
+      "description": "采样就绪返回真。",
+      "category": "LTR390 紫外线 UV",
+      "kind": "value",
+      "keywords": [
+        "LTR390 紫外线 UV",
+        "ck_ltr390",
+        "LTR390",
+        "紫外线",
+        "UV",
+        "环境光",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "采样就绪返回真。",
+        "behavior": "采样就绪返回真。",
+        "concepts": [
+          "LTR390 紫外线 UV"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "采样就绪返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKLtr390",
+          "version": "1.0.0",
+          "headers": [
+            "CKLtr390.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKLtr390/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit LTR390 Library",
+          "version": "1.1.2",
+          "headers": [
+            "Adafruit_LTR390.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_LTR390_Library-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKLtr390.h>"
+          },
+          {
+            "section": "expression",
+            "description": "采样就绪返回真。",
+            "template": "CKLtr390::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。",
+          "message": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
+          "expected_behavior": "串口 9600 定期打印 LTR390 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ltr390_uv",
+      "display_name": "LTR390 UV 原始值",
+      "description": "读取紫外线通道数据。",
+      "category": "LTR390 紫外线 UV",
+      "kind": "value",
+      "keywords": [
+        "LTR390 紫外线 UV",
+        "ck_ltr390",
+        "LTR390",
+        "紫外线",
+        "UV",
+        "环境光",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取紫外线通道数据。",
+        "behavior": "读取紫外线通道数据。",
+        "concepts": [
+          "LTR390 紫外线 UV"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取紫外线通道数据。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKLtr390",
+          "version": "1.0.0",
+          "headers": [
+            "CKLtr390.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKLtr390/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit LTR390 Library",
+          "version": "1.1.2",
+          "headers": [
+            "Adafruit_LTR390.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_LTR390_Library-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKLtr390.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取紫外线通道数据。",
+            "template": "CKLtr390::uvRaw()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。",
+          "message": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
+          "expected_behavior": "串口 9600 定期打印 LTR390 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ltr390_als",
+      "display_name": "LTR390 环境光原始值",
+      "description": "读取环境光通道数据。",
+      "category": "LTR390 紫外线 UV",
+      "kind": "value",
+      "keywords": [
+        "LTR390 紫外线 UV",
+        "ck_ltr390",
+        "LTR390",
+        "紫外线",
+        "UV",
+        "环境光",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取环境光通道数据。",
+        "behavior": "读取环境光通道数据。",
+        "concepts": [
+          "LTR390 紫外线 UV"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取环境光通道数据。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKLtr390",
+          "version": "1.0.0",
+          "headers": [
+            "CKLtr390.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKLtr390/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit LTR390 Library",
+          "version": "1.1.2",
+          "headers": [
+            "Adafruit_LTR390.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_LTR390_Library-1.1.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKLtr390.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取环境光通道数据。",
+            "template": "CKLtr390::ambientRaw()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。",
+          "message": "使用前先初始化，读取前先更新采样。Lite-On LTR390 硬件固定地址为 0x53 (83)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
+          "expected_behavior": "串口 9600 定期打印 LTR390 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

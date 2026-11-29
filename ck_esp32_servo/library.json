@@ -1,0 +1,16 @@
+{
+  "id": "ck_esp32_servo",
+  "name": "ESP32 LEDC 舵机",
+  "description": "基于 ESP32Servo 官方库使用 ESP32 硬件 LEDC 外设驱动标准 50Hz 舵机与电调。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKEsp32Servo.h"
+  ],
+  "sentence": "基于 ESP32Servo 官方库使用 ESP32 硬件 LEDC 外设驱动标准 50Hz 舵机与电调。",
+  "category": "Actuators"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_tb6612_i2c_begin",
+      "kind": "statement",
+      "includes": {
+        "CKTb6612I2c.h": "#include <CKTb6612I2c.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 1 && ({{value:ADDR}}) <= 127, \"CK_TB6612_ADDRESS: invalid I2C address\");\nCKTb6612I2c::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_tb6612_i2c_run",
+      "kind": "statement",
+      "includes": {
+        "CKTb6612I2c.h": "#include <CKTb6612I2c.h>"
+      },
+      "template": "CKTb6612I2c::runMotor({{value:MCH}}, {{value:SPD}});\n"
+    },
+    {
+      "type": "ck_tb6612_i2c_stop",
+      "kind": "statement",
+      "includes": {
+        "CKTb6612I2c.h": "#include <CKTb6612I2c.h>"
+      },
+      "template": "CKTb6612I2c::stopMotor({{value:MCH}});\n"
+    },
+    {
+      "type": "ck_tb6612_i2c_brake",
+      "kind": "statement",
+      "includes": {
+        "CKTb6612I2c.h": "#include <CKTb6612I2c.h>"
+      },
+      "template": "CKTb6612I2c::brakeMotor({{value:MCH}});\n"
+    }
+  ]
+}

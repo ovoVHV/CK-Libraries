@@ -1,0 +1,17 @@
+{
+  "id": "ck_apds9960",
+  "name": "APDS9960 手势接近颜色",
+  "description": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKApds9960.h"
+  ],
+  "sentence": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+  "category": "Sensors"
+}

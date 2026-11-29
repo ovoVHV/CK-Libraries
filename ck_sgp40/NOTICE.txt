@@ -1,0 +1,3 @@
+CK Library Batch: SGP40 VOC 指数
+The CK blocks and thin adapters are Apache-2.0.
+See THIRD-PARTY.md for upstream official drivers and their original licenses.

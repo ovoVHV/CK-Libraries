@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_vl6180x_begin",
+      "kind": "statement",
+      "includes": {
+        "CKVl6180x.h": "#include <CKVl6180x.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VL6180X_CHANNEL: use channel 1..2\");\nCKVl6180x::begin<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_vl6180x_sample",
+      "kind": "statement",
+      "includes": {
+        "CKVl6180x.h": "#include <CKVl6180x.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VL6180X_CHANNEL: use channel 1..2\");\nCKVl6180x::sample<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_vl6180x_ready",
+      "kind": "expression",
+      "includes": {
+        "CKVl6180x.h": "#include <CKVl6180x.h>"
+      },
+      "template": "CKVl6180x::ready<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_vl6180x_distance",
+      "kind": "expression",
+      "includes": {
+        "CKVl6180x.h": "#include <CKVl6180x.h>"
+      },
+      "template": "CKVl6180x::distanceMm<({{value:CHANNEL}})>()"
+    }
+  ]
+}

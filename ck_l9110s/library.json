@@ -1,0 +1,17 @@
+{
+  "id": "ck_l9110s",
+  "name": "L9110S / 风扇电机驱动",
+  "description": "基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKL9110s.h"
+  ],
+  "sentence": "基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。",
+  "category": "Actuators"
+}

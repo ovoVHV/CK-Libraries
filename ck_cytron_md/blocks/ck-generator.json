@@ -1,0 +1,22 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_cytron_md_begin",
+      "kind": "statement",
+      "includes": {
+        "CKCytronMd.h": "#include <CKCytronMd.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_CYTRON_CHANNEL: use channel 1..2\");\nCKCytronMd::begin<({{value:CHANNEL}})>({{value:PWM}}, {{value:DIR}});\n"
+    },
+    {
+      "type": "ck_cytron_md_speed",
+      "kind": "statement",
+      "includes": {
+        "CKCytronMd.h": "#include <CKCytronMd.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_CYTRON_CHANNEL: use channel 1..2\");\nCKCytronMd::setSpeed<({{value:CHANNEL}})>({{value:SPD}});\n"
+    }
+  ]
+}

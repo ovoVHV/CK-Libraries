@@ -1,0 +1,60 @@
+[
+  {
+    "type": "ck_tsl2591_begin",
+    "message0": "初始化 TSL2591 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C78A24",
+    "tooltip": "7 位 I²C 地址整数常量，默认 41。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tsl2591_sample",
+    "message0": "TSL2591 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C78A24",
+    "tooltip": "读取全光谱与红外光并计算照度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tsl2591_ready",
+    "message0": "TSL2591 就绪？",
+    "output": "Boolean",
+    "colour": "#C78A24",
+    "tooltip": "照度有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tsl2591_lux",
+    "message0": "TSL2591 光照度 (lx)",
+    "output": "Number",
+    "colour": "#C78A24",
+    "tooltip": "读取计算后的照度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tsl2591_visible",
+    "message0": "TSL2591 可见光通道",
+    "output": "Number",
+    "colour": "#C78A24",
+    "tooltip": "读取可见光计数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_tsl2591_infrared",
+    "message0": "TSL2591 红外光通道",
+    "output": "Number",
+    "colour": "#C78A24",
+    "tooltip": "读取红外光计数。",
+    "helpUrl": ""
+  }
+]

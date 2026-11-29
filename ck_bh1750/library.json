@@ -1,0 +1,17 @@
+{
+  "id": "ck_bh1750",
+  "name": "BH1750 数字光照",
+  "description": "基于 claws/BH1750 官方库读取环境光照强度（lx）。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKBh1750.h"
+  ],
+  "sentence": "基于 claws/BH1750 官方库读取环境光照强度（lx）。",
+  "category": "Sensors"
+}

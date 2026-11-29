@@ -1,0 +1,593 @@
+{
+  "schema_version": 2,
+  "id": "ck_l9110s",
+  "display_name": "L9110S / 风扇电机驱动",
+  "description": "基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_l9110s_begin",
+      "display_name": "初始化 L9110S 通道 %1 IA %2 IB %3",
+      "description": "绑定 L9110S 两根输入控制引脚。",
+      "category": "L9110S / 风扇电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "L9110S / 风扇电机驱动",
+        "ck_l9110s",
+        "L9110S",
+        "HG7881",
+        "风扇模块",
+        "直流电机"
+      ],
+      "semantics": {
+        "purpose": "绑定 L9110S 两根输入控制引脚。",
+        "behavior": "绑定 L9110S 两根输入控制引脚。",
+        "concepts": [
+          "L9110S / 风扇电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "IA",
+          "kind": "value",
+          "description": "正转控制引脚 IA。",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        },
+        {
+          "name": "IB",
+          "kind": "value",
+          "description": "反转控制引脚 IB。",
+          "check": "Number",
+          "required": true,
+          "default": 6
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKL9110s",
+          "version": "1.0.0",
+          "headers": [
+            "CKL9110s.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKL9110s/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "L9110",
+          "version": "0.1.1",
+          "headers": [
+            "L9110.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/L9110-0.1.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "ia",
+            "description": "L9110 IA",
+            "source": {
+              "kind": "input",
+              "name": "IA"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "ib",
+            "description": "L9110 IB",
+            "source": {
+              "kind": "input",
+              "name": "IB"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "ia",
+              "resource": {
+                "kind": "input",
+                "name": "IA",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "ib",
+              "resource": {
+                "kind": "input",
+                "name": "IB",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路驱动占用 2 个数字输出引脚 (IA/IB)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKL9110s.h>"
+          },
+          {
+            "section": "statement",
+            "description": "绑定 L9110S 两根输入控制引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L9110_CHANNEL: use channel 1..2\");\nCKL9110s::begin<({{value:CHANNEL}})>({{value:IA}}, {{value:IB}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "注意 L9110 切换方向时库内自动加入死区延时保护；通道号须为 1 或 2。",
+          "message": "注意 L9110 切换方向时库内自动加入死区延时保护；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。",
+          "expected_behavior": "电机正转 1 秒、停止 0.5 秒、反转 1 秒。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_L9110_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_l9110s_fwd",
+      "display_name": "L9110S 正转 通道 %1",
+      "description": "启动正向全速运转。",
+      "category": "L9110S / 风扇电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "L9110S / 风扇电机驱动",
+        "ck_l9110s",
+        "L9110S",
+        "HG7881",
+        "风扇模块",
+        "直流电机"
+      ],
+      "semantics": {
+        "purpose": "启动正向全速运转。",
+        "behavior": "启动正向全速运转。",
+        "concepts": [
+          "L9110S / 风扇电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKL9110s",
+          "version": "1.0.0",
+          "headers": [
+            "CKL9110s.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKL9110s/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "L9110",
+          "version": "0.1.1",
+          "headers": [
+            "L9110.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/L9110-0.1.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路驱动占用 2 个数字输出引脚 (IA/IB)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKL9110s.h>"
+          },
+          {
+            "section": "statement",
+            "description": "启动正向全速运转。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L9110_CHANNEL: use channel 1..2\");\nCKL9110s::forward<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "注意 L9110 切换方向时库内自动加入死区延时保护；通道号须为 1 或 2。",
+          "message": "注意 L9110 切换方向时库内自动加入死区延时保护；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。",
+          "expected_behavior": "电机正转 1 秒、停止 0.5 秒、反转 1 秒。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_L9110_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_l9110s_rev",
+      "display_name": "L9110S 反转 通道 %1",
+      "description": "启动反向全速运转。",
+      "category": "L9110S / 风扇电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "L9110S / 风扇电机驱动",
+        "ck_l9110s",
+        "L9110S",
+        "HG7881",
+        "风扇模块",
+        "直流电机"
+      ],
+      "semantics": {
+        "purpose": "启动反向全速运转。",
+        "behavior": "启动反向全速运转。",
+        "concepts": [
+          "L9110S / 风扇电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKL9110s",
+          "version": "1.0.0",
+          "headers": [
+            "CKL9110s.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKL9110s/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "L9110",
+          "version": "0.1.1",
+          "headers": [
+            "L9110.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/L9110-0.1.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路驱动占用 2 个数字输出引脚 (IA/IB)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKL9110s.h>"
+          },
+          {
+            "section": "statement",
+            "description": "启动反向全速运转。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L9110_CHANNEL: use channel 1..2\");\nCKL9110s::reverse<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "注意 L9110 切换方向时库内自动加入死区延时保护；通道号须为 1 或 2。",
+          "message": "注意 L9110 切换方向时库内自动加入死区延时保护；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。",
+          "expected_behavior": "电机正转 1 秒、停止 0.5 秒、反转 1 秒。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_L9110_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_l9110s_stop",
+      "display_name": "L9110S 停止 通道 %1",
+      "description": "停止电机输出。",
+      "category": "L9110S / 风扇电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "L9110S / 风扇电机驱动",
+        "ck_l9110s",
+        "L9110S",
+        "HG7881",
+        "风扇模块",
+        "直流电机"
+      ],
+      "semantics": {
+        "purpose": "停止电机输出。",
+        "behavior": "停止电机输出。",
+        "concepts": [
+          "L9110S / 风扇电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKL9110s",
+          "version": "1.0.0",
+          "headers": [
+            "CKL9110s.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKL9110s/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "L9110",
+          "version": "0.1.1",
+          "headers": [
+            "L9110.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/L9110-0.1.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路驱动占用 2 个数字输出引脚 (IA/IB)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKL9110s.h>"
+          },
+          {
+            "section": "statement",
+            "description": "停止电机输出。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L9110_CHANNEL: use channel 1..2\");\nCKL9110s::stop<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "注意 L9110 切换方向时库内自动加入死区延时保护；通道号须为 1 或 2。",
+          "message": "注意 L9110 切换方向时库内自动加入死区延时保护；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。",
+          "expected_behavior": "电机正转 1 秒、停止 0.5 秒、反转 1 秒。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_L9110_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    }
+  ]
+}

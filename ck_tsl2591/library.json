@@ -1,0 +1,17 @@
+{
+  "id": "ck_tsl2591",
+  "name": "TSL2591 高动态光照",
+  "description": "基于 Adafruit TSL2591 官方库读取高动态范围可见光、红外光与 Lux 照度。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKTsl2591.h"
+  ],
+  "sentence": "基于 Adafruit TSL2591 官方库读取高动态范围可见光、红外光与 Lux 照度。",
+  "category": "Sensors"
+}

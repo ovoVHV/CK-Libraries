@@ -1,0 +1,17 @@
+{
+  "id": "ck_vl6180x",
+  "name": "VL6180X 激光测距",
+  "description": "基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKVl6180x.h"
+  ],
+  "sentence": "基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。",
+  "category": "Sensors"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_stepper_4wire_begin",
+      "kind": "statement",
+      "includes": {
+        "CKStepper4Wire.h": "#include <CKStepper4Wire.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_STEP4_CHANNEL: use channel 1..2\");\nCKStepper4Wire::begin<({{value:CHANNEL}})>({{value:SPR}}, {{value:P1}}, {{value:P2}}, {{value:P3}}, {{value:P4}});\n"
+    },
+    {
+      "type": "ck_stepper_4wire_rpm",
+      "kind": "statement",
+      "includes": {
+        "CKStepper4Wire.h": "#include <CKStepper4Wire.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_STEP4_CHANNEL: use channel 1..2\");\nCKStepper4Wire::setRpm<({{value:CHANNEL}})>({{value:RPM}});\n"
+    },
+    {
+      "type": "ck_stepper_4wire_step",
+      "kind": "statement",
+      "includes": {
+        "CKStepper4Wire.h": "#include <CKStepper4Wire.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_STEP4_CHANNEL: use channel 1..2\");\nCKStepper4Wire::stepMove<({{value:CHANNEL}})>({{value:STEPS}});\n"
+    }
+  ]
+}

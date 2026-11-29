@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_pca9685_pwm_begin",
+      "kind": "statement",
+      "includes": {
+        "CKPca9685Pwm.h": "#include <CKPca9685Pwm.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 64 && ({{value:ADDR}}) <= 127, \"CK_PCA9685_ADDRESS: use 64..127 (0x40..0x7F)\");\nCKPca9685Pwm::begin({{value:ADDR}}, {{value:FREQ}});\n"
+    },
+    {
+      "type": "ck_pca9685_pwm_servo",
+      "kind": "statement",
+      "includes": {
+        "CKPca9685Pwm.h": "#include <CKPca9685Pwm.h>"
+      },
+      "template": "CKPca9685Pwm::setServoAngle({{value:CH}}, {{value:ANG}});\n"
+    },
+    {
+      "type": "ck_pca9685_pwm_duty",
+      "kind": "statement",
+      "includes": {
+        "CKPca9685Pwm.h": "#include <CKPca9685Pwm.h>"
+      },
+      "template": "CKPca9685Pwm::setDuty({{value:CH}}, {{value:DUTY}});\n"
+    }
+  ]
+}

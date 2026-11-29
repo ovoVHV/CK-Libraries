@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_rotary_encoder_begin",
+      "kind": "statement",
+      "includes": {
+        "CKRotaryEncoder.h": "#include <CKRotaryEncoder.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ENC_CHANNEL: use channel 1..2\");\nCKRotaryEncoder::begin<({{value:CHANNEL}})>({{value:PINA}}, {{value:PINB}});\n"
+    },
+    {
+      "type": "ck_rotary_encoder_tick",
+      "kind": "statement",
+      "includes": {
+        "CKRotaryEncoder.h": "#include <CKRotaryEncoder.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ENC_CHANNEL: use channel 1..2\");\nCKRotaryEncoder::tick<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_rotary_encoder_position",
+      "kind": "expression",
+      "includes": {
+        "CKRotaryEncoder.h": "#include <CKRotaryEncoder.h>"
+      },
+      "template": "CKRotaryEncoder::position<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_rotary_encoder_direction",
+      "kind": "expression",
+      "includes": {
+        "CKRotaryEncoder.h": "#include <CKRotaryEncoder.h>"
+      },
+      "template": "CKRotaryEncoder::direction<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_rotary_encoder_reset",
+      "kind": "statement",
+      "includes": {
+        "CKRotaryEncoder.h": "#include <CKRotaryEncoder.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ENC_CHANNEL: use channel 1..2\");\nCKRotaryEncoder::setPosition<({{value:CHANNEL}})>({{value:POS}});\n"
+    }
+  ]
+}

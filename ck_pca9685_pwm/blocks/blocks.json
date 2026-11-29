@@ -1,0 +1,68 @@
+[
+  {
+    "type": "ck_pca9685_pwm_begin",
+    "message0": "初始化 PCA9685 地址 %1 频率(Hz) %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "FREQ",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#805A94",
+    "tooltip": "按给定地址与频率启动 PCA9685。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_pca9685_pwm_servo",
+    "message0": "PCA9685 舵机角度 路数(0~15) %1 角度(0~180) %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CH",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ANG",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#805A94",
+    "tooltip": "以 500~2500µs 映射控制指定通道舵机角度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_pca9685_pwm_duty",
+    "message0": "PCA9685 设置 PWM 占空 路数(0~15) %1 脉宽(0~4095) %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CH",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DUTY",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#805A94",
+    "tooltip": "直接设置 12 位 PWM 占空比。",
+    "helpUrl": ""
+  }
+]

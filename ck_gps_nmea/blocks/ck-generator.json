@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_gps_nmea_begin",
+      "kind": "statement",
+      "includes": {
+        "CKGpsNmea.h": "#include <CKGpsNmea.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_GPS_CHANNEL: use channel 1..2\");\nCKGpsNmea::begin<({{value:CHANNEL}})>({{value:RX}}, {{value:TX}}, {{value:BAUD}});\n"
+    },
+    {
+      "type": "ck_gps_nmea_poll",
+      "kind": "statement",
+      "includes": {
+        "CKGpsNmea.h": "#include <CKGpsNmea.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_GPS_CHANNEL: use channel 1..2\");\nCKGpsNmea::poll<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_gps_nmea_fix",
+      "kind": "expression",
+      "includes": {
+        "CKGpsNmea.h": "#include <CKGpsNmea.h>"
+      },
+      "template": "CKGpsNmea::hasFix<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_gps_nmea_lat",
+      "kind": "expression",
+      "includes": {
+        "CKGpsNmea.h": "#include <CKGpsNmea.h>"
+      },
+      "template": "CKGpsNmea::latitude<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_gps_nmea_lng",
+      "kind": "expression",
+      "includes": {
+        "CKGpsNmea.h": "#include <CKGpsNmea.h>"
+      },
+      "template": "CKGpsNmea::longitude<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_gps_nmea_sats",
+      "kind": "expression",
+      "includes": {
+        "CKGpsNmea.h": "#include <CKGpsNmea.h>"
+      },
+      "template": "CKGpsNmea::satellites<({{value:CHANNEL}})>()"
+    }
+  ]
+}

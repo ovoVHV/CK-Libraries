@@ -1,0 +1,60 @@
+[
+  {
+    "type": "ck_bno055_begin",
+    "message0": "初始化 BNO055 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4F5C9E",
+    "tooltip": "7 位 I²C 地址整数常量，默认 40。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bno055_sample",
+    "message0": "BNO055 更新欧拉角",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4F5C9E",
+    "tooltip": "读取融合后的欧拉角姿态与温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bno055_ready",
+    "message0": "BNO055 就绪？",
+    "output": "Boolean",
+    "colour": "#4F5C9E",
+    "tooltip": "初始化且读数有效返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bno055_heading",
+    "message0": "BNO055 航向角 Heading (°)",
+    "output": "Number",
+    "colour": "#4F5C9E",
+    "tooltip": "读取 0~360° 航向角。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bno055_roll",
+    "message0": "BNO055 横滚角 Roll (°)",
+    "output": "Number",
+    "colour": "#4F5C9E",
+    "tooltip": "读取横滚角。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bno055_pitch",
+    "message0": "BNO055 俯仰角 Pitch (°)",
+    "output": "Number",
+    "colour": "#4F5C9E",
+    "tooltip": "读取俯仰角。",
+    "helpUrl": ""
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "id": "ck_lsm6ds",
+  "name": "LSM6DSOX 六轴 IMU",
+  "description": "基于 Adafruit LSM6DS 官方库读取 LSM6DSOX/LSM6DS3 三轴加速度与陀螺仪。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKLsm6ds.h"
+  ],
+  "sentence": "基于 Adafruit LSM6DS 官方库读取 LSM6DSOX/LSM6DS3 三轴加速度与陀螺仪。",
+  "category": "Sensors"
+}

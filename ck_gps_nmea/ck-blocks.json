@@ -1,0 +1,833 @@
+{
+  "schema_version": 2,
+  "id": "ck_gps_nmea",
+  "display_name": "GPS 定位模块 (NMEA)",
+  "description": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_gps_nmea_begin",
+      "display_name": "初始化 GPS 串口 通道 %1 RX %2 TX %3 波特率 %4",
+      "description": "打开串口接收 GPS NMEA 语句。",
+      "category": "GPS 定位模块 (NMEA)",
+      "kind": "statement",
+      "keywords": [
+        "GPS 定位模块 (NMEA)",
+        "ck_gps_nmea",
+        "GPS",
+        "经纬度",
+        "卫星",
+        "TinyGPS"
+      ],
+      "semantics": {
+        "purpose": "打开串口接收 GPS NMEA 语句。",
+        "behavior": "打开串口接收 GPS NMEA 语句。",
+        "concepts": [
+          "GPS 定位模块 (NMEA)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "RX",
+          "kind": "value",
+          "description": "接收引脚（接 GPS TX）。",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        },
+        {
+          "name": "TX",
+          "kind": "value",
+          "description": "发送引脚（接 GPS RX）。",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        },
+        {
+          "name": "BAUD",
+          "kind": "value",
+          "description": "GPS 串口波特率，常见 9600。",
+          "check": "Number",
+          "required": true,
+          "default": 9600
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKGpsNmea",
+          "version": "1.0.0",
+          "headers": [
+            "CKGpsNmea.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKGpsNmea/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TinyGPSPlus",
+          "version": "1.0.3",
+          "headers": [
+            "TinyGPSPlus.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/TinyGPSPlus-1.0.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "rx",
+            "description": "GPS 模块串口引脚 (RX)",
+            "source": {
+              "kind": "input",
+              "name": "RX"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "tx",
+            "description": "GPS 模块串口引脚 (TX)",
+            "source": {
+              "kind": "input",
+              "name": "TX"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "rx",
+              "resource": {
+                "kind": "input",
+                "name": "RX",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            },
+            {
+              "id": "tx",
+              "resource": {
+                "kind": "input",
+                "name": "TX",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路 GPS 串口独占 RX/TX 两个数字引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKGpsNmea.h>"
+          },
+          {
+            "section": "statement",
+            "description": "打开串口接收 GPS NMEA 语句。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_GPS_CHANNEL: use channel 1..2\");\nCKGpsNmea::begin<({{value:CHANNEL}})>({{value:RX}}, {{value:TX}}, {{value:BAUD}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。",
+          "message": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+          "expected_behavior": "串口 9600 定期打印卫星数量与定位状态。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_GPS_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_gps_nmea_poll",
+      "display_name": "GPS 轮询解析串口数据 通道 %1",
+      "description": "读取缓冲区字节并送入 TinyGPS++ 解析器。",
+      "category": "GPS 定位模块 (NMEA)",
+      "kind": "statement",
+      "keywords": [
+        "GPS 定位模块 (NMEA)",
+        "ck_gps_nmea",
+        "GPS",
+        "经纬度",
+        "卫星",
+        "TinyGPS"
+      ],
+      "semantics": {
+        "purpose": "读取缓冲区字节并送入 TinyGPS++ 解析器。",
+        "behavior": "读取缓冲区字节并送入 TinyGPS++ 解析器。",
+        "concepts": [
+          "GPS 定位模块 (NMEA)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKGpsNmea",
+          "version": "1.0.0",
+          "headers": [
+            "CKGpsNmea.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKGpsNmea/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TinyGPSPlus",
+          "version": "1.0.3",
+          "headers": [
+            "TinyGPSPlus.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/TinyGPSPlus-1.0.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路 GPS 串口独占 RX/TX 两个数字引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKGpsNmea.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取缓冲区字节并送入 TinyGPS++ 解析器。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_GPS_CHANNEL: use channel 1..2\");\nCKGpsNmea::poll<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。",
+          "message": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+          "expected_behavior": "串口 9600 定期打印卫星数量与定位状态。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_GPS_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_gps_nmea_fix",
+      "display_name": "GPS 已有效定位？ 通道 %1",
+      "description": "解析到有效经纬度返回真。",
+      "category": "GPS 定位模块 (NMEA)",
+      "kind": "value",
+      "keywords": [
+        "GPS 定位模块 (NMEA)",
+        "ck_gps_nmea",
+        "GPS",
+        "经纬度",
+        "卫星",
+        "TinyGPS"
+      ],
+      "semantics": {
+        "purpose": "解析到有效经纬度返回真。",
+        "behavior": "解析到有效经纬度返回真。",
+        "concepts": [
+          "GPS 定位模块 (NMEA)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "解析到有效经纬度返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKGpsNmea",
+          "version": "1.0.0",
+          "headers": [
+            "CKGpsNmea.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKGpsNmea/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TinyGPSPlus",
+          "version": "1.0.3",
+          "headers": [
+            "TinyGPSPlus.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/TinyGPSPlus-1.0.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路 GPS 串口独占 RX/TX 两个数字引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKGpsNmea.h>"
+          },
+          {
+            "section": "expression",
+            "description": "解析到有效经纬度返回真。",
+            "template": "CKGpsNmea::hasFix<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。",
+          "message": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+          "expected_behavior": "串口 9600 定期打印卫星数量与定位状态。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_gps_nmea_lat",
+      "display_name": "GPS 纬度 (°) 通道 %1",
+      "description": "读取当前十进制度数纬度。",
+      "category": "GPS 定位模块 (NMEA)",
+      "kind": "value",
+      "keywords": [
+        "GPS 定位模块 (NMEA)",
+        "ck_gps_nmea",
+        "GPS",
+        "经纬度",
+        "卫星",
+        "TinyGPS"
+      ],
+      "semantics": {
+        "purpose": "读取当前十进制度数纬度。",
+        "behavior": "读取当前十进制度数纬度。",
+        "concepts": [
+          "GPS 定位模块 (NMEA)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取当前十进制度数纬度。",
+        "unit": "deg"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKGpsNmea",
+          "version": "1.0.0",
+          "headers": [
+            "CKGpsNmea.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKGpsNmea/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TinyGPSPlus",
+          "version": "1.0.3",
+          "headers": [
+            "TinyGPSPlus.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/TinyGPSPlus-1.0.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路 GPS 串口独占 RX/TX 两个数字引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKGpsNmea.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取当前十进制度数纬度。",
+            "template": "CKGpsNmea::latitude<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。",
+          "message": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+          "expected_behavior": "串口 9600 定期打印卫星数量与定位状态。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_gps_nmea_lng",
+      "display_name": "GPS 经度 (°) 通道 %1",
+      "description": "读取当前十进制度数经度。",
+      "category": "GPS 定位模块 (NMEA)",
+      "kind": "value",
+      "keywords": [
+        "GPS 定位模块 (NMEA)",
+        "ck_gps_nmea",
+        "GPS",
+        "经纬度",
+        "卫星",
+        "TinyGPS"
+      ],
+      "semantics": {
+        "purpose": "读取当前十进制度数经度。",
+        "behavior": "读取当前十进制度数经度。",
+        "concepts": [
+          "GPS 定位模块 (NMEA)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取当前十进制度数经度。",
+        "unit": "deg"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKGpsNmea",
+          "version": "1.0.0",
+          "headers": [
+            "CKGpsNmea.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKGpsNmea/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TinyGPSPlus",
+          "version": "1.0.3",
+          "headers": [
+            "TinyGPSPlus.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/TinyGPSPlus-1.0.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路 GPS 串口独占 RX/TX 两个数字引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKGpsNmea.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取当前十进制度数经度。",
+            "template": "CKGpsNmea::longitude<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。",
+          "message": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+          "expected_behavior": "串口 9600 定期打印卫星数量与定位状态。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_gps_nmea_sats",
+      "display_name": "GPS 可见卫星数 通道 %1",
+      "description": "读取当前锁定卫星颗数。",
+      "category": "GPS 定位模块 (NMEA)",
+      "kind": "value",
+      "keywords": [
+        "GPS 定位模块 (NMEA)",
+        "ck_gps_nmea",
+        "GPS",
+        "经纬度",
+        "卫星",
+        "TinyGPS"
+      ],
+      "semantics": {
+        "purpose": "读取当前锁定卫星颗数。",
+        "behavior": "读取当前锁定卫星颗数。",
+        "concepts": [
+          "GPS 定位模块 (NMEA)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取当前锁定卫星颗数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKGpsNmea",
+          "version": "1.0.0",
+          "headers": [
+            "CKGpsNmea.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKGpsNmea/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TinyGPSPlus",
+          "version": "1.0.3",
+          "headers": [
+            "TinyGPSPlus.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "完整原版上游源码内置于 libraries/TinyGPSPlus-1.0.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路 GPS 串口独占 RX/TX 两个数字引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKGpsNmea.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取当前锁定卫星颗数。",
+            "template": "CKGpsNmea::satellites<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。",
+          "message": "室外开阔天空首次冷启动定位需 30 秒以上；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+          "expected_behavior": "串口 9600 定期打印卫星数量与定位状态。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_hcsr04_begin",
+      "kind": "statement",
+      "includes": {
+        "CKHcsr04.h": "#include <CKHcsr04.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_HCSR04_CHANNEL: use channel 1..2\");\nCKHcsr04::begin<({{value:CHANNEL}})>({{value:TRIG}}, {{value:ECHO}});\n"
+    },
+    {
+      "type": "ck_hcsr04_sample",
+      "kind": "statement",
+      "includes": {
+        "CKHcsr04.h": "#include <CKHcsr04.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_HCSR04_CHANNEL: use channel 1..2\");\nCKHcsr04::sample<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_hcsr04_ready",
+      "kind": "expression",
+      "includes": {
+        "CKHcsr04.h": "#include <CKHcsr04.h>"
+      },
+      "template": "CKHcsr04::ready<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_hcsr04_distance",
+      "kind": "expression",
+      "includes": {
+        "CKHcsr04.h": "#include <CKHcsr04.h>"
+      },
+      "template": "CKHcsr04::distanceCm<({{value:CHANNEL}})>()"
+    }
+  ]
+}

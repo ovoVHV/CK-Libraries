@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_sgp40_begin",
+      "kind": "statement",
+      "includes": {
+        "CKSgp40.h": "#include <CKSgp40.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 89, \"CK_SGP40_ADDRESS: invalid I2C address\");\nCKSgp40::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_sgp40_sample",
+      "kind": "statement",
+      "includes": {
+        "CKSgp40.h": "#include <CKSgp40.h>"
+      },
+      "template": "CKSgp40::sample({{value:TEMP}}, {{value:HUM}});\n"
+    },
+    {
+      "type": "ck_sgp40_ready",
+      "kind": "expression",
+      "includes": {
+        "CKSgp40.h": "#include <CKSgp40.h>"
+      },
+      "template": "CKSgp40::ready()"
+    },
+    {
+      "type": "ck_sgp40_voc",
+      "kind": "expression",
+      "includes": {
+        "CKSgp40.h": "#include <CKSgp40.h>"
+      },
+      "template": "CKSgp40::vocIndex()"
+    },
+    {
+      "type": "ck_sgp40_raw",
+      "kind": "expression",
+      "includes": {
+        "CKSgp40.h": "#include <CKSgp40.h>"
+      },
+      "template": "CKSgp40::rawSignal()"
+    }
+  ]
+}

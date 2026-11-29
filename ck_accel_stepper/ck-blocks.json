@@ -1,0 +1,732 @@
+{
+  "schema_version": 2,
+  "id": "ck_accel_stepper",
+  "display_name": "AccelStepper 加减速步进",
+  "description": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_accel_stepper_begin",
+      "display_name": "初始化加减速步进 通道 %1 STEP %2 DIR %3 最大速度 %4 加速度 %5",
+      "description": "配置 STEP/DIR 驱动引脚与速度参数。",
+      "category": "AccelStepper 加减速步进",
+      "kind": "statement",
+      "keywords": [
+        "AccelStepper 加减速步进",
+        "ck_accel_stepper",
+        "步进电机",
+        "AccelStepper",
+        "STEP/DIR",
+        "S形/梯形加减速"
+      ],
+      "semantics": {
+        "purpose": "配置 STEP/DIR 驱动引脚与速度参数。",
+        "behavior": "配置 STEP/DIR 驱动引脚与速度参数。",
+        "concepts": [
+          "AccelStepper 加减速步进"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "STEP",
+          "kind": "value",
+          "description": "脉冲引脚 STEP。",
+          "check": "Number",
+          "required": true,
+          "default": 2
+        },
+        {
+          "name": "DIR",
+          "kind": "value",
+          "description": "方向引脚 DIR。",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        },
+        {
+          "name": "MAXSPD",
+          "kind": "value",
+          "description": "最大步频 (steps/s)。",
+          "check": "Number",
+          "required": true,
+          "default": 1000
+        },
+        {
+          "name": "ACCEL",
+          "kind": "value",
+          "description": "加速度 (steps/s²)。",
+          "check": "Number",
+          "required": true,
+          "default": 500
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAccelStepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKAccelStepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAccelStepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AccelStepper",
+          "version": "1.64.0",
+          "headers": [
+            "AccelStepper.h"
+          ],
+          "license": "GPL-3.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/AccelStepper-1.64.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "step",
+            "description": "STEP 脉冲",
+            "source": {
+              "kind": "input",
+              "name": "STEP"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "dir",
+            "description": "DIR 方向",
+            "source": {
+              "kind": "input",
+              "name": "DIR"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "step",
+              "resource": {
+                "kind": "input",
+                "name": "STEP",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "dir",
+              "resource": {
+                "kind": "input",
+                "name": "DIR",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路步进独占 STEP 与 DIR 两根数字输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAccelStepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "配置 STEP/DIR 驱动引脚与速度参数。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ACCELSTEP_CHANNEL: use channel 1..2\");\nCKAccelStepper::begin<({{value:CHANNEL}})>({{value:STEP}}, {{value:DIR}}, {{value:MAXSPD}}, {{value:ACCEL}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。",
+          "message": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
+          "expected_behavior": "步进电机带加减速往返运行 0 与 800 步位置。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ACCELSTEP_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_accel_stepper_move_to",
+      "display_name": "步进绝对目标 通道 %1 位置 %2",
+      "description": "设定绝对目标位置。",
+      "category": "AccelStepper 加减速步进",
+      "kind": "statement",
+      "keywords": [
+        "AccelStepper 加减速步进",
+        "ck_accel_stepper",
+        "步进电机",
+        "AccelStepper",
+        "STEP/DIR",
+        "S形/梯形加减速"
+      ],
+      "semantics": {
+        "purpose": "设定绝对目标位置。",
+        "behavior": "设定绝对目标位置。",
+        "concepts": [
+          "AccelStepper 加减速步进"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "POS",
+          "kind": "value",
+          "description": "目标绝对步数位置。",
+          "check": "Number",
+          "required": true,
+          "default": 800
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAccelStepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKAccelStepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAccelStepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AccelStepper",
+          "version": "1.64.0",
+          "headers": [
+            "AccelStepper.h"
+          ],
+          "license": "GPL-3.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/AccelStepper-1.64.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路步进独占 STEP 与 DIR 两根数字输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAccelStepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "设定绝对目标位置。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ACCELSTEP_CHANNEL: use channel 1..2\");\nCKAccelStepper::moveTo<({{value:CHANNEL}})>({{value:POS}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。",
+          "message": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
+          "expected_behavior": "步进电机带加减速往返运行 0 与 800 步位置。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ACCELSTEP_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_accel_stepper_run_blocking",
+      "display_name": "步进阻塞到位 通道 %1",
+      "description": "带加减速运行直至到达目标位置。",
+      "category": "AccelStepper 加减速步进",
+      "kind": "statement",
+      "keywords": [
+        "AccelStepper 加减速步进",
+        "ck_accel_stepper",
+        "步进电机",
+        "AccelStepper",
+        "STEP/DIR",
+        "S形/梯形加减速"
+      ],
+      "semantics": {
+        "purpose": "带加减速运行直至到达目标位置。",
+        "behavior": "带加减速运行直至到达目标位置。",
+        "concepts": [
+          "AccelStepper 加减速步进"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAccelStepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKAccelStepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAccelStepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AccelStepper",
+          "version": "1.64.0",
+          "headers": [
+            "AccelStepper.h"
+          ],
+          "license": "GPL-3.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/AccelStepper-1.64.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路步进独占 STEP 与 DIR 两根数字输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAccelStepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "带加减速运行直至到达目标位置。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_ACCELSTEP_CHANNEL: use channel 1..2\");\nCKAccelStepper::runBlocking<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。",
+          "message": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
+          "expected_behavior": "步进电机带加减速往返运行 0 与 800 步位置。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ACCELSTEP_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_accel_stepper_run_step",
+      "display_name": "步进轮询单步 通道 %1",
+      "description": "在主循环中高频调用推进脉冲，未到位返回真。",
+      "category": "AccelStepper 加减速步进",
+      "kind": "value",
+      "keywords": [
+        "AccelStepper 加减速步进",
+        "ck_accel_stepper",
+        "步进电机",
+        "AccelStepper",
+        "STEP/DIR",
+        "S形/梯形加减速"
+      ],
+      "semantics": {
+        "purpose": "在主循环中高频调用推进脉冲，未到位返回真。",
+        "behavior": "在主循环中高频调用推进脉冲，未到位返回真。",
+        "concepts": [
+          "AccelStepper 加减速步进"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "在主循环中高频调用推进脉冲，未到位返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAccelStepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKAccelStepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAccelStepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AccelStepper",
+          "version": "1.64.0",
+          "headers": [
+            "AccelStepper.h"
+          ],
+          "license": "GPL-3.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/AccelStepper-1.64.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路步进独占 STEP 与 DIR 两根数字输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAccelStepper.h>"
+          },
+          {
+            "section": "expression",
+            "description": "在主循环中高频调用推进脉冲，未到位返回真。",
+            "template": "CKAccelStepper::runStep<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。",
+          "message": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
+          "expected_behavior": "步进电机带加减速往返运行 0 与 800 步位置。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_accel_stepper_pos",
+      "display_name": "步进当前位置 通道 %1",
+      "description": "读取当前累计步数位置。",
+      "category": "AccelStepper 加减速步进",
+      "kind": "value",
+      "keywords": [
+        "AccelStepper 加减速步进",
+        "ck_accel_stepper",
+        "步进电机",
+        "AccelStepper",
+        "STEP/DIR",
+        "S形/梯形加减速"
+      ],
+      "semantics": {
+        "purpose": "读取当前累计步数位置。",
+        "behavior": "读取当前累计步数位置。",
+        "concepts": [
+          "AccelStepper 加减速步进"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取当前累计步数位置。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAccelStepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKAccelStepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAccelStepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AccelStepper",
+          "version": "1.64.0",
+          "headers": [
+            "AccelStepper.h"
+          ],
+          "license": "GPL-3.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/AccelStepper-1.64.0/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路步进独占 STEP 与 DIR 两根数字输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAccelStepper.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取当前累计步数位置。",
+            "template": "CKAccelStepper::position<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。",
+          "message": "使用非阻塞“步进轮询”时主循环不可长时间 delay；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
+          "expected_behavior": "步进电机带加减速往返运行 0 与 800 步位置。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

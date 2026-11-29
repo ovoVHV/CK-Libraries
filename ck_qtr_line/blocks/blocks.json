@@ -1,0 +1,110 @@
+[
+  {
+    "type": "ck_qtr_line_begin",
+    "message0": "初始化 QTR 巡线 通道 %1 S0 %2 S1 %3 S2 %4 S3 %5",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "P0",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "P1",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "P2",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "P3",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#426B7A",
+    "tooltip": "配置 4 路模拟型巡线阵列引脚。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_qtr_line_calibrate",
+    "message0": "QTR 校准巡线 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#426B7A",
+    "tooltip": "采集一次最大/最小反射阈值用于校准。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_qtr_line_sample",
+    "message0": "QTR 更新原始读数 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#426B7A",
+    "tooltip": "读取 4 路模拟原始反射值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_qtr_line_channel",
+    "message0": "QTR 路数读数 通道 %1 索引 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "IDX",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#426B7A",
+    "tooltip": "获取指定路数的反射读数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_qtr_line_line_pos",
+    "message0": "QTR 黑线位置 (0~3000) 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#426B7A",
+    "tooltip": "返回校准后的黑线中心位置。",
+    "helpUrl": ""
+  }
+]

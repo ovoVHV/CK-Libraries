@@ -1,0 +1,17 @@
+{
+  "id": "ck_bno055",
+  "name": "BNO055 九轴姿态融合",
+  "description": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKBno055.h"
+  ],
+  "sentence": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+  "category": "Sensors"
+}

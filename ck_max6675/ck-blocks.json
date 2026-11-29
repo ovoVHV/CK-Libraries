@@ -1,0 +1,612 @@
+{
+  "schema_version": 2,
+  "id": "ck_max6675",
+  "display_name": "MAX6675 K型热电偶",
+  "description": "基于 Adafruit MAX6675 官方库读取 K 型热电偶高温测量值（0~1024℃）。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_max6675_begin",
+      "display_name": "初始化 MAX6675 通道 %1 SCK %2 CS %3 SO %4",
+      "description": "绑定 MAX6675 通道和引脚。",
+      "category": "MAX6675 K型热电偶",
+      "kind": "statement",
+      "keywords": [
+        "MAX6675 K型热电偶",
+        "ck_max6675",
+        "MAX6675",
+        "热电偶",
+        "高温"
+      ],
+      "semantics": {
+        "purpose": "绑定 MAX6675 通道和引脚。",
+        "behavior": "绑定 MAX6675 通道和引脚。",
+        "concepts": [
+          "MAX6675 K型热电偶"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "SCK",
+          "kind": "value",
+          "description": "时钟引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 6
+        },
+        {
+          "name": "CS",
+          "kind": "value",
+          "description": "片选引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        },
+        {
+          "name": "MISO",
+          "kind": "value",
+          "description": "数据输出引脚 SO。",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMax6675",
+          "version": "1.0.0",
+          "headers": [
+            "CKMax6675.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMax6675/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MAX6675 library",
+          "version": "1.1.2",
+          "headers": [
+            "max6675.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/MAX6675_library-1.1.2/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "sck",
+            "description": "SCK 时钟",
+            "source": {
+              "kind": "input",
+              "name": "SCK"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "cs",
+            "description": "CS 片选",
+            "source": {
+              "kind": "input",
+              "name": "CS"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "miso",
+            "description": "SO 数据",
+            "source": {
+              "kind": "input",
+              "name": "MISO"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "sck",
+              "resource": {
+                "kind": "input",
+                "name": "SCK",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "cs",
+              "resource": {
+                "kind": "input",
+                "name": "CS",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "miso",
+              "resource": {
+                "kind": "input",
+                "name": "MISO",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用 3 根数字 GPIO 模拟 SPI 读取（SCK、CS、MISO）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMax6675.h>"
+          },
+          {
+            "section": "statement",
+            "description": "绑定 MAX6675 通道和引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MAX6675_CHANNEL: use channel 1..2\");\nCKMax6675::begin<({{value:CHANNEL}})>({{value:SCK}}, {{value:CS}}, {{value:MISO}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "MAX6675 仅支持正温度（0~1024℃），采样间隔建议 ≥ 250ms；通道号须为 1 或 2。",
+          "message": "MAX6675 仅支持正温度（0~1024℃），采样间隔建议 ≥ 250ms；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MAX6675 官方库读取 K 型热电偶高温测量值（0~1024℃）。",
+          "expected_behavior": "串口 9600 每秒输出一次热电偶摄氏温度。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_MAX6675_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_max6675_sample",
+      "display_name": "MAX6675 更新采样 通道 %1",
+      "description": "读取热电偶当前温度。",
+      "category": "MAX6675 K型热电偶",
+      "kind": "statement",
+      "keywords": [
+        "MAX6675 K型热电偶",
+        "ck_max6675",
+        "MAX6675",
+        "热电偶",
+        "高温"
+      ],
+      "semantics": {
+        "purpose": "读取热电偶当前温度。",
+        "behavior": "读取热电偶当前温度。",
+        "concepts": [
+          "MAX6675 K型热电偶"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMax6675",
+          "version": "1.0.0",
+          "headers": [
+            "CKMax6675.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMax6675/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MAX6675 library",
+          "version": "1.1.2",
+          "headers": [
+            "max6675.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/MAX6675_library-1.1.2/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用 3 根数字 GPIO 模拟 SPI 读取（SCK、CS、MISO）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMax6675.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取热电偶当前温度。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_MAX6675_CHANNEL: use channel 1..2\");\nCKMax6675::sample<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "MAX6675 仅支持正温度（0~1024℃），采样间隔建议 ≥ 250ms；通道号须为 1 或 2。",
+          "message": "MAX6675 仅支持正温度（0~1024℃），采样间隔建议 ≥ 250ms；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MAX6675 官方库读取 K 型热电偶高温测量值（0~1024℃）。",
+          "expected_behavior": "串口 9600 每秒输出一次热电偶摄氏温度。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_MAX6675_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_max6675_ready",
+      "display_name": "MAX6675 就绪？ 通道 %1",
+      "description": "热电偶未开路且读数有效时返回真。",
+      "category": "MAX6675 K型热电偶",
+      "kind": "value",
+      "keywords": [
+        "MAX6675 K型热电偶",
+        "ck_max6675",
+        "MAX6675",
+        "热电偶",
+        "高温"
+      ],
+      "semantics": {
+        "purpose": "热电偶未开路且读数有效时返回真。",
+        "behavior": "热电偶未开路且读数有效时返回真。",
+        "concepts": [
+          "MAX6675 K型热电偶"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "热电偶未开路且读数有效时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMax6675",
+          "version": "1.0.0",
+          "headers": [
+            "CKMax6675.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMax6675/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MAX6675 library",
+          "version": "1.1.2",
+          "headers": [
+            "max6675.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/MAX6675_library-1.1.2/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用 3 根数字 GPIO 模拟 SPI 读取（SCK、CS、MISO）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMax6675.h>"
+          },
+          {
+            "section": "expression",
+            "description": "热电偶未开路且读数有效时返回真。",
+            "template": "CKMax6675::ready<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "MAX6675 仅支持正温度（0~1024℃），采样间隔建议 ≥ 250ms；通道号须为 1 或 2。",
+          "message": "MAX6675 仅支持正温度（0~1024℃），采样间隔建议 ≥ 250ms；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MAX6675 官方库读取 K 型热电偶高温测量值（0~1024℃）。",
+          "expected_behavior": "串口 9600 每秒输出一次热电偶摄氏温度。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_max6675_temperature",
+      "display_name": "MAX6675 温度（℃） 通道 %1",
+      "description": "读取 K 型热电偶温度。",
+      "category": "MAX6675 K型热电偶",
+      "kind": "value",
+      "keywords": [
+        "MAX6675 K型热电偶",
+        "ck_max6675",
+        "MAX6675",
+        "热电偶",
+        "高温"
+      ],
+      "semantics": {
+        "purpose": "读取 K 型热电偶温度。",
+        "behavior": "读取 K 型热电偶温度。",
+        "concepts": [
+          "MAX6675 K型热电偶"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 K 型热电偶温度。",
+        "unit": "°C"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMax6675",
+          "version": "1.0.0",
+          "headers": [
+            "CKMax6675.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMax6675/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MAX6675 library",
+          "version": "1.1.2",
+          "headers": [
+            "max6675.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/MAX6675_library-1.1.2/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用 3 根数字 GPIO 模拟 SPI 读取（SCK、CS、MISO）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMax6675.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 K 型热电偶温度。",
+            "template": "CKMax6675::temperature<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "MAX6675 仅支持正温度（0~1024℃），采样间隔建议 ≥ 250ms；通道号须为 1 或 2。",
+          "message": "MAX6675 仅支持正温度（0~1024℃），采样间隔建议 ≥ 250ms；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MAX6675 官方库读取 K 型热电偶高温测量值（0~1024℃）。",
+          "expected_behavior": "串口 9600 每秒输出一次热电偶摄氏温度。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

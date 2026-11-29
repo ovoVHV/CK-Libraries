@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_a4988_stepper-config",
+  "input": "MICROSTEP",
+  "invalid": 32,
+  "repair": 16,
+  "errorCode": "CK_A4988_MICROSTEP"
+}

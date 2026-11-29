@@ -1,0 +1,580 @@
+{
+  "schema_version": 2,
+  "id": "ck_hcsr04",
+  "display_name": "HC-SR04 超声波测距",
+  "description": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_hcsr04_begin",
+      "display_name": "初始化 HC-SR04 通道 %1 Trig %2 Echo %3",
+      "description": "绑定超声波传感器引脚。",
+      "category": "HC-SR04 超声波测距",
+      "kind": "statement",
+      "keywords": [
+        "HC-SR04 超声波测距",
+        "ck_hcsr04",
+        "HC-SR04",
+        "超声波",
+        "测距"
+      ],
+      "semantics": {
+        "purpose": "绑定超声波传感器引脚。",
+        "behavior": "绑定超声波传感器引脚。",
+        "concepts": [
+          "HC-SR04 超声波测距"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "TRIG",
+          "kind": "value",
+          "description": "触发脉冲输出引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 9
+        },
+        {
+          "name": "ECHO",
+          "kind": "value",
+          "description": "回响时间输入引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 8
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHcsr04",
+          "version": "1.0.0",
+          "headers": [
+            "CKHcsr04.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHcsr04/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Ultrasonic",
+          "version": "1.0.1",
+          "headers": [
+            "Ultrasonic.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Ultrasonic-1.0.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "trig",
+            "description": "超声波 Trig",
+            "source": {
+              "kind": "input",
+              "name": "TRIG"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "echo",
+            "description": "超声波 Echo",
+            "source": {
+              "kind": "input",
+              "name": "ECHO"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "trig",
+              "resource": {
+                "kind": "input",
+                "name": "TRIG",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "echo",
+              "resource": {
+                "kind": "input",
+                "name": "ECHO",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路传感器独占 1 个输出引脚 (Trig) 与 1 个输入引脚 (Echo)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHcsr04.h>"
+          },
+          {
+            "section": "statement",
+            "description": "绑定超声波传感器引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_HCSR04_CHANNEL: use channel 1..2\");\nCKHcsr04::begin<({{value:CHANNEL}})>({{value:TRIG}}, {{value:ECHO}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "两次触发建议间隔 ≥ 60ms 以消除回波干扰；通道号须为 1 或 2。",
+          "message": "两次触发建议间隔 ≥ 60ms 以消除回波干扰；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
+          "expected_behavior": "串口 9600 每 200ms 打印测得距离（cm）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_HCSR04_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_hcsr04_sample",
+      "display_name": "HC-SR04 更新测距 通道 %1",
+      "description": "发射超声脉冲并测量回波距离。",
+      "category": "HC-SR04 超声波测距",
+      "kind": "statement",
+      "keywords": [
+        "HC-SR04 超声波测距",
+        "ck_hcsr04",
+        "HC-SR04",
+        "超声波",
+        "测距"
+      ],
+      "semantics": {
+        "purpose": "发射超声脉冲并测量回波距离。",
+        "behavior": "发射超声脉冲并测量回波距离。",
+        "concepts": [
+          "HC-SR04 超声波测距"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHcsr04",
+          "version": "1.0.0",
+          "headers": [
+            "CKHcsr04.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHcsr04/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Ultrasonic",
+          "version": "1.0.1",
+          "headers": [
+            "Ultrasonic.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Ultrasonic-1.0.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路传感器独占 1 个输出引脚 (Trig) 与 1 个输入引脚 (Echo)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHcsr04.h>"
+          },
+          {
+            "section": "statement",
+            "description": "发射超声脉冲并测量回波距离。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_HCSR04_CHANNEL: use channel 1..2\");\nCKHcsr04::sample<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "两次触发建议间隔 ≥ 60ms 以消除回波干扰；通道号须为 1 或 2。",
+          "message": "两次触发建议间隔 ≥ 60ms 以消除回波干扰；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
+          "expected_behavior": "串口 9600 每 200ms 打印测得距离（cm）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_HCSR04_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_hcsr04_ready",
+      "display_name": "HC-SR04 测距有效？ 通道 %1",
+      "description": "测到有效回波返回真。",
+      "category": "HC-SR04 超声波测距",
+      "kind": "value",
+      "keywords": [
+        "HC-SR04 超声波测距",
+        "ck_hcsr04",
+        "HC-SR04",
+        "超声波",
+        "测距"
+      ],
+      "semantics": {
+        "purpose": "测到有效回波返回真。",
+        "behavior": "测到有效回波返回真。",
+        "concepts": [
+          "HC-SR04 超声波测距"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "测到有效回波返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHcsr04",
+          "version": "1.0.0",
+          "headers": [
+            "CKHcsr04.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHcsr04/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Ultrasonic",
+          "version": "1.0.1",
+          "headers": [
+            "Ultrasonic.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Ultrasonic-1.0.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路传感器独占 1 个输出引脚 (Trig) 与 1 个输入引脚 (Echo)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHcsr04.h>"
+          },
+          {
+            "section": "expression",
+            "description": "测到有效回波返回真。",
+            "template": "CKHcsr04::ready<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "两次触发建议间隔 ≥ 60ms 以消除回波干扰；通道号须为 1 或 2。",
+          "message": "两次触发建议间隔 ≥ 60ms 以消除回波干扰；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
+          "expected_behavior": "串口 9600 每 200ms 打印测得距离（cm）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hcsr04_distance",
+      "display_name": "HC-SR04 距离 (cm) 通道 %1",
+      "description": "读取距离（厘米）。",
+      "category": "HC-SR04 超声波测距",
+      "kind": "value",
+      "keywords": [
+        "HC-SR04 超声波测距",
+        "ck_hcsr04",
+        "HC-SR04",
+        "超声波",
+        "测距"
+      ],
+      "semantics": {
+        "purpose": "读取距离（厘米）。",
+        "behavior": "读取距离（厘米）。",
+        "concepts": [
+          "HC-SR04 超声波测距"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取距离（厘米）。",
+        "unit": "cm"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHcsr04",
+          "version": "1.0.0",
+          "headers": [
+            "CKHcsr04.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHcsr04/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Ultrasonic",
+          "version": "1.0.1",
+          "headers": [
+            "Ultrasonic.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Ultrasonic-1.0.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路传感器独占 1 个输出引脚 (Trig) 与 1 个输入引脚 (Echo)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHcsr04.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取距离（厘米）。",
+            "template": "CKHcsr04::distanceCm<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "两次触发建议间隔 ≥ 60ms 以消除回波干扰；通道号须为 1 或 2。",
+          "message": "两次触发建议间隔 ≥ 60ms 以消除回波干扰；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
+          "expected_behavior": "串口 9600 每 200ms 打印测得距离（cm）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

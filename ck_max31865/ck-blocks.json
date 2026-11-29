@@ -1,0 +1,620 @@
+{
+  "schema_version": 2,
+  "id": "ck_max31865",
+  "display_name": "MAX31865 铂电阻 RTD",
+  "description": "基于 Adafruit MAX31865 官方库通过硬件 SPI 读取 PT100/PT1000 铂电阻温度。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_max31865_begin",
+      "display_name": "初始化 MAX31865 线制 %1 CS引脚 %2",
+      "description": "在硬件 SPI 上初始化 MAX31865。",
+      "category": "MAX31865 铂电阻 RTD",
+      "kind": "statement",
+      "keywords": [
+        "MAX31865 铂电阻 RTD",
+        "ck_max31865",
+        "MAX31865",
+        "PT100",
+        "PT1000",
+        "SPI"
+      ],
+      "semantics": {
+        "purpose": "在硬件 SPI 上初始化 MAX31865。",
+        "behavior": "在硬件 SPI 上初始化 MAX31865。",
+        "concepts": [
+          "MAX31865 铂电阻 RTD"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "WIRES",
+          "kind": "value",
+          "description": "铂电阻接法线数：2、3 或 4。",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        },
+        {
+          "name": "CS",
+          "kind": "value",
+          "description": "SPI 片选 CS 引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 10
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMax31865",
+          "version": "1.0.0",
+          "headers": [
+            "CKMax31865.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMax31865/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit MAX31865 library",
+          "version": "1.6.2",
+          "headers": [
+            "Adafruit_MAX31865.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_MAX31865_library-1.6.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "spi",
+            "id": "spi",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "硬件 SPI 总线（MOSI/MISO/SCK）可共享，片选引脚须独占。"
+          },
+          {
+            "kind": "gpio",
+            "id": "cs",
+            "description": "MAX31865 片选 CS 引脚",
+            "source": {
+              "kind": "input",
+              "name": "CS"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "cs",
+              "resource": {
+                "kind": "input",
+                "name": "CS",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占 1 个片选 CS 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMax31865.h>"
+          },
+          {
+            "section": "statement",
+            "description": "在硬件 SPI 上初始化 MAX31865。",
+            "template": "static_assert(({{value:WIRES}}) == 2 || ({{value:WIRES}}) == 3 || ({{value:WIRES}}) == 4, \"CK_MAX31865_WIRES: use 2, 3, or 4 wires\");\nCKMax31865::begin({{value:WIRES}}, {{value:CS}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "线制必须与板载焊盘跳线匹配（2/3/4 线）。PT100 默认参考电阻 430Ω，PT1000 为 4300Ω。",
+          "message": "线制必须与板载焊盘跳线匹配（2/3/4 线）。PT100 默认参考电阻 430Ω，PT1000 为 4300Ω。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MAX31865 官方库通过硬件 SPI 读取 PT100/PT1000 铂电阻温度。",
+          "expected_behavior": "串口 9600 每秒输出一次 PT100 温度。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_MAX31865_WIRES",
+          "severity": "error",
+          "message": "MAX31865 线制须为 2、3 或 4。",
+          "cause": "PT100/PT1000 铂电阻仅支持 2 线、3 线或 4 线接法。",
+          "recovery": "将线制参数改回 2、3 或 4。"
+        }
+      ]
+    },
+    {
+      "type": "ck_max31865_sample",
+      "display_name": "MAX31865 更新采样",
+      "description": "读取 RTD 原始码并检查故障位。",
+      "category": "MAX31865 铂电阻 RTD",
+      "kind": "statement",
+      "keywords": [
+        "MAX31865 铂电阻 RTD",
+        "ck_max31865",
+        "MAX31865",
+        "PT100",
+        "PT1000",
+        "SPI"
+      ],
+      "semantics": {
+        "purpose": "读取 RTD 原始码并检查故障位。",
+        "behavior": "读取 RTD 原始码并检查故障位。",
+        "concepts": [
+          "MAX31865 铂电阻 RTD"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMax31865",
+          "version": "1.0.0",
+          "headers": [
+            "CKMax31865.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMax31865/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit MAX31865 library",
+          "version": "1.6.2",
+          "headers": [
+            "Adafruit_MAX31865.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_MAX31865_library-1.6.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占 1 个片选 CS 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMax31865.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取 RTD 原始码并检查故障位。",
+            "template": "CKMax31865::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "线制必须与板载焊盘跳线匹配（2/3/4 线）。PT100 默认参考电阻 430Ω，PT1000 为 4300Ω。",
+          "message": "线制必须与板载焊盘跳线匹配（2/3/4 线）。PT100 默认参考电阻 430Ω，PT1000 为 4300Ω。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MAX31865 官方库通过硬件 SPI 读取 PT100/PT1000 铂电阻温度。",
+          "expected_behavior": "串口 9600 每秒输出一次 PT100 温度。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_max31865_ready",
+      "display_name": "MAX31865 无故障就绪？",
+      "description": "无开路/短路故障时返回真。",
+      "category": "MAX31865 铂电阻 RTD",
+      "kind": "value",
+      "keywords": [
+        "MAX31865 铂电阻 RTD",
+        "ck_max31865",
+        "MAX31865",
+        "PT100",
+        "PT1000",
+        "SPI"
+      ],
+      "semantics": {
+        "purpose": "无开路/短路故障时返回真。",
+        "behavior": "无开路/短路故障时返回真。",
+        "concepts": [
+          "MAX31865 铂电阻 RTD"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "无开路/短路故障时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMax31865",
+          "version": "1.0.0",
+          "headers": [
+            "CKMax31865.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMax31865/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit MAX31865 library",
+          "version": "1.6.2",
+          "headers": [
+            "Adafruit_MAX31865.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_MAX31865_library-1.6.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占 1 个片选 CS 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMax31865.h>"
+          },
+          {
+            "section": "expression",
+            "description": "无开路/短路故障时返回真。",
+            "template": "CKMax31865::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "线制必须与板载焊盘跳线匹配（2/3/4 线）。PT100 默认参考电阻 430Ω，PT1000 为 4300Ω。",
+          "message": "线制必须与板载焊盘跳线匹配（2/3/4 线）。PT100 默认参考电阻 430Ω，PT1000 为 4300Ω。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MAX31865 官方库通过硬件 SPI 读取 PT100/PT1000 铂电阻温度。",
+          "expected_behavior": "串口 9600 每秒输出一次 PT100 温度。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_max31865_temperature",
+      "display_name": "MAX31865 温度（℃） 标称Ω %1 参考Ω %2",
+      "description": "计算摄氏温度。",
+      "category": "MAX31865 铂电阻 RTD",
+      "kind": "value",
+      "keywords": [
+        "MAX31865 铂电阻 RTD",
+        "ck_max31865",
+        "MAX31865",
+        "PT100",
+        "PT1000",
+        "SPI"
+      ],
+      "semantics": {
+        "purpose": "计算摄氏温度。",
+        "behavior": "计算摄氏温度。",
+        "concepts": [
+          "MAX31865 铂电阻 RTD"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "RNOM",
+          "kind": "value",
+          "description": "PT100 填 100，PT1000 填 1000。",
+          "check": "Number",
+          "required": true,
+          "default": 100
+        },
+        {
+          "name": "RREF",
+          "kind": "value",
+          "description": "模块参考电阻（Ω）。",
+          "check": "Number",
+          "required": true,
+          "default": 430
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "计算摄氏温度。",
+        "unit": "°C"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKMax31865",
+          "version": "1.0.0",
+          "headers": [
+            "CKMax31865.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKMax31865/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit MAX31865 library",
+          "version": "1.6.2",
+          "headers": [
+            "Adafruit_MAX31865.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_MAX31865_library-1.6.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "SPI",
+          "headers": [
+            "SPI.h"
+          ],
+          "reason": "使用板卡 Core 自带的硬件 SPI 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "共享板卡默认硬件 SPI 总线，独占 1 个片选 CS 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKMax31865.h>"
+          },
+          {
+            "section": "expression",
+            "description": "计算摄氏温度。",
+            "template": "CKMax31865::temperature({{value:RNOM}}, {{value:RREF}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "线制必须与板载焊盘跳线匹配（2/3/4 线）。PT100 默认参考电阻 430Ω，PT1000 为 4300Ω。",
+          "message": "线制必须与板载焊盘跳线匹配（2/3/4 线）。PT100 默认参考电阻 430Ω，PT1000 为 4300Ω。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit MAX31865 官方库通过硬件 SPI 读取 PT100/PT1000 铂电阻温度。",
+          "expected_behavior": "串口 9600 每秒输出一次 PT100 温度。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

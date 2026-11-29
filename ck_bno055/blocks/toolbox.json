@@ -1,0 +1,41 @@
+{
+  "kind": "category",
+  "name": "BNO055 九轴姿态融合",
+  "colour": "#4F5C9E",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_bno055_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 40
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_bno055_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bno055_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bno055_heading"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bno055_roll"
+    },
+    {
+      "kind": "block",
+      "type": "ck_bno055_pitch"
+    }
+  ]
+}

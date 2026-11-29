@@ -1,0 +1,16 @@
+{
+  "id": "ck_tb6612_i2c",
+  "name": "TB6612FNG I2C 电机驱动 (AVR)",
+  "description": "基于 Seeed Grove Motor Driver TB6612FNG 官方库通过 I²C 控制两路直流电机（仅支持 AVR：上游自带 I2Cdev 使用了 ESP32 Core 3.3.6 不定义的 BUFFER_LENGTH）。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKTb6612I2c.h"
+  ],
+  "sentence": "基于 Seeed Grove Motor Driver TB6612FNG 官方库通过 I²C 控制两路直流电机（仅支持 AVR：上游自带 I2Cdev 使用了 ESP32 Core 3.3.6 不定义的 BUFFER_LENGTH）。",
+  "category": "Actuators"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ck_l298n",
+  "name": "L298N 直流电机驱动",
+  "description": "基于 AndreaLombardo L298N 官方库控制直流有刷电机正转、反转、调速与刹车停止。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKL298n.h"
+  ],
+  "sentence": "基于 AndreaLombardo L298N 官方库控制直流有刷电机正转、反转、调速与刹车停止。",
+  "category": "Actuators"
+}

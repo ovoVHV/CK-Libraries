@@ -1,0 +1,17 @@
+{
+  "id": "ck_servo_easing",
+  "name": "平顺缓动舵机 (ServoEasing)",
+  "description": "基于 ServoEasing 官方库为舵机提供三次方加减速平滑插值运动（同时兼容 AVR 与 ESP32-S3）。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKServoEasing.h"
+  ],
+  "sentence": "基于 ServoEasing 官方库为舵机提供三次方加减速平滑插值运动（同时兼容 AVR 与 ESP32-S3）。",
+  "category": "Actuators"
+}

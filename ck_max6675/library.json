@@ -1,0 +1,17 @@
+{
+  "id": "ck_max6675",
+  "name": "MAX6675 K型热电偶",
+  "description": "基于 Adafruit MAX6675 官方库读取 K 型热电偶高温测量值（0~1024℃）。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKMax6675.h"
+  ],
+  "sentence": "基于 Adafruit MAX6675 官方库读取 K 型热电偶高温测量值（0~1024℃）。",
+  "category": "Sensors"
+}

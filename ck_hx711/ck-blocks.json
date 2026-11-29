@@ -1,0 +1,591 @@
+{
+  "schema_version": 2,
+  "id": "ck_hx711",
+  "display_name": "HX711 称重传感器",
+  "description": "基于 bodge HX711 官方库读取 24 位桥式称重传感器重量并支持去皮清零。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_hx711_begin",
+      "display_name": "初始化 HX711 通道 %1 DOUT %2 SCK %3 校准系数 %4",
+      "description": "绑定 HX711 引脚与校准比例系数。",
+      "category": "HX711 称重传感器",
+      "kind": "statement",
+      "keywords": [
+        "HX711 称重传感器",
+        "ck_hx711",
+        "HX711",
+        "称重",
+        "压力传感器",
+        "应变片"
+      ],
+      "semantics": {
+        "purpose": "绑定 HX711 引脚与校准比例系数。",
+        "behavior": "绑定 HX711 引脚与校准比例系数。",
+        "concepts": [
+          "HX711 称重传感器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "DOUT",
+          "kind": "value",
+          "description": "数据引脚 DOUT。",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        },
+        {
+          "name": "SCK",
+          "kind": "value",
+          "description": "时钟引脚 PD_SCK。",
+          "check": "Number",
+          "required": true,
+          "default": 2
+        },
+        {
+          "name": "SCALE",
+          "kind": "value",
+          "description": "每单位重量的 ADC 比例系数。",
+          "check": "Number",
+          "required": true,
+          "default": 420
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHx711",
+          "version": "1.0.0",
+          "headers": [
+            "CKHx711.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHx711/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "HX711 Arduino Library",
+          "version": "0.7.5",
+          "headers": [
+            "HX711.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/HX711_Arduino_Library-0.7.5/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "dout",
+            "description": "HX711 DOUT",
+            "source": {
+              "kind": "input",
+              "name": "DOUT"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "sck",
+            "description": "HX711 SCK",
+            "source": {
+              "kind": "input",
+              "name": "SCK"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "dout",
+              "resource": {
+                "kind": "input",
+                "name": "DOUT",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            },
+            {
+              "id": "sck",
+              "resource": {
+                "kind": "input",
+                "name": "SCK",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路称重模块独占 DOUT 与 PD_SCK 两个数字 GPIO 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHx711.h>"
+          },
+          {
+            "section": "statement",
+            "description": "绑定 HX711 引脚与校准比例系数。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_HX711_CHANNEL: use channel 1..2\");\nCKHx711::begin<({{value:CHANNEL}})>({{value:DOUT}}, {{value:SCK}}, {{value:SCALE}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须按实际传感器量程与砝码校准“比例系数”；通道号须为 1 或 2。",
+          "message": "须按实际传感器量程与砝码校准“比例系数”；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 bodge HX711 官方库读取 24 位桥式称重传感器重量并支持去皮清零。",
+          "expected_behavior": "串口 9600 每 500ms 打印当前去皮后重量读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_HX711_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_hx711_tare",
+      "display_name": "HX711 去皮归零 通道 %1",
+      "description": "将当前空载读数设为零点。",
+      "category": "HX711 称重传感器",
+      "kind": "statement",
+      "keywords": [
+        "HX711 称重传感器",
+        "ck_hx711",
+        "HX711",
+        "称重",
+        "压力传感器",
+        "应变片"
+      ],
+      "semantics": {
+        "purpose": "将当前空载读数设为零点。",
+        "behavior": "将当前空载读数设为零点。",
+        "concepts": [
+          "HX711 称重传感器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHx711",
+          "version": "1.0.0",
+          "headers": [
+            "CKHx711.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHx711/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "HX711 Arduino Library",
+          "version": "0.7.5",
+          "headers": [
+            "HX711.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/HX711_Arduino_Library-0.7.5/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路称重模块独占 DOUT 与 PD_SCK 两个数字 GPIO 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHx711.h>"
+          },
+          {
+            "section": "statement",
+            "description": "将当前空载读数设为零点。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_HX711_CHANNEL: use channel 1..2\");\nCKHx711::tare<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须按实际传感器量程与砝码校准“比例系数”；通道号须为 1 或 2。",
+          "message": "须按实际传感器量程与砝码校准“比例系数”；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 bodge HX711 官方库读取 24 位桥式称重传感器重量并支持去皮清零。",
+          "expected_behavior": "串口 9600 每 500ms 打印当前去皮后重量读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_HX711_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_hx711_ready",
+      "display_name": "HX711 数据就绪？ 通道 %1",
+      "description": "传感器输出低电平数据就绪时返回真。",
+      "category": "HX711 称重传感器",
+      "kind": "value",
+      "keywords": [
+        "HX711 称重传感器",
+        "ck_hx711",
+        "HX711",
+        "称重",
+        "压力传感器",
+        "应变片"
+      ],
+      "semantics": {
+        "purpose": "传感器输出低电平数据就绪时返回真。",
+        "behavior": "传感器输出低电平数据就绪时返回真。",
+        "concepts": [
+          "HX711 称重传感器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "传感器输出低电平数据就绪时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHx711",
+          "version": "1.0.0",
+          "headers": [
+            "CKHx711.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHx711/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "HX711 Arduino Library",
+          "version": "0.7.5",
+          "headers": [
+            "HX711.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/HX711_Arduino_Library-0.7.5/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路称重模块独占 DOUT 与 PD_SCK 两个数字 GPIO 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHx711.h>"
+          },
+          {
+            "section": "expression",
+            "description": "传感器输出低电平数据就绪时返回真。",
+            "template": "CKHx711::ready<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须按实际传感器量程与砝码校准“比例系数”；通道号须为 1 或 2。",
+          "message": "须按实际传感器量程与砝码校准“比例系数”；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 bodge HX711 官方库读取 24 位桥式称重传感器重量并支持去皮清零。",
+          "expected_behavior": "串口 9600 每 500ms 打印当前去皮后重量读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hx711_weight",
+      "display_name": "HX711 重量读数 通道 %1",
+      "description": "读取连续 5 次平均换算重量。",
+      "category": "HX711 称重传感器",
+      "kind": "value",
+      "keywords": [
+        "HX711 称重传感器",
+        "ck_hx711",
+        "HX711",
+        "称重",
+        "压力传感器",
+        "应变片"
+      ],
+      "semantics": {
+        "purpose": "读取连续 5 次平均换算重量。",
+        "behavior": "读取连续 5 次平均换算重量。",
+        "concepts": [
+          "HX711 称重传感器"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取连续 5 次平均换算重量。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHx711",
+          "version": "1.0.0",
+          "headers": [
+            "CKHx711.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKHx711/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "HX711 Arduino Library",
+          "version": "0.7.5",
+          "headers": [
+            "HX711.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/HX711_Arduino_Library-0.7.5/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路称重模块独占 DOUT 与 PD_SCK 两个数字 GPIO 引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKHx711.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取连续 5 次平均换算重量。",
+            "template": "CKHx711::weight<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须按实际传感器量程与砝码校准“比例系数”；通道号须为 1 或 2。",
+          "message": "须按实际传感器量程与砝码校准“比例系数”；通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 bodge HX711 官方库读取 24 位桥式称重传感器重量并支持去皮清零。",
+          "expected_behavior": "串口 9600 每 500ms 打印当前去皮后重量读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

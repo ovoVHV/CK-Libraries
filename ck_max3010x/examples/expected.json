@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_max3010x-config",
+  "input": "ADDR",
+  "invalid": 88,
+  "repair": 87,
+  "errorCode": "CK_MAX3010X_ADDRESS"
+}

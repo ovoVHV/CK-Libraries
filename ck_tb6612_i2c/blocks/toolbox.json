@@ -1,0 +1,71 @@
+{
+  "kind": "category",
+  "name": "TB6612FNG I2C 电机驱动 (AVR)",
+  "colour": "#BA5A2A",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_tb6612_i2c_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 20
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_tb6612_i2c_run",
+      "inputs": {
+        "MCH": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "SPD": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 180
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_tb6612_i2c_stop",
+      "inputs": {
+        "MCH": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_tb6612_i2c_brake",
+      "inputs": {
+        "MCH": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}

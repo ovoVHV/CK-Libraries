@@ -1,0 +1,544 @@
+{
+  "schema_version": 2,
+  "id": "ck_bh1750",
+  "display_name": "BH1750 数字光照",
+  "description": "基于 claws/BH1750 官方库读取环境光照强度（lx）。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_bh1750_begin",
+      "display_name": "初始化 BH1750 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 35。",
+      "category": "BH1750 数字光照",
+      "kind": "statement",
+      "keywords": [
+        "BH1750 数字光照",
+        "ck_bh1750",
+        "BH1750",
+        "光照度",
+        "Lux",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 35。",
+        "behavior": "7 位 I²C 地址整数常量，默认 35。",
+        "concepts": [
+          "BH1750 数字光照"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 35。",
+          "check": "Number",
+          "required": true,
+          "default": 35
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBh1750",
+          "version": "1.0.0",
+          "headers": [
+            "CKBh1750.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBh1750/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "BH1750",
+          "version": "1.3.0",
+          "headers": [
+            "BH1750.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/BH1750-1.3.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBh1750.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 35。",
+            "template": "static_assert(({{value:ADDR}}) == 35 || ({{value:ADDR}}) == 92, \"CK_BH1750_ADDRESS: invalid I2C address\");\nCKBh1750::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。ROHM BH1750 仅支持 ADDR=LOW (0x23/35) 与 ADDR=HIGH (0x5C/92)。",
+          "message": "使用前先初始化，读取前先更新采样。ROHM BH1750 仅支持 ADDR=LOW (0x23/35) 与 ADDR=HIGH (0x5C/92)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 claws/BH1750 官方库读取环境光照强度（lx）。",
+          "expected_behavior": "串口 9600 定期打印 BH1750 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_BH1750_ADDRESS",
+          "severity": "error",
+          "message": "BH1750 I²C 地址须为 35 (0x23) 或 92 (0x5C)。",
+          "cause": "ROHM BH1750 仅支持 ADDR=LOW (0x23/35) 与 ADDR=HIGH (0x5C/92)。",
+          "recovery": "将地址改回 35 或 92。"
+        }
+      ]
+    },
+    {
+      "type": "ck_bh1750_sample",
+      "display_name": "BH1750 更新采样",
+      "description": "读取最新光照强度。",
+      "category": "BH1750 数字光照",
+      "kind": "statement",
+      "keywords": [
+        "BH1750 数字光照",
+        "ck_bh1750",
+        "BH1750",
+        "光照度",
+        "Lux",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取最新光照强度。",
+        "behavior": "读取最新光照强度。",
+        "concepts": [
+          "BH1750 数字光照"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBh1750",
+          "version": "1.0.0",
+          "headers": [
+            "CKBh1750.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBh1750/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "BH1750",
+          "version": "1.3.0",
+          "headers": [
+            "BH1750.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/BH1750-1.3.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBh1750.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取最新光照强度。",
+            "template": "CKBh1750::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。ROHM BH1750 仅支持 ADDR=LOW (0x23/35) 与 ADDR=HIGH (0x5C/92)。",
+          "message": "使用前先初始化，读取前先更新采样。ROHM BH1750 仅支持 ADDR=LOW (0x23/35) 与 ADDR=HIGH (0x5C/92)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 claws/BH1750 官方库读取环境光照强度（lx）。",
+          "expected_behavior": "串口 9600 定期打印 BH1750 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_bh1750_ready",
+      "display_name": "BH1750 就绪？",
+      "description": "光照读数有效时返回真。",
+      "category": "BH1750 数字光照",
+      "kind": "value",
+      "keywords": [
+        "BH1750 数字光照",
+        "ck_bh1750",
+        "BH1750",
+        "光照度",
+        "Lux",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "光照读数有效时返回真。",
+        "behavior": "光照读数有效时返回真。",
+        "concepts": [
+          "BH1750 数字光照"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "光照读数有效时返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBh1750",
+          "version": "1.0.0",
+          "headers": [
+            "CKBh1750.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBh1750/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "BH1750",
+          "version": "1.3.0",
+          "headers": [
+            "BH1750.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/BH1750-1.3.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBh1750.h>"
+          },
+          {
+            "section": "expression",
+            "description": "光照读数有效时返回真。",
+            "template": "CKBh1750::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。ROHM BH1750 仅支持 ADDR=LOW (0x23/35) 与 ADDR=HIGH (0x5C/92)。",
+          "message": "使用前先初始化，读取前先更新采样。ROHM BH1750 仅支持 ADDR=LOW (0x23/35) 与 ADDR=HIGH (0x5C/92)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 claws/BH1750 官方库读取环境光照强度（lx）。",
+          "expected_behavior": "串口 9600 定期打印 BH1750 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_bh1750_lux",
+      "display_name": "BH1750 光照度 (lx)",
+      "description": "读取环境照度（勒克斯）。",
+      "category": "BH1750 数字光照",
+      "kind": "value",
+      "keywords": [
+        "BH1750 数字光照",
+        "ck_bh1750",
+        "BH1750",
+        "光照度",
+        "Lux",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取环境照度（勒克斯）。",
+        "behavior": "读取环境照度（勒克斯）。",
+        "concepts": [
+          "BH1750 数字光照"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取环境照度（勒克斯）。",
+        "unit": "lx"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBh1750",
+          "version": "1.0.0",
+          "headers": [
+            "CKBh1750.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBh1750/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "BH1750",
+          "version": "1.3.0",
+          "headers": [
+            "BH1750.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/BH1750-1.3.0/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBh1750.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取环境照度（勒克斯）。",
+            "template": "CKBh1750::lux()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化，读取前先更新采样。ROHM BH1750 仅支持 ADDR=LOW (0x23/35) 与 ADDR=HIGH (0x5C/92)。",
+          "message": "使用前先初始化，读取前先更新采样。ROHM BH1750 仅支持 ADDR=LOW (0x23/35) 与 ADDR=HIGH (0x5C/92)。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 claws/BH1750 官方库读取环境光照强度（lx）。",
+          "expected_behavior": "串口 9600 定期打印 BH1750 测量值。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

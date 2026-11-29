@@ -1,0 +1,17 @@
+{
+  "id": "ck_stepper_4wire",
+  "name": "4相步进电机 (ULN2003)",
+  "description": "基于 Arduino 官方 Stepper 库控制 28BYJ-48 / 四线步进电机转速与步数。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKStepper4Wire.h"
+  ],
+  "sentence": "基于 Arduino 官方 Stepper 库控制 28BYJ-48 / 四线步进电机转速与步数。",
+  "category": "Actuators"
+}

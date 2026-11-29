@@ -1,0 +1,52 @@
+[
+  {
+    "type": "ck_mlx90614_begin",
+    "message0": "初始化 MLX90614 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#B5533E",
+    "tooltip": "7 位 I²C 地址整数常量，默认 90。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mlx90614_sample",
+    "message0": "MLX90614 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#B5533E",
+    "tooltip": "读取目标温度与芯片环境温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mlx90614_ready",
+    "message0": "MLX90614 就绪？",
+    "output": "Boolean",
+    "colour": "#B5533E",
+    "tooltip": "读数有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mlx90614_object_temp",
+    "message0": "MLX90614 目标温度（℃）",
+    "output": "Number",
+    "colour": "#B5533E",
+    "tooltip": "读取被测物体红外表面温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_mlx90614_ambient_temp",
+    "message0": "MLX90614 环境温度（℃）",
+    "output": "Number",
+    "colour": "#B5533E",
+    "tooltip": "读取传感器封装环境温度。",
+    "helpUrl": ""
+  }
+]

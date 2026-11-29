@@ -1,0 +1,41 @@
+{
+  "kind": "category",
+  "name": "SCD30 NDIR CO2",
+  "colour": "#3D717A",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_scd30_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 97
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_scd30_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_scd30_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_scd30_co2"
+    },
+    {
+      "kind": "block",
+      "type": "ck_scd30_temperature"
+    },
+    {
+      "kind": "block",
+      "type": "ck_scd30_humidity"
+    }
+  ]
+}

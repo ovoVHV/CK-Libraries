@@ -1,0 +1,613 @@
+{
+  "schema_version": 2,
+  "id": "ck_ads1115",
+  "display_name": "ADS1115 16位ADC",
+  "description": "基于 Adafruit ADS1X15 官方库通过 I²C 读取 4 路 16 位高精度单端模拟电压。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_ads1115_begin",
+      "display_name": "初始化 ADS1115 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 72。",
+      "category": "ADS1115 16位ADC",
+      "kind": "statement",
+      "keywords": [
+        "ADS1115 16位ADC",
+        "ck_ads1115",
+        "ADS1115",
+        "ADC",
+        "16位",
+        "模拟采集",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 72。",
+        "behavior": "7 位 I²C 地址整数常量，默认 72。",
+        "concepts": [
+          "ADS1115 16位ADC"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 72。",
+          "check": "Number",
+          "required": true,
+          "default": 72
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAds1115",
+          "version": "1.0.0",
+          "headers": [
+            "CKAds1115.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAds1115/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADS1X15",
+          "version": "2.6.2",
+          "headers": [
+            "Adafruit_ADS1X15.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADS1X15-2.6.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAds1115.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 72。",
+            "template": "static_assert(({{value:ADDR}}) >= 72 && ({{value:ADDR}}) <= 75, \"CK_ADS1115_ADDRESS: invalid I2C address\");\nCKAds1115::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI ADS1115 由 ADDR 引脚选择 0x48~0x4B。",
+          "message": "使用前先初始化。TI ADS1115 由 ADDR 引脚选择 0x48~0x4B。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADS1X15 官方库通过 I²C 读取 4 路 16 位高精度单端模拟电压。",
+          "expected_behavior": "串口 9600 定期打印 ADS1115 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_ADS1115_ADDRESS",
+          "severity": "error",
+          "message": "ADS1115 I²C 地址须为 72~75 (0x48~0x4B)。",
+          "cause": "TI ADS1115 由 ADDR 引脚选择 0x48~0x4B。",
+          "recovery": "将地址改回 72~75（默认 72）。"
+        }
+      ]
+    },
+    {
+      "type": "ck_ads1115_ready",
+      "display_name": "ADS1115 就绪？",
+      "description": "ADS1115 初始化成功返回真。",
+      "category": "ADS1115 16位ADC",
+      "kind": "value",
+      "keywords": [
+        "ADS1115 16位ADC",
+        "ck_ads1115",
+        "ADS1115",
+        "ADC",
+        "16位",
+        "模拟采集",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "ADS1115 初始化成功返回真。",
+        "behavior": "ADS1115 初始化成功返回真。",
+        "concepts": [
+          "ADS1115 16位ADC"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "ADS1115 初始化成功返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAds1115",
+          "version": "1.0.0",
+          "headers": [
+            "CKAds1115.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAds1115/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADS1X15",
+          "version": "2.6.2",
+          "headers": [
+            "Adafruit_ADS1X15.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADS1X15-2.6.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAds1115.h>"
+          },
+          {
+            "section": "expression",
+            "description": "ADS1115 初始化成功返回真。",
+            "template": "CKAds1115::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI ADS1115 由 ADDR 引脚选择 0x48~0x4B。",
+          "message": "使用前先初始化。TI ADS1115 由 ADDR 引脚选择 0x48~0x4B。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADS1X15 官方库通过 I²C 读取 4 路 16 位高精度单端模拟电压。",
+          "expected_behavior": "串口 9600 定期打印 ADS1115 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ads1115_read_raw",
+      "display_name": "ADS1115 读取原始值 通道(0~3) %1",
+      "description": "读取 16 位有符号原始码。",
+      "category": "ADS1115 16位ADC",
+      "kind": "value",
+      "keywords": [
+        "ADS1115 16位ADC",
+        "ck_ads1115",
+        "ADS1115",
+        "ADC",
+        "16位",
+        "模拟采集",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 16 位有符号原始码。",
+        "behavior": "读取 16 位有符号原始码。",
+        "concepts": [
+          "ADS1115 16位ADC"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CH",
+          "kind": "value",
+          "description": "单端输入通道 0~3。",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 16 位有符号原始码。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAds1115",
+          "version": "1.0.0",
+          "headers": [
+            "CKAds1115.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAds1115/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADS1X15",
+          "version": "2.6.2",
+          "headers": [
+            "Adafruit_ADS1X15.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADS1X15-2.6.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAds1115.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 16 位有符号原始码。",
+            "template": "CKAds1115::readRaw({{value:CH}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI ADS1115 由 ADDR 引脚选择 0x48~0x4B。",
+          "message": "使用前先初始化。TI ADS1115 由 ADDR 引脚选择 0x48~0x4B。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADS1X15 官方库通过 I²C 读取 4 路 16 位高精度单端模拟电压。",
+          "expected_behavior": "串口 9600 定期打印 ADS1115 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ads1115_read_volts",
+      "display_name": "ADS1115 读取电压 (V) 通道(0~3) %1",
+      "description": "按当前增益换算为伏特电压。",
+      "category": "ADS1115 16位ADC",
+      "kind": "value",
+      "keywords": [
+        "ADS1115 16位ADC",
+        "ck_ads1115",
+        "ADS1115",
+        "ADC",
+        "16位",
+        "模拟采集",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "按当前增益换算为伏特电压。",
+        "behavior": "按当前增益换算为伏特电压。",
+        "concepts": [
+          "ADS1115 16位ADC"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CH",
+          "kind": "value",
+          "description": "单端输入通道 0~3。",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "按当前增益换算为伏特电压。",
+        "unit": "V"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKAds1115",
+          "version": "1.0.0",
+          "headers": [
+            "CKAds1115.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKAds1115/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit ADS1X15",
+          "version": "2.6.2",
+          "headers": [
+            "Adafruit_ADS1X15.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_ADS1X15-2.6.2/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKAds1115.h>"
+          },
+          {
+            "section": "expression",
+            "description": "按当前增益换算为伏特电压。",
+            "template": "CKAds1115::readVolts({{value:CH}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "使用前先初始化。TI ADS1115 由 ADDR 引脚选择 0x48~0x4B。",
+          "message": "使用前先初始化。TI ADS1115 由 ADDR 引脚选择 0x48~0x4B。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit ADS1X15 官方库通过 I²C 读取 4 路 16 位高精度单端模拟电压。",
+          "expected_behavior": "串口 9600 定期打印 ADS1115 传感器数据。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

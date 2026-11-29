@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_pn532_begin",
+      "kind": "statement",
+      "includes": {
+        "CKPn532.h": "#include <CKPn532.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_PN532_CHANNEL: use channel 1..2\");\nCKPn532::begin<({{value:CHANNEL}})>({{value:CS}});\n"
+    },
+    {
+      "type": "ck_pn532_scan",
+      "kind": "expression",
+      "includes": {
+        "CKPn532.h": "#include <CKPn532.h>"
+      },
+      "template": "CKPn532::scanCard<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_pn532_uid",
+      "kind": "expression",
+      "includes": {
+        "CKPn532.h": "#include <CKPn532.h>"
+      },
+      "template": "CKPn532::uidNumber<({{value:CHANNEL}})>()"
+    }
+  ]
+}

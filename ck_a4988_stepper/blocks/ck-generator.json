@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_a4988_stepper_begin",
+      "kind": "statement",
+      "includes": {
+        "CKA4988Stepper.h": "#include <CKA4988Stepper.h>"
+      },
+      "template": "static_assert(({{value:MICROSTEP}}) == 1 || ({{value:MICROSTEP}}) == 2 || ({{value:MICROSTEP}}) == 4 || ({{value:MICROSTEP}}) == 8 || ({{value:MICROSTEP}}) == 16, \"CK_A4988_MICROSTEP: use 1,2,4,8 or 16\");\nCKA4988Stepper::begin({{value:MICROSTEP}}, {{value:SPR}}, {{value:DIR}}, {{value:STEP}}, {{value:RPM}});\n"
+    },
+    {
+      "type": "ck_a4988_stepper_rotate",
+      "kind": "statement",
+      "includes": {
+        "CKA4988Stepper.h": "#include <CKA4988Stepper.h>"
+      },
+      "template": "CKA4988Stepper::rotateDeg({{value:DEG}});\n"
+    },
+    {
+      "type": "ck_a4988_stepper_move",
+      "kind": "statement",
+      "includes": {
+        "CKA4988Stepper.h": "#include <CKA4988Stepper.h>"
+      },
+      "template": "CKA4988Stepper::moveSteps({{value:STEPS}});\n"
+    }
+  ]
+}

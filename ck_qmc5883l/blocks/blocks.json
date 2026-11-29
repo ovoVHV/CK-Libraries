@@ -1,0 +1,60 @@
+[
+  {
+    "type": "ck_qmc5883l_begin",
+    "message0": "初始化 QMC5883L 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#467487",
+    "tooltip": "7 位 I²C 地址整数常量，默认 13。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_qmc5883l_sample",
+    "message0": "QMC5883L 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#467487",
+    "tooltip": "读取三轴磁力与方位角。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_qmc5883l_ready",
+    "message0": "QMC5883L 就绪？",
+    "output": "Boolean",
+    "colour": "#467487",
+    "tooltip": "读取成功返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_qmc5883l_azimuth",
+    "message0": "QMC5883L 方位角 (°)",
+    "output": "Number",
+    "colour": "#467487",
+    "tooltip": "读取 0~359° 方位角。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_qmc5883l_mx",
+    "message0": "QMC5883L 磁场 X 原始值",
+    "output": "Number",
+    "colour": "#467487",
+    "tooltip": "X 轴原始磁场。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_qmc5883l_my",
+    "message0": "QMC5883L 磁场 Y 原始值",
+    "output": "Number",
+    "colour": "#467487",
+    "tooltip": "Y 轴原始磁场。",
+    "helpUrl": ""
+  }
+]

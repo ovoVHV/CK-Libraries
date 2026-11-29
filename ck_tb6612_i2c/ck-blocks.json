@@ -1,0 +1,566 @@
+{
+  "schema_version": 2,
+  "id": "ck_tb6612_i2c",
+  "display_name": "TB6612FNG I2C 电机驱动 (AVR)",
+  "description": "基于 Seeed Grove Motor Driver TB6612FNG 官方库通过 I²C 控制两路直流电机（仅支持 AVR：上游自带 I2Cdev 使用了 ESP32 Core 3.3.6 不定义的 BUFFER_LENGTH）。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr"
+    ],
+    "boards": [
+      "arduino:avr:uno"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_tb6612_i2c_begin",
+      "display_name": "初始化 TB6612FNG 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 20。",
+      "category": "TB6612FNG I2C 电机驱动 (AVR)",
+      "kind": "statement",
+      "keywords": [
+        "TB6612FNG I2C 电机驱动 (AVR)",
+        "ck_tb6612_i2c",
+        "TB6612FNG",
+        "TB6612",
+        "I2C电机驱动",
+        "Grove",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 20。",
+        "behavior": "7 位 I²C 地址整数常量，默认 20。",
+        "concepts": [
+          "TB6612FNG I2C 电机驱动 (AVR)"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 20。",
+          "check": "Number",
+          "required": true,
+          "default": 20
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKTb6612I2c",
+          "version": "1.0.0",
+          "headers": [
+            "CKTb6612I2c.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKTb6612I2c/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Grove - Motor Driver TB6612FNG",
+          "version": "0.0.1",
+          "headers": [
+            "Grove_Motor_Driver_TB6612FNG.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Grove_TB6612FNG/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno"
+        ],
+        "architectures": [
+          "avr"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKTb6612I2c.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 20。",
+            "template": "static_assert(({{value:ADDR}}) >= 1 && ({{value:ADDR}}) <= 127, \"CK_TB6612_ADDRESS: invalid I2C address\");\nCKTb6612I2c::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。有效 7 位 I²C 地址范围为 1~127（0x14=20）。",
+          "message": "执行机构请使用独立功率电源并与主控共地。有效 7 位 I²C 地址范围为 1~127（0x14=20）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Seeed Grove Motor Driver TB6612FNG 官方库通过 I²C 控制两路直流电机（仅支持 AVR：上游自带 I2Cdev 使用了 ESP32 Core 3.3.6 不定义的 BUFFER_LENGTH）。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 TB6612FNG 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_TB6612_ADDRESS",
+          "severity": "error",
+          "message": "TB6612FNG I²C 地址须为 1~127 的有效 7 位地址（默认 20 / 0x14）。",
+          "cause": "有效 7 位 I²C 地址范围为 1~127（0x14=20）。",
+          "recovery": "将地址改回 20 (0x14)。"
+        }
+      ]
+    },
+    {
+      "type": "ck_tb6612_i2c_run",
+      "display_name": "TB6612 运行 路数(1/2) %1 速度(-255~255) %2",
+      "description": "设置指定路电机转动方向和速度。",
+      "category": "TB6612FNG I2C 电机驱动 (AVR)",
+      "kind": "statement",
+      "keywords": [
+        "TB6612FNG I2C 电机驱动 (AVR)",
+        "ck_tb6612_i2c",
+        "TB6612FNG",
+        "TB6612",
+        "I2C电机驱动",
+        "Grove",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "设置指定路电机转动方向和速度。",
+        "behavior": "设置指定路电机转动方向和速度。",
+        "concepts": [
+          "TB6612FNG I2C 电机驱动 (AVR)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "MCH",
+          "kind": "value",
+          "description": "电机路数：1 或 2。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "SPD",
+          "kind": "value",
+          "description": "速度 -255~255。",
+          "check": "Number",
+          "required": true,
+          "default": 180
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKTb6612I2c",
+          "version": "1.0.0",
+          "headers": [
+            "CKTb6612I2c.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKTb6612I2c/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Grove - Motor Driver TB6612FNG",
+          "version": "0.0.1",
+          "headers": [
+            "Grove_Motor_Driver_TB6612FNG.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Grove_TB6612FNG/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno"
+        ],
+        "architectures": [
+          "avr"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKTb6612I2c.h>"
+          },
+          {
+            "section": "statement",
+            "description": "设置指定路电机转动方向和速度。",
+            "template": "CKTb6612I2c::runMotor({{value:MCH}}, {{value:SPD}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。有效 7 位 I²C 地址范围为 1~127（0x14=20）。",
+          "message": "执行机构请使用独立功率电源并与主控共地。有效 7 位 I²C 地址范围为 1~127（0x14=20）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Seeed Grove Motor Driver TB6612FNG 官方库通过 I²C 控制两路直流电机（仅支持 AVR：上游自带 I2Cdev 使用了 ESP32 Core 3.3.6 不定义的 BUFFER_LENGTH）。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 TB6612FNG 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_tb6612_i2c_stop",
+      "display_name": "TB6612 滑行停止 路数(1/2) %1",
+      "description": "断开驱动进入滑行状态。",
+      "category": "TB6612FNG I2C 电机驱动 (AVR)",
+      "kind": "statement",
+      "keywords": [
+        "TB6612FNG I2C 电机驱动 (AVR)",
+        "ck_tb6612_i2c",
+        "TB6612FNG",
+        "TB6612",
+        "I2C电机驱动",
+        "Grove",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "断开驱动进入滑行状态。",
+        "behavior": "断开驱动进入滑行状态。",
+        "concepts": [
+          "TB6612FNG I2C 电机驱动 (AVR)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "MCH",
+          "kind": "value",
+          "description": "电机路数：1 或 2。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKTb6612I2c",
+          "version": "1.0.0",
+          "headers": [
+            "CKTb6612I2c.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKTb6612I2c/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Grove - Motor Driver TB6612FNG",
+          "version": "0.0.1",
+          "headers": [
+            "Grove_Motor_Driver_TB6612FNG.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Grove_TB6612FNG/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno"
+        ],
+        "architectures": [
+          "avr"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKTb6612I2c.h>"
+          },
+          {
+            "section": "statement",
+            "description": "断开驱动进入滑行状态。",
+            "template": "CKTb6612I2c::stopMotor({{value:MCH}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。有效 7 位 I²C 地址范围为 1~127（0x14=20）。",
+          "message": "执行机构请使用独立功率电源并与主控共地。有效 7 位 I²C 地址范围为 1~127（0x14=20）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Seeed Grove Motor Driver TB6612FNG 官方库通过 I²C 控制两路直流电机（仅支持 AVR：上游自带 I2Cdev 使用了 ESP32 Core 3.3.6 不定义的 BUFFER_LENGTH）。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 TB6612FNG 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_tb6612_i2c_brake",
+      "display_name": "TB6612 电磁刹车 路数(1/2) %1",
+      "description": "短接绕组快速制动。",
+      "category": "TB6612FNG I2C 电机驱动 (AVR)",
+      "kind": "statement",
+      "keywords": [
+        "TB6612FNG I2C 电机驱动 (AVR)",
+        "ck_tb6612_i2c",
+        "TB6612FNG",
+        "TB6612",
+        "I2C电机驱动",
+        "Grove",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "短接绕组快速制动。",
+        "behavior": "短接绕组快速制动。",
+        "concepts": [
+          "TB6612FNG I2C 电机驱动 (AVR)"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "MCH",
+          "kind": "value",
+          "description": "电机路数：1 或 2。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKTb6612I2c",
+          "version": "1.0.0",
+          "headers": [
+            "CKTb6612I2c.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKTb6612I2c/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Grove - Motor Driver TB6612FNG",
+          "version": "0.0.1",
+          "headers": [
+            "Grove_Motor_Driver_TB6612FNG.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Grove_TB6612FNG/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno"
+        ],
+        "architectures": [
+          "avr"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKTb6612I2c.h>"
+          },
+          {
+            "section": "statement",
+            "description": "短接绕组快速制动。",
+            "template": "CKTb6612I2c::brakeMotor({{value:MCH}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "执行机构请使用独立功率电源并与主控共地。有效 7 位 I²C 地址范围为 1~127（0x14=20）。",
+          "message": "执行机构请使用独立功率电源并与主控共地。有效 7 位 I²C 地址范围为 1~127（0x14=20）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Seeed Grove Motor Driver TB6612FNG 官方库通过 I²C 控制两路直流电机（仅支持 AVR：上游自带 I2Cdev 使用了 ESP32 Core 3.3.6 不定义的 BUFFER_LENGTH）。",
+          "expected_behavior": "串口 9600 启动并周期性驱动 TB6612FNG 输出变化。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

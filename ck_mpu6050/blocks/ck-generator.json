@@ -1,0 +1,78 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_mpu6050_begin",
+      "kind": "statement",
+      "includes": {
+        "CKMpu6050.h": "#include <CKMpu6050.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 104 || ({{value:ADDR}}) == 105, \"CK_MPU6050_ADDRESS: invalid I2C address\");\nCKMpu6050::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_mpu6050_sample",
+      "kind": "statement",
+      "includes": {
+        "CKMpu6050.h": "#include <CKMpu6050.h>"
+      },
+      "template": "CKMpu6050::sample();\n"
+    },
+    {
+      "type": "ck_mpu6050_ready",
+      "kind": "expression",
+      "includes": {
+        "CKMpu6050.h": "#include <CKMpu6050.h>"
+      },
+      "template": "CKMpu6050::ready()"
+    },
+    {
+      "type": "ck_mpu6050_ax",
+      "kind": "expression",
+      "includes": {
+        "CKMpu6050.h": "#include <CKMpu6050.h>"
+      },
+      "template": "CKMpu6050::accelX()"
+    },
+    {
+      "type": "ck_mpu6050_ay",
+      "kind": "expression",
+      "includes": {
+        "CKMpu6050.h": "#include <CKMpu6050.h>"
+      },
+      "template": "CKMpu6050::accelY()"
+    },
+    {
+      "type": "ck_mpu6050_az",
+      "kind": "expression",
+      "includes": {
+        "CKMpu6050.h": "#include <CKMpu6050.h>"
+      },
+      "template": "CKMpu6050::accelZ()"
+    },
+    {
+      "type": "ck_mpu6050_gx",
+      "kind": "expression",
+      "includes": {
+        "CKMpu6050.h": "#include <CKMpu6050.h>"
+      },
+      "template": "CKMpu6050::gyroX()"
+    },
+    {
+      "type": "ck_mpu6050_gy",
+      "kind": "expression",
+      "includes": {
+        "CKMpu6050.h": "#include <CKMpu6050.h>"
+      },
+      "template": "CKMpu6050::gyroY()"
+    },
+    {
+      "type": "ck_mpu6050_gz",
+      "kind": "expression",
+      "includes": {
+        "CKMpu6050.h": "#include <CKMpu6050.h>"
+      },
+      "template": "CKMpu6050::gyroZ()"
+    }
+  ]
+}

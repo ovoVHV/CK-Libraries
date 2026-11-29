@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_bno055_begin",
+      "kind": "statement",
+      "includes": {
+        "CKBno055.h": "#include <CKBno055.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 40 || ({{value:ADDR}}) == 41, \"CK_BNO055_ADDRESS: invalid I2C address\");\nCKBno055::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_bno055_sample",
+      "kind": "statement",
+      "includes": {
+        "CKBno055.h": "#include <CKBno055.h>"
+      },
+      "template": "CKBno055::sample();\n"
+    },
+    {
+      "type": "ck_bno055_ready",
+      "kind": "expression",
+      "includes": {
+        "CKBno055.h": "#include <CKBno055.h>"
+      },
+      "template": "CKBno055::ready()"
+    },
+    {
+      "type": "ck_bno055_heading",
+      "kind": "expression",
+      "includes": {
+        "CKBno055.h": "#include <CKBno055.h>"
+      },
+      "template": "CKBno055::heading()"
+    },
+    {
+      "type": "ck_bno055_roll",
+      "kind": "expression",
+      "includes": {
+        "CKBno055.h": "#include <CKBno055.h>"
+      },
+      "template": "CKBno055::roll()"
+    },
+    {
+      "type": "ck_bno055_pitch",
+      "kind": "expression",
+      "includes": {
+        "CKBno055.h": "#include <CKBno055.h>"
+      },
+      "template": "CKBno055::pitch()"
+    }
+  ]
+}

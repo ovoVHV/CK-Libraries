@@ -1,0 +1,722 @@
+{
+  "schema_version": 2,
+  "id": "ck_ds18b20",
+  "display_name": "DS18B20 防水温度",
+  "description": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_ds18b20_begin",
+      "display_name": "初始化 DS18B20 通道 %1 引脚 %2",
+      "description": "初始化指定单总线引脚上的 DS18B20。",
+      "category": "DS18B20 防水温度",
+      "kind": "statement",
+      "keywords": [
+        "DS18B20 防水温度",
+        "ck_ds18b20",
+        "DS18B20",
+        "OneWire",
+        "温度",
+        "防水探头"
+      ],
+      "semantics": {
+        "purpose": "初始化指定单总线引脚上的 DS18B20。",
+        "behavior": "初始化指定单总线引脚上的 DS18B20。",
+        "concepts": [
+          "DS18B20 防水温度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "PIN",
+          "kind": "value",
+          "description": "OneWire 单总线数据引脚编号。",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDs18b20",
+          "version": "1.0.0",
+          "headers": [
+            "CKDs18b20.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDs18b20/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DallasTemperature",
+          "version": "4.0.6",
+          "headers": [
+            "DallasTemperature.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DallasTemperature-4.0.6/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "OneWire",
+          "version": "2.3.8",
+          "headers": [
+            "OneWire.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/OneWire-2.3.8/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "pin",
+            "description": "DS18B20 单总线引脚",
+            "source": {
+              "kind": "input",
+              "name": "PIN"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "pin",
+              "resource": {
+                "kind": "input",
+                "name": "PIN",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次绑定需独占 1 个数字 GPIO 引脚（需外接 4.7kΩ 上拉电阻）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDs18b20.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化指定单总线引脚上的 DS18B20。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DS18B20_CHANNEL: use channel 1..2\");\nCKDs18b20::begin<({{value:CHANNEL}})>({{value:PIN}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。",
+          "message": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
+          "expected_behavior": "串口 9600 每秒输出一次 DS18B20 温度（℃）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_DS18B20_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_ds18b20_sample",
+      "display_name": "DS18B20 更新采样 通道 %1",
+      "description": "发起温度转换并读取第 0 号探头温度。",
+      "category": "DS18B20 防水温度",
+      "kind": "statement",
+      "keywords": [
+        "DS18B20 防水温度",
+        "ck_ds18b20",
+        "DS18B20",
+        "OneWire",
+        "温度",
+        "防水探头"
+      ],
+      "semantics": {
+        "purpose": "发起温度转换并读取第 0 号探头温度。",
+        "behavior": "发起温度转换并读取第 0 号探头温度。",
+        "concepts": [
+          "DS18B20 防水温度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDs18b20",
+          "version": "1.0.0",
+          "headers": [
+            "CKDs18b20.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDs18b20/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DallasTemperature",
+          "version": "4.0.6",
+          "headers": [
+            "DallasTemperature.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DallasTemperature-4.0.6/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "OneWire",
+          "version": "2.3.8",
+          "headers": [
+            "OneWire.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/OneWire-2.3.8/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次绑定需独占 1 个数字 GPIO 引脚（需外接 4.7kΩ 上拉电阻）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDs18b20.h>"
+          },
+          {
+            "section": "statement",
+            "description": "发起温度转换并读取第 0 号探头温度。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DS18B20_CHANNEL: use channel 1..2\");\nCKDs18b20::sample<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。",
+          "message": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
+          "expected_behavior": "串口 9600 每秒输出一次 DS18B20 温度（℃）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_DS18B20_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_ds18b20_ready",
+      "display_name": "DS18B20 就绪？ 通道 %1",
+      "description": "读数有效且在量程内返回真。",
+      "category": "DS18B20 防水温度",
+      "kind": "value",
+      "keywords": [
+        "DS18B20 防水温度",
+        "ck_ds18b20",
+        "DS18B20",
+        "OneWire",
+        "温度",
+        "防水探头"
+      ],
+      "semantics": {
+        "purpose": "读数有效且在量程内返回真。",
+        "behavior": "读数有效且在量程内返回真。",
+        "concepts": [
+          "DS18B20 防水温度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "读数有效且在量程内返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDs18b20",
+          "version": "1.0.0",
+          "headers": [
+            "CKDs18b20.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDs18b20/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DallasTemperature",
+          "version": "4.0.6",
+          "headers": [
+            "DallasTemperature.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DallasTemperature-4.0.6/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "OneWire",
+          "version": "2.3.8",
+          "headers": [
+            "OneWire.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/OneWire-2.3.8/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次绑定需独占 1 个数字 GPIO 引脚（需外接 4.7kΩ 上拉电阻）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDs18b20.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读数有效且在量程内返回真。",
+            "template": "CKDs18b20::ready<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。",
+          "message": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
+          "expected_behavior": "串口 9600 每秒输出一次 DS18B20 温度（℃）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ds18b20_temperature",
+      "display_name": "DS18B20 温度（℃） 通道 %1",
+      "description": "读取摄氏温度。",
+      "category": "DS18B20 防水温度",
+      "kind": "value",
+      "keywords": [
+        "DS18B20 防水温度",
+        "ck_ds18b20",
+        "DS18B20",
+        "OneWire",
+        "温度",
+        "防水探头"
+      ],
+      "semantics": {
+        "purpose": "读取摄氏温度。",
+        "behavior": "读取摄氏温度。",
+        "concepts": [
+          "DS18B20 防水温度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取摄氏温度。",
+        "unit": "°C"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDs18b20",
+          "version": "1.0.0",
+          "headers": [
+            "CKDs18b20.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDs18b20/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DallasTemperature",
+          "version": "4.0.6",
+          "headers": [
+            "DallasTemperature.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DallasTemperature-4.0.6/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "OneWire",
+          "version": "2.3.8",
+          "headers": [
+            "OneWire.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/OneWire-2.3.8/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次绑定需独占 1 个数字 GPIO 引脚（需外接 4.7kΩ 上拉电阻）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDs18b20.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取摄氏温度。",
+            "template": "CKDs18b20::temperature<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。",
+          "message": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
+          "expected_behavior": "串口 9600 每秒输出一次 DS18B20 温度（℃）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_ds18b20_count",
+      "display_name": "DS18B20 总线探头数 通道 %1",
+      "description": "读取总线上识别到的传感器数量。",
+      "category": "DS18B20 防水温度",
+      "kind": "value",
+      "keywords": [
+        "DS18B20 防水温度",
+        "ck_ds18b20",
+        "DS18B20",
+        "OneWire",
+        "温度",
+        "防水探头"
+      ],
+      "semantics": {
+        "purpose": "读取总线上识别到的传感器数量。",
+        "behavior": "读取总线上识别到的传感器数量。",
+        "concepts": [
+          "DS18B20 防水温度"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取总线上识别到的传感器数量。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKDs18b20",
+          "version": "1.0.0",
+          "headers": [
+            "CKDs18b20.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKDs18b20/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DallasTemperature",
+          "version": "4.0.6",
+          "headers": [
+            "DallasTemperature.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/DallasTemperature-4.0.6/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "OneWire",
+          "version": "2.3.8",
+          "headers": [
+            "OneWire.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/OneWire-2.3.8/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次绑定需独占 1 个数字 GPIO 引脚（需外接 4.7kΩ 上拉电阻）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKDs18b20.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取总线上识别到的传感器数量。",
+            "template": "CKDs18b20::deviceCount<({{value:CHANNEL}})>()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。",
+          "message": "须在单总线上加 4.7kΩ 上拉电阻至 VCC；通道编号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
+          "expected_behavior": "串口 9600 每秒输出一次 DS18B20 温度（℃）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

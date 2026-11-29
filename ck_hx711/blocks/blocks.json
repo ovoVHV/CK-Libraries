@@ -1,0 +1,83 @@
+[
+  {
+    "type": "ck_hx711_begin",
+    "message0": "初始化 HX711 通道 %1 DOUT %2 SCK %3 校准系数 %4",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DOUT",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SCK",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SCALE",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5C7C4E",
+    "tooltip": "绑定 HX711 引脚与校准比例系数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_hx711_tare",
+    "message0": "HX711 去皮归零 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#5C7C4E",
+    "tooltip": "将当前空载读数设为零点。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_hx711_ready",
+    "message0": "HX711 数据就绪？ 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#5C7C4E",
+    "tooltip": "传感器输出低电平数据就绪时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_hx711_weight",
+    "message0": "HX711 重量读数 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#5C7C4E",
+    "tooltip": "读取连续 5 次平均换算重量。",
+    "helpUrl": ""
+  }
+]

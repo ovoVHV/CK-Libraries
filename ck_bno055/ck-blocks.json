@@ -1,0 +1,910 @@
+{
+  "schema_version": 2,
+  "id": "ck_bno055",
+  "display_name": "BNO055 九轴姿态融合",
+  "description": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_bno055_begin",
+      "display_name": "初始化 BNO055 地址 %1",
+      "description": "7 位 I²C 地址整数常量，默认 40。",
+      "category": "BNO055 九轴姿态融合",
+      "kind": "statement",
+      "keywords": [
+        "BNO055 九轴姿态融合",
+        "ck_bno055",
+        "BNO055",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "7 位 I²C 地址整数常量，默认 40。",
+        "behavior": "7 位 I²C 地址整数常量，默认 40。",
+        "concepts": [
+          "BNO055 九轴姿态融合"
+        ],
+        "side_effects": [
+          "启动 Wire 并初始化设备。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "7 位 I²C 地址整数常量，默认 40。",
+          "check": "Number",
+          "required": true,
+          "default": 40
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBno055",
+          "version": "1.0.0",
+          "headers": [
+            "CKBno055.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBno055/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BNO055",
+          "version": "1.6.4",
+          "headers": [
+            "Adafruit_BNO055.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BNO055-1.6.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "占用的 7 位 I²C 地址"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBno055.h>"
+          },
+          {
+            "section": "statement",
+            "description": "7 位 I²C 地址整数常量，默认 40。",
+            "template": "static_assert(({{value:ADDR}}) == 40 || ({{value:ADDR}}) == 41, \"CK_BNO055_ADDRESS: invalid I2C address\");\nCKBno055::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。",
+          "message": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+          "expected_behavior": "串口 9600 定期打印 BNO055 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_BNO055_ADDRESS",
+          "severity": "error",
+          "message": "BNO055 I²C 地址须为 40 (0x28) 或 41 (0x29)。",
+          "cause": "Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。",
+          "recovery": "将地址改回 40 或 41。"
+        }
+      ]
+    },
+    {
+      "type": "ck_bno055_sample",
+      "display_name": "BNO055 更新欧拉角",
+      "description": "读取融合后的欧拉角姿态与温度。",
+      "category": "BNO055 九轴姿态融合",
+      "kind": "statement",
+      "keywords": [
+        "BNO055 九轴姿态融合",
+        "ck_bno055",
+        "BNO055",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取融合后的欧拉角姿态与温度。",
+        "behavior": "读取融合后的欧拉角姿态与温度。",
+        "concepts": [
+          "BNO055 九轴姿态融合"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBno055",
+          "version": "1.0.0",
+          "headers": [
+            "CKBno055.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBno055/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BNO055",
+          "version": "1.6.4",
+          "headers": [
+            "Adafruit_BNO055.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BNO055-1.6.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBno055.h>"
+          },
+          {
+            "section": "statement",
+            "description": "读取融合后的欧拉角姿态与温度。",
+            "template": "CKBno055::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。",
+          "message": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+          "expected_behavior": "串口 9600 定期打印 BNO055 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_bno055_ready",
+      "display_name": "BNO055 就绪？",
+      "description": "初始化且读数有效返回真。",
+      "category": "BNO055 九轴姿态融合",
+      "kind": "value",
+      "keywords": [
+        "BNO055 九轴姿态融合",
+        "ck_bno055",
+        "BNO055",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "初始化且读数有效返回真。",
+        "behavior": "初始化且读数有效返回真。",
+        "concepts": [
+          "BNO055 九轴姿态融合"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "初始化且读数有效返回真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBno055",
+          "version": "1.0.0",
+          "headers": [
+            "CKBno055.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBno055/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BNO055",
+          "version": "1.6.4",
+          "headers": [
+            "Adafruit_BNO055.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BNO055-1.6.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBno055.h>"
+          },
+          {
+            "section": "expression",
+            "description": "初始化且读数有效返回真。",
+            "template": "CKBno055::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。",
+          "message": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+          "expected_behavior": "串口 9600 定期打印 BNO055 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_bno055_heading",
+      "display_name": "BNO055 航向角 Heading (°)",
+      "description": "读取 0~360° 航向角。",
+      "category": "BNO055 九轴姿态融合",
+      "kind": "value",
+      "keywords": [
+        "BNO055 九轴姿态融合",
+        "ck_bno055",
+        "BNO055",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取 0~360° 航向角。",
+        "behavior": "读取 0~360° 航向角。",
+        "concepts": [
+          "BNO055 九轴姿态融合"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 0~360° 航向角。",
+        "unit": "deg"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBno055",
+          "version": "1.0.0",
+          "headers": [
+            "CKBno055.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBno055/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BNO055",
+          "version": "1.6.4",
+          "headers": [
+            "Adafruit_BNO055.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BNO055-1.6.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBno055.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 0~360° 航向角。",
+            "template": "CKBno055::heading()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。",
+          "message": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+          "expected_behavior": "串口 9600 定期打印 BNO055 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_bno055_roll",
+      "display_name": "BNO055 横滚角 Roll (°)",
+      "description": "读取横滚角。",
+      "category": "BNO055 九轴姿态融合",
+      "kind": "value",
+      "keywords": [
+        "BNO055 九轴姿态融合",
+        "ck_bno055",
+        "BNO055",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取横滚角。",
+        "behavior": "读取横滚角。",
+        "concepts": [
+          "BNO055 九轴姿态融合"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取横滚角。",
+        "unit": "deg"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBno055",
+          "version": "1.0.0",
+          "headers": [
+            "CKBno055.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBno055/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BNO055",
+          "version": "1.6.4",
+          "headers": [
+            "Adafruit_BNO055.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BNO055-1.6.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBno055.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取横滚角。",
+            "template": "CKBno055::roll()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。",
+          "message": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+          "expected_behavior": "串口 9600 定期打印 BNO055 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_bno055_pitch",
+      "display_name": "BNO055 俯仰角 Pitch (°)",
+      "description": "读取俯仰角。",
+      "category": "BNO055 九轴姿态融合",
+      "kind": "value",
+      "keywords": [
+        "BNO055 九轴姿态融合",
+        "ck_bno055",
+        "BNO055",
+        "IMU",
+        "姿态",
+        "I2C"
+      ],
+      "semantics": {
+        "purpose": "读取俯仰角。",
+        "behavior": "读取俯仰角。",
+        "concepts": [
+          "BNO055 九轴姿态融合"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取俯仰角。",
+        "unit": "deg"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKBno055",
+          "version": "1.0.0",
+          "headers": [
+            "CKBno055.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKBno055/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BNO055",
+          "version": "1.6.4",
+          "headers": [
+            "Adafruit_BNO055.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BNO055-1.6.4/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit Unified Sensor",
+          "version": "1.1.15",
+          "headers": [
+            "Adafruit_Sensor.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_Unified_Sensor-1.1.15/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit BusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/Adafruit_BusIO-1.17.4/。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "使用板卡 Core 自带的默认 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用默认 Wire (SDA/SCL)，I²C 总线可共享，但 7 位地址不可与其他设备重复。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKBno055.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取俯仰角。",
+            "template": "CKBno055::pitch()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。",
+          "message": "上电后先初始化再采样。Bosch BNO055 由 ADR 引脚选择 0x28 或 0x29。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+          "expected_behavior": "串口 9600 定期打印 BNO055 姿态/运动传感器轴向读数。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

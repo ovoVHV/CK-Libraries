@@ -1,0 +1,14 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "ck_scd4x-config",
+  "input": "ADDR",
+  "invalid": 99,
+  "repair": 98,
+  "errorCode": "CK_SCD4X_ADDRESS"
+}

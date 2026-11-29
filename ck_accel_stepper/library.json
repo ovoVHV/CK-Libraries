@@ -1,0 +1,17 @@
+{
+  "id": "ck_accel_stepper",
+  "name": "AccelStepper 加减速步进",
+  "description": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKAccelStepper.h"
+  ],
+  "sentence": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
+  "category": "Actuators"
+}

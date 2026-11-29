@@ -1,0 +1,17 @@
+{
+  "id": "ck_sgp30",
+  "name": "SGP30 空气质量",
+  "description": "基于 Adafruit SGP30 官方库读取 eCO2 等效二氧化碳与 TVOC 总挥发性有机物。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKSgp30.h"
+  ],
+  "sentence": "基于 Adafruit SGP30 官方库读取 eCO2 等效二氧化碳与 TVOC 总挥发性有机物。",
+  "category": "Sensors"
+}

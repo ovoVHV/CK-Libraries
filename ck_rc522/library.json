@@ -1,0 +1,17 @@
+{
+  "id": "ck_rc522",
+  "name": "RC522 RFID 读卡器",
+  "description": "基于 MFRC522 官方库读取 13.56MHz MIFARE 射频卡 UID。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKRc522.h"
+  ],
+  "sentence": "基于 MFRC522 官方库读取 13.56MHz MIFARE 射频卡 UID。",
+  "category": "Sensors"
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "category",
+  "name": "SHT31 温湿度",
+  "colour": "#2F8066",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_sht31_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 68
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_sht31_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_sht31_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_sht31_temperature"
+    },
+    {
+      "kind": "block",
+      "type": "ck_sht31_humidity"
+    },
+    {
+      "kind": "block",
+      "type": "ck_sht31_heater",
+      "inputs": {
+        "ON": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

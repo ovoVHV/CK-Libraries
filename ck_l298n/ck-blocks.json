@@ -1,0 +1,509 @@
+{
+  "schema_version": 2,
+  "id": "ck_l298n",
+  "display_name": "L298N 直流电机驱动",
+  "description": "基于 AndreaLombardo L298N 官方库控制直流有刷电机正转、反转、调速与刹车停止。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_l298n_begin",
+      "display_name": "初始化 L298N 通道 %1 ENA %2 IN1 %3 IN2 %4",
+      "description": "绑定 L298N 一路电机控制引脚。",
+      "category": "L298N 直流电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "L298N 直流电机驱动",
+        "ck_l298n",
+        "L298N",
+        "直流电机",
+        "H桥",
+        "PWM"
+      ],
+      "semantics": {
+        "purpose": "绑定 L298N 一路电机控制引脚。",
+        "behavior": "绑定 L298N 一路电机控制引脚。",
+        "concepts": [
+          "L298N 直流电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "ENA",
+          "kind": "value",
+          "description": "PWM 调速使能引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        },
+        {
+          "name": "IN1",
+          "kind": "value",
+          "description": "方向引脚 IN1。",
+          "check": "Number",
+          "required": true,
+          "default": 6
+        },
+        {
+          "name": "IN2",
+          "kind": "value",
+          "description": "方向引脚 IN2。",
+          "check": "Number",
+          "required": true,
+          "default": 7
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKL298n",
+          "version": "1.0.0",
+          "headers": [
+            "CKL298n.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKL298n/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "L298N",
+          "version": "2.0.3",
+          "headers": [
+            "L298N.h"
+          ],
+          "license": "GPL-3.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/L298N-2.0.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "ena",
+            "description": "L298N PWM",
+            "source": {
+              "kind": "input",
+              "name": "ENA"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "pwm-output",
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "in1",
+            "description": "L298N IN1",
+            "source": {
+              "kind": "input",
+              "name": "IN1"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "in2",
+            "description": "L298N IN2",
+            "source": {
+              "kind": "input",
+              "name": "IN2"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "ena",
+              "resource": {
+                "kind": "input",
+                "name": "ENA",
+                "valueType": "id"
+              },
+              "role": "pwm-output",
+              "exclusive": true
+            },
+            {
+              "id": "in1",
+              "resource": {
+                "kind": "input",
+                "name": "IN1",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "in2",
+              "resource": {
+                "kind": "input",
+                "name": "IN2",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路电机独占 1 个 PWM 调速引脚 (ENA) 和 2 个方向控制引脚 (IN1/IN2)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKL298n.h>"
+          },
+          {
+            "section": "statement",
+            "description": "绑定 L298N 一路电机控制引脚。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L298N_CHANNEL: use channel 1..2\");\nCKL298n::begin<({{value:CHANNEL}})>({{value:ENA}}, {{value:IN1}}, {{value:IN2}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "拔掉 ENA 跳线帽再接入 PWM 引脚；电机电源建议使用 7~12V 独立供电并与主板共地。通道号须为 1 或 2。",
+          "message": "拔掉 ENA 跳线帽再接入 PWM 引脚；电机电源建议使用 7~12V 独立供电并与主板共地。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 AndreaLombardo L298N 官方库控制直流有刷电机正转、反转、调速与刹车停止。",
+          "expected_behavior": "电机正转、停止、反转往复循环。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_L298N_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_l298n_drive",
+      "display_name": "L298N 运转速度 通道 %1 速度(-255~255) %2",
+      "description": "控制电机正反转和 PWM 占空比速度。",
+      "category": "L298N 直流电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "L298N 直流电机驱动",
+        "ck_l298n",
+        "L298N",
+        "直流电机",
+        "H桥",
+        "PWM"
+      ],
+      "semantics": {
+        "purpose": "控制电机正反转和 PWM 占空比速度。",
+        "behavior": "控制电机正反转和 PWM 占空比速度。",
+        "concepts": [
+          "L298N 直流电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "SPD",
+          "kind": "value",
+          "description": "正值正转、负值反转、0 停止。",
+          "check": "Number",
+          "required": true,
+          "default": 180
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKL298n",
+          "version": "1.0.0",
+          "headers": [
+            "CKL298n.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKL298n/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "L298N",
+          "version": "2.0.3",
+          "headers": [
+            "L298N.h"
+          ],
+          "license": "GPL-3.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/L298N-2.0.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路电机独占 1 个 PWM 调速引脚 (ENA) 和 2 个方向控制引脚 (IN1/IN2)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKL298n.h>"
+          },
+          {
+            "section": "statement",
+            "description": "控制电机正反转和 PWM 占空比速度。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L298N_CHANNEL: use channel 1..2\");\nCKL298n::drive<({{value:CHANNEL}})>({{value:SPD}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "拔掉 ENA 跳线帽再接入 PWM 引脚；电机电源建议使用 7~12V 独立供电并与主板共地。通道号须为 1 或 2。",
+          "message": "拔掉 ENA 跳线帽再接入 PWM 引脚；电机电源建议使用 7~12V 独立供电并与主板共地。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 AndreaLombardo L298N 官方库控制直流有刷电机正转、反转、调速与刹车停止。",
+          "expected_behavior": "电机正转、停止、反转往复循环。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_L298N_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    },
+    {
+      "type": "ck_l298n_stop",
+      "display_name": "L298N 停止 通道 %1",
+      "description": "停止电机运转。",
+      "category": "L298N 直流电机驱动",
+      "kind": "statement",
+      "keywords": [
+        "L298N 直流电机驱动",
+        "ck_l298n",
+        "L298N",
+        "直流电机",
+        "H桥",
+        "PWM"
+      ],
+      "semantics": {
+        "purpose": "停止电机运转。",
+        "behavior": "停止电机运转。",
+        "concepts": [
+          "L298N 直流电机驱动"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CHANNEL",
+          "kind": "value",
+          "description": "编译期通道编号（1～2）。初始化和后续操作填相同编号。",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKL298n",
+          "version": "1.0.0",
+          "headers": [
+            "CKL298n.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKL298n/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "L298N",
+          "version": "2.0.3",
+          "headers": [
+            "L298N.h"
+          ],
+          "license": "GPL-3.0-or-later",
+          "reason": "完整原版上游源码内置于 libraries/L298N-2.0.3/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每路电机独占 1 个 PWM 调速引脚 (ENA) 和 2 个方向控制引脚 (IN1/IN2)。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKL298n.h>"
+          },
+          {
+            "section": "statement",
+            "description": "停止电机运转。",
+            "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_L298N_CHANNEL: use channel 1..2\");\nCKL298n::stop<({{value:CHANNEL}})>();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "拔掉 ENA 跳线帽再接入 PWM 引脚；电机电源建议使用 7~12V 独立供电并与主板共地。通道号须为 1 或 2。",
+          "message": "拔掉 ENA 跳线帽再接入 PWM 引脚；电机电源建议使用 7~12V 独立供电并与主板共地。通道号须为 1 或 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 AndreaLombardo L298N 官方库控制直流有刷电机正转、反转、调速与刹车停止。",
+          "expected_behavior": "电机正转、停止、反转往复循环。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_L298N_CHANNEL",
+          "severity": "error",
+          "message": "通道编号须为 1 或 2 的整数常量。",
+          "cause": "本封装静态预留 2 路独立对象，通道号必须在编译期确定。",
+          "recovery": "将通道号改为 1 或 2 后重新编译。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_vl53l0x_begin",
+      "kind": "statement",
+      "includes": {
+        "CKVl53l0x.h": "#include <CKVl53l0x.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VL53L0X_CHANNEL: use channel 1..2\");\nCKVl53l0x::begin<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_vl53l0x_sample",
+      "kind": "statement",
+      "includes": {
+        "CKVl53l0x.h": "#include <CKVl53l0x.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_VL53L0X_CHANNEL: use channel 1..2\");\nCKVl53l0x::sample<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_vl53l0x_ready",
+      "kind": "expression",
+      "includes": {
+        "CKVl53l0x.h": "#include <CKVl53l0x.h>"
+      },
+      "template": "CKVl53l0x::ready<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_vl53l0x_distance",
+      "kind": "expression",
+      "includes": {
+        "CKVl53l0x.h": "#include <CKVl53l0x.h>"
+      },
+      "template": "CKVl53l0x::distanceMm<({{value:CHANNEL}})>()"
+    }
+  ]
+}

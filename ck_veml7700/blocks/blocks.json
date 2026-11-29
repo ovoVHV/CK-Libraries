@@ -1,0 +1,52 @@
+[
+  {
+    "type": "ck_veml7700_begin",
+    "message0": "初始化 VEML7700 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D1932E",
+    "tooltip": "7 位 I²C 地址整数常量，默认 16。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_veml7700_sample",
+    "message0": "VEML7700 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D1932E",
+    "tooltip": "读取照度与白光通道。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_veml7700_ready",
+    "message0": "VEML7700 就绪？",
+    "output": "Boolean",
+    "colour": "#D1932E",
+    "tooltip": "读数有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_veml7700_lux",
+    "message0": "VEML7700 光照度 (lx)",
+    "output": "Number",
+    "colour": "#D1932E",
+    "tooltip": "读取环境照度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_veml7700_white",
+    "message0": "VEML7700 白光数值",
+    "output": "Number",
+    "colour": "#D1932E",
+    "tooltip": "读取白光强度。",
+    "helpUrl": ""
+  }
+]

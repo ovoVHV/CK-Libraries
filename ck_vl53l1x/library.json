@@ -1,0 +1,17 @@
+{
+  "id": "ck_vl53l1x",
+  "name": "VL53L1X 激光测距",
+  "description": "基于 Pololu VL53L1X 官方库读取 4m 长距激光飞行时间测距。",
+  "version": "1.0.0",
+  "author": "CK Library Batch",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKVl53l1x.h"
+  ],
+  "sentence": "基于 Pololu VL53L1X 官方库读取 4m 长距激光飞行时间测距。",
+  "category": "Sensors"
+}

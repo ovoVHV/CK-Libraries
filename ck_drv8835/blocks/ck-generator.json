@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_drv8835_begin",
+      "kind": "statement",
+      "includes": {
+        "CKDrv8835.h": "#include <CKDrv8835.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DRV8835_CHANNEL: use channel 1..2\");\nCKDrv8835::begin<({{value:CHANNEL}})>({{value:M1D}}, {{value:M1P}}, {{value:M2D}}, {{value:M2P}});\n"
+    },
+    {
+      "type": "ck_drv8835_speeds",
+      "kind": "statement",
+      "includes": {
+        "CKDrv8835.h": "#include <CKDrv8835.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DRV8835_CHANNEL: use channel 1..2\");\nCKDrv8835::setSpeeds<({{value:CHANNEL}})>({{value:S1}}, {{value:S2}});\n"
+    },
+    {
+      "type": "ck_drv8835_stop",
+      "kind": "statement",
+      "includes": {
+        "CKDrv8835.h": "#include <CKDrv8835.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_DRV8835_CHANNEL: use channel 1..2\");\nCKDrv8835::stopAll<({{value:CHANNEL}})>();\n"
+    }
+  ]
+}

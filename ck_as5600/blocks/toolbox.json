@@ -1,0 +1,41 @@
+{
+  "kind": "category",
+  "name": "AS5600 磁编码角度",
+  "colour": "#46648C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_as5600_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 54
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_as5600_sample"
+    },
+    {
+      "kind": "block",
+      "type": "ck_as5600_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_as5600_angle"
+    },
+    {
+      "kind": "block",
+      "type": "ck_as5600_rpm"
+    },
+    {
+      "kind": "block",
+      "type": "ck_as5600_magnet"
+    }
+  ]
+}

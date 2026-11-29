@@ -1,0 +1,65 @@
+[
+  {
+    "type": "ck_sgp40_begin",
+    "message0": "初始化 SGP40 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#527380",
+    "tooltip": "7 位 I²C 地址整数常量，默认 89。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sgp40_sample",
+    "message0": "SGP40 测量 温度 %1 ℃ 湿度 %2 %",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "TEMP",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "HUM",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#527380",
+    "tooltip": "带温湿度补偿测量 VOC 指数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sgp40_ready",
+    "message0": "SGP40 就绪？",
+    "output": "Boolean",
+    "colour": "#527380",
+    "tooltip": "测量有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sgp40_voc",
+    "message0": "SGP40 VOC 指数",
+    "output": "Number",
+    "colour": "#527380",
+    "tooltip": "读取 0~500 范围 VOC 指数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sgp40_raw",
+    "message0": "SGP40 原始信号",
+    "output": "Number",
+    "colour": "#527380",
+    "tooltip": "读取 MOX 原始 ADC 计数。",
+    "helpUrl": ""
+  }
+]

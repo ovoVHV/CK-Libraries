@@ -1,0 +1,44 @@
+[
+  {
+    "type": "ck_bh1750_begin",
+    "message0": "初始化 BH1750 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D49A2A",
+    "tooltip": "7 位 I²C 地址整数常量，默认 35。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bh1750_sample",
+    "message0": "BH1750 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#D49A2A",
+    "tooltip": "读取最新光照强度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bh1750_ready",
+    "message0": "BH1750 就绪？",
+    "output": "Boolean",
+    "colour": "#D49A2A",
+    "tooltip": "光照读数有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_bh1750_lux",
+    "message0": "BH1750 光照度 (lx)",
+    "output": "Number",
+    "colour": "#D49A2A",
+    "tooltip": "读取环境照度（勒克斯）。",
+    "helpUrl": ""
+  }
+]

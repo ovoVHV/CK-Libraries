@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_sgp30_begin",
+      "kind": "statement",
+      "includes": {
+        "CKSgp30.h": "#include <CKSgp30.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) == 88, \"CK_SGP30_ADDRESS: invalid I2C address\");\nCKSgp30::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_sgp30_sample",
+      "kind": "statement",
+      "includes": {
+        "CKSgp30.h": "#include <CKSgp30.h>"
+      },
+      "template": "CKSgp30::sample();\n"
+    },
+    {
+      "type": "ck_sgp30_ready",
+      "kind": "expression",
+      "includes": {
+        "CKSgp30.h": "#include <CKSgp30.h>"
+      },
+      "template": "CKSgp30::ready()"
+    },
+    {
+      "type": "ck_sgp30_eco2",
+      "kind": "expression",
+      "includes": {
+        "CKSgp30.h": "#include <CKSgp30.h>"
+      },
+      "template": "CKSgp30::eco2()"
+    },
+    {
+      "type": "ck_sgp30_tvoc",
+      "kind": "expression",
+      "includes": {
+        "CKSgp30.h": "#include <CKSgp30.h>"
+      },
+      "template": "CKSgp30::tvoc()"
+    }
+  ]
+}

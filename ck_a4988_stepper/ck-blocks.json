@@ -1,0 +1,471 @@
+{
+  "schema_version": 2,
+  "id": "ck_a4988_stepper",
+  "display_name": "A4988 / DRV8825 步进",
+  "description": "基于 laurb9/StepperDriver 官方库驱动 A4988/DRV8825 步进模块，支持角度和细分旋转。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_a4988_stepper_begin",
+      "display_name": "初始化 A4988 细分 %1 整步/圈 %2 DIR %3 STEP %4 转速(RPM) %5",
+      "description": "配置 A4988 参数并初始化。",
+      "category": "A4988 / DRV8825 步进",
+      "kind": "statement",
+      "keywords": [
+        "A4988 / DRV8825 步进",
+        "ck_a4988_stepper",
+        "A4988",
+        "DRV8825",
+        "微步步进",
+        "StepperDriver"
+      ],
+      "semantics": {
+        "purpose": "配置 A4988 参数并初始化。",
+        "behavior": "配置 A4988 参数并初始化。",
+        "concepts": [
+          "A4988 / DRV8825 步进"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "MICROSTEP",
+          "kind": "value",
+          "description": "微步细分 1/2/4/8/16。",
+          "check": "Number",
+          "required": true,
+          "default": 16
+        },
+        {
+          "name": "SPR",
+          "kind": "value",
+          "description": "整步每圈步数，常见 200。",
+          "check": "Number",
+          "required": true,
+          "default": 200
+        },
+        {
+          "name": "DIR",
+          "kind": "value",
+          "description": "DIR 方向引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 2
+        },
+        {
+          "name": "STEP",
+          "kind": "value",
+          "description": "STEP 脉冲引脚。",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        },
+        {
+          "name": "RPM",
+          "kind": "value",
+          "description": "目标转速 RPM。",
+          "check": "Number",
+          "required": true,
+          "default": 60
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKA4988Stepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKA4988Stepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKA4988Stepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "StepperDriver",
+          "version": "1.5.1",
+          "headers": [
+            "A4988.h",
+            "BasicStepperDriver.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/StepperDriver-1.5.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "dir",
+            "description": "A4988 DIR",
+            "source": {
+              "kind": "input",
+              "name": "DIR"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "step",
+            "description": "A4988 STEP",
+            "source": {
+              "kind": "input",
+              "name": "STEP"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "dir",
+              "resource": {
+                "kind": "input",
+                "name": "DIR",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "step",
+              "resource": {
+                "kind": "input",
+                "name": "STEP",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "独占 DIR 与 STEP 两个数字输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKA4988Stepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "配置 A4988 参数并初始化。",
+            "template": "static_assert(({{value:MICROSTEP}}) == 1 || ({{value:MICROSTEP}}) == 2 || ({{value:MICROSTEP}}) == 4 || ({{value:MICROSTEP}}) == 8 || ({{value:MICROSTEP}}) == 16, \"CK_A4988_MICROSTEP: use 1,2,4,8 or 16\");\nCKA4988Stepper::begin({{value:MICROSTEP}}, {{value:SPR}}, {{value:DIR}}, {{value:STEP}}, {{value:RPM}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须先给电机电源端接 8~35V 电源；微步参数仅用于速度折算，硬件 MS 引脚需同步跳线。",
+          "message": "须先给电机电源端接 8~35V 电源；微步参数仅用于速度折算，硬件 MS 引脚需同步跳线。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 laurb9/StepperDriver 官方库驱动 A4988/DRV8825 步进模块，支持角度和细分旋转。",
+          "expected_behavior": "步进电机循环正反转 360°。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_A4988_MICROSTEP",
+          "severity": "error",
+          "message": "A4988 微步细分数须为 1、2、4、8 或 16。",
+          "cause": "A4988 芯片硬件 MS1/MS2/MS3 仅支持 1/2/4/8/16 五档细分。",
+          "recovery": "将细分数改回 1、2、4、8 或 16。"
+        }
+      ]
+    },
+    {
+      "type": "ck_a4988_stepper_rotate",
+      "display_name": "A4988 旋转角度 (°) %1",
+      "description": "按细分与转速旋转指定角度。",
+      "category": "A4988 / DRV8825 步进",
+      "kind": "statement",
+      "keywords": [
+        "A4988 / DRV8825 步进",
+        "ck_a4988_stepper",
+        "A4988",
+        "DRV8825",
+        "微步步进",
+        "StepperDriver"
+      ],
+      "semantics": {
+        "purpose": "按细分与转速旋转指定角度。",
+        "behavior": "按细分与转速旋转指定角度。",
+        "concepts": [
+          "A4988 / DRV8825 步进"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "DEG",
+          "kind": "value",
+          "description": "相对转动角度（支持正负）。",
+          "check": "Number",
+          "required": true,
+          "default": 360
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKA4988Stepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKA4988Stepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKA4988Stepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "StepperDriver",
+          "version": "1.5.1",
+          "headers": [
+            "A4988.h",
+            "BasicStepperDriver.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/StepperDriver-1.5.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "独占 DIR 与 STEP 两个数字输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKA4988Stepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "按细分与转速旋转指定角度。",
+            "template": "CKA4988Stepper::rotateDeg({{value:DEG}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须先给电机电源端接 8~35V 电源；微步参数仅用于速度折算，硬件 MS 引脚需同步跳线。",
+          "message": "须先给电机电源端接 8~35V 电源；微步参数仅用于速度折算，硬件 MS 引脚需同步跳线。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 laurb9/StepperDriver 官方库驱动 A4988/DRV8825 步进模块，支持角度和细分旋转。",
+          "expected_behavior": "步进电机循环正反转 360°。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_a4988_stepper_move",
+      "display_name": "A4988 移动微步数 %1",
+      "description": "直接运行指定微步数。",
+      "category": "A4988 / DRV8825 步进",
+      "kind": "statement",
+      "keywords": [
+        "A4988 / DRV8825 步进",
+        "ck_a4988_stepper",
+        "A4988",
+        "DRV8825",
+        "微步步进",
+        "StepperDriver"
+      ],
+      "semantics": {
+        "purpose": "直接运行指定微步数。",
+        "behavior": "直接运行指定微步数。",
+        "concepts": [
+          "A4988 / DRV8825 步进"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "STEPS",
+          "kind": "value",
+          "description": "微步脉冲数。",
+          "check": "Number",
+          "required": true,
+          "default": 3200
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKA4988Stepper",
+          "version": "1.0.0",
+          "headers": [
+            "CKA4988Stepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/CKA4988Stepper/，负责对象管理与安全参数封装。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "StepperDriver",
+          "version": "1.5.1",
+          "headers": [
+            "A4988.h",
+            "BasicStepperDriver.h"
+          ],
+          "license": "MIT",
+          "reason": "完整原版上游源码内置于 libraries/StepperDriver-1.5.1/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "独占 DIR 与 STEP 两个数字输出引脚。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入随包内置的头文件",
+            "template": "#include <CKA4988Stepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "直接运行指定微步数。",
+            "template": "CKA4988Stepper::moveSteps({{value:STEPS}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "须先给电机电源端接 8~35V 电源；微步参数仅用于速度折算，硬件 MS 引脚需同步跳线。",
+          "message": "须先给电机电源端接 8~35V 电源；微步参数仅用于速度折算，硬件 MS 引脚需同步跳线。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "随包示例",
+          "description": "基于 laurb9/StepperDriver 官方库驱动 A4988/DRV8825 步进模块，支持角度和细分旋转。",
+          "expected_behavior": "步进电机循环正反转 360°。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

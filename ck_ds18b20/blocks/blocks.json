@@ -1,0 +1,89 @@
+[
+  {
+    "type": "ck_ds18b20_begin",
+    "message0": "初始化 DS18B20 通道 %1 引脚 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "PIN",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#296E85",
+    "tooltip": "初始化指定单总线引脚上的 DS18B20。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ds18b20_sample",
+    "message0": "DS18B20 更新采样 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#296E85",
+    "tooltip": "发起温度转换并读取第 0 号探头温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ds18b20_ready",
+    "message0": "DS18B20 就绪？ 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#296E85",
+    "tooltip": "读数有效且在量程内返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ds18b20_temperature",
+    "message0": "DS18B20 温度（℃） 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#296E85",
+    "tooltip": "读取摄氏温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_ds18b20_count",
+    "message0": "DS18B20 总线探头数 通道 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#296E85",
+    "tooltip": "读取总线上识别到的传感器数量。",
+    "helpUrl": ""
+  }
+]

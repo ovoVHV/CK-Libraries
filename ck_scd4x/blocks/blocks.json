@@ -1,0 +1,60 @@
+[
+  {
+    "type": "ck_scd4x_begin",
+    "message0": "初始化 SCD4x 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#41767E",
+    "tooltip": "7 位 I²C 地址整数常量，默认 98。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_scd4x_sample",
+    "message0": "SCD4x 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#41767E",
+    "tooltip": "轮询就绪状态并读取最新 CO2 与温湿度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_scd4x_ready",
+    "message0": "SCD4x 就绪？",
+    "output": "Boolean",
+    "colour": "#41767E",
+    "tooltip": "收到有效周期测量结果后返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_scd4x_co2",
+    "message0": "SCD4x CO2 (ppm)",
+    "output": "Number",
+    "colour": "#41767E",
+    "tooltip": "读取 CO2 浓度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_scd4x_temperature",
+    "message0": "SCD4x 温度（℃）",
+    "output": "Number",
+    "colour": "#41767E",
+    "tooltip": "读取温度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_scd4x_humidity",
+    "message0": "SCD4x 湿度（%RH）",
+    "output": "Number",
+    "colour": "#41767E",
+    "tooltip": "读取湿度。",
+    "helpUrl": ""
+  }
+]

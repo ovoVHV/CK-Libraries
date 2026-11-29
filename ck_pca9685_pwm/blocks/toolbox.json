@@ -1,0 +1,73 @@
+{
+  "kind": "category",
+  "name": "PCA9685 16路PWM/舵机板",
+  "colour": "#805A94",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_pca9685_pwm_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 64
+            }
+          }
+        },
+        "FREQ": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 50
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_pca9685_pwm_servo",
+      "inputs": {
+        "CH": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "ANG": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_pca9685_pwm_duty",
+      "inputs": {
+        "CH": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "DUTY": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 2048
+            }
+          }
+        }
+      }
+    }
+  ]
+}

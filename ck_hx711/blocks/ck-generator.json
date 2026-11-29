@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_hx711_begin",
+      "kind": "statement",
+      "includes": {
+        "CKHx711.h": "#include <CKHx711.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_HX711_CHANNEL: use channel 1..2\");\nCKHx711::begin<({{value:CHANNEL}})>({{value:DOUT}}, {{value:SCK}}, {{value:SCALE}});\n"
+    },
+    {
+      "type": "ck_hx711_tare",
+      "kind": "statement",
+      "includes": {
+        "CKHx711.h": "#include <CKHx711.h>"
+      },
+      "template": "static_assert(({{value:CHANNEL}}) == 1 || ({{value:CHANNEL}}) == 2, \"CK_HX711_CHANNEL: use channel 1..2\");\nCKHx711::tare<({{value:CHANNEL}})>();\n"
+    },
+    {
+      "type": "ck_hx711_ready",
+      "kind": "expression",
+      "includes": {
+        "CKHx711.h": "#include <CKHx711.h>"
+      },
+      "template": "CKHx711::ready<({{value:CHANNEL}})>()"
+    },
+    {
+      "type": "ck_hx711_weight",
+      "kind": "expression",
+      "includes": {
+        "CKHx711.h": "#include <CKHx711.h>"
+      },
+      "template": "CKHx711::weight<({{value:CHANNEL}})>()"
+    }
+  ]
+}

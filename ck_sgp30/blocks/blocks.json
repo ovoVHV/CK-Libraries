@@ -1,0 +1,52 @@
+[
+  {
+    "type": "ck_sgp30_begin",
+    "message0": "初始化 SGP30 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4F6D7A",
+    "tooltip": "7 位 I²C 地址整数常量，默认 88。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sgp30_sample",
+    "message0": "SGP30 更新采样",
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#4F6D7A",
+    "tooltip": "触发一次 IAQ 测量（建议约每秒 1 次）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sgp30_ready",
+    "message0": "SGP30 就绪？",
+    "output": "Boolean",
+    "colour": "#4F6D7A",
+    "tooltip": "读数有效时返回真。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sgp30_eco2",
+    "message0": "SGP30 eCO2 (ppm)",
+    "output": "Number",
+    "colour": "#4F6D7A",
+    "tooltip": "读取等效 CO2 浓度。",
+    "helpUrl": ""
+  },
+  {
+    "type": "ck_sgp30_tvoc",
+    "message0": "SGP30 TVOC (ppb)",
+    "output": "Number",
+    "colour": "#4F6D7A",
+    "tooltip": "读取 TVOC 浓度。",
+    "helpUrl": ""
+  }
+]
