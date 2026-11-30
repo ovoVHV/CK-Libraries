@@ -16,5 +16,8 @@
   "license": "Apache-2.0",
   "includes": [
     "EmakefunPdmMicAdapter.h"
-  ]
+  ],
+  "vendor_category": "智能模块",
+  "vendor_category_en": "Smart Modules",
+  "vendor_category_order": 5
 }

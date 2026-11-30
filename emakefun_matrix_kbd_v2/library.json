@@ -17,5 +17,8 @@
   "license": "Apache-2.0",
   "includes": [
     "EmakefunMatrixKbdV2Adapter.h"
-  ]
+  ],
+  "vendor_category": "基础输入模块",
+  "vendor_category_en": "Basic Input",
+  "vendor_category_order": 1
 }

@@ -17,5 +17,8 @@
   "license": "Apache-2.0",
   "includes": [
     "EmakefunPm25Adapter.h"
-  ]
+  ],
+  "vendor_category": "传感器",
+  "vendor_category_en": "Sensors",
+  "vendor_category_order": 2
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T09:59:07Z",
+  "generated_at": "2026-11-30T13:10:43Z",
   "count": 117,
   "libraries": [
     {
@@ -909,6 +909,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "基础输入模块",
+      "vendor_category_en": "Basic Input",
+      "vendor_category_order": 1,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -924,6 +927,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "基础输入模块",
+      "vendor_category_en": "Basic Input",
+      "vendor_category_order": 1,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -939,6 +945,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -954,6 +963,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.jpg",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -969,6 +981,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -984,6 +999,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -999,6 +1017,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1014,6 +1035,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1029,6 +1053,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "显示器",
+      "vendor_category_en": "Displays",
+      "vendor_category_order": 4,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1044,6 +1071,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "显示器",
+      "vendor_category_en": "Displays",
+      "vendor_category_order": 4,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1059,6 +1089,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "执行器",
+      "vendor_category_en": "Actuators",
+      "vendor_category_order": 3,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1074,6 +1107,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1089,6 +1125,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1104,6 +1143,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "执行器",
+      "vendor_category_en": "Actuators",
+      "vendor_category_order": 3,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1119,6 +1161,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1133,6 +1178,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "执行器",
+      "vendor_category_en": "Actuators",
+      "vendor_category_order": 3,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1147,6 +1195,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "执行器",
+      "vendor_category_en": "Actuators",
+      "vendor_category_order": 3,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1162,6 +1213,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1177,6 +1231,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "传感器",
+      "vendor_category_en": "Sensors",
+      "vendor_category_order": 2,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1192,6 +1249,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "传感器",
+      "vendor_category_en": "Sensors",
+      "vendor_category_order": 2,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1207,6 +1267,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1222,6 +1285,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1237,6 +1303,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1251,6 +1320,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1265,6 +1337,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1280,6 +1355,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "基础输入模块",
+      "vendor_category_en": "Basic Input",
+      "vendor_category_order": 1,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1295,6 +1373,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "基础输入模块",
+      "vendor_category_en": "Basic Input",
+      "vendor_category_order": 1,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1310,6 +1391,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "执行器",
+      "vendor_category_en": "Actuators",
+      "vendor_category_order": 3,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1325,6 +1409,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "执行器",
+      "vendor_category_en": "Actuators",
+      "vendor_category_order": 3,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1340,6 +1427,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1355,6 +1445,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1370,6 +1463,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1385,6 +1481,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1400,6 +1499,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "传感器",
+      "vendor_category_en": "Sensors",
+      "vendor_category_order": 2,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1414,6 +1516,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1429,6 +1534,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "执行器",
+      "vendor_category_en": "Actuators",
+      "vendor_category_order": 3,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1444,6 +1552,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "显示器",
+      "vendor_category_en": "Displays",
+      "vendor_category_order": 4,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1459,6 +1570,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "基础输入模块",
+      "vendor_category_en": "Basic Input",
+      "vendor_category_order": 1,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1474,6 +1588,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "传感器",
+      "vendor_category_en": "Sensors",
+      "vendor_category_order": 2,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1489,6 +1606,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "传感器",
+      "vendor_category_en": "Sensors",
+      "vendor_category_order": 2,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1504,6 +1624,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1519,6 +1642,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1534,6 +1660,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1549,6 +1678,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "传感器",
+      "vendor_category_en": "Sensors",
+      "vendor_category_order": 2,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1564,6 +1696,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.jpg",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1579,6 +1714,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1594,6 +1732,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },
@@ -1609,6 +1750,9 @@
         "esp32"
       ],
       "vendor": "Emakefun",
+      "vendor_category": "智能模块",
+      "vendor_category_en": "Smart Modules",
+      "vendor_category_order": 5,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     }

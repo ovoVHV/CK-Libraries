@@ -16,5 +16,8 @@
   "license": "Apache-2.0",
   "includes": [
     "EmakefunEsp32EncoderAdapter.h"
-  ]
+  ],
+  "vendor_category": "执行器",
+  "vendor_category_en": "Actuators",
+  "vendor_category_order": 3
 }
