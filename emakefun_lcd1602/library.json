@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_lcd1602",
+  "name": "Emakefun I²C LCD1602 字符屏",
+  "version": "1.0.0",
+  "description": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+  "sentence": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Display",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/displayers/lcd1602/lcd1602_zh-cn",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmLcd1602.h"
+  ],
+  "vendor_category": "显示器",
+  "vendor_category_en": "Displays",
+  "vendor_category_order": 4
+}

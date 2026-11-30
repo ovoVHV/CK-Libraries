@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_ir_transceiver",
+  "name": "Emakefun 红外遥控收发",
+  "version": "1.0.0",
+  "description": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+  "sentence": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Sensors",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/actuators/infrared_emitter/infrared_emitter_zh-cn",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmIrTransceiver.h"
+  ],
+  "vendor_category": "传感器",
+  "vendor_category_en": "Sensors",
+  "vendor_category_order": 2
+}

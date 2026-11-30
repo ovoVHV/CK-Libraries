@@ -13,7 +13,7 @@ const {arduinoGenerator:G,setArduinoGeneratorTarget,stripBlockMarkers}=load('com
 const api=load('services/declarative_block_runtime.ts');
 const hw=load('services/resource_contract.ts');
 const assert=require('node:assert/strict');const read=f=>JSON.parse(fs.readFileSync(f,'utf8').replace(/^\uFEFF/,''));
-for(const id of read(path.join(__dirname,'modules.json'))){
+for(const id of read(path.join(__dirname,process.argv[3] || 'modules.json'))){
   const p=path.join(__dirname,'../..',id),file=n=>path.join(p,n);
   const spec=read(file('ck-blocks.json')), d=api.parseDeclarativeBlockDocument(fs.readFileSync(file('blocks/blocks.json'),'utf8'));
   const rules=api.parseDeclarativeGeneratorDocument(fs.readFileSync(file('blocks/ck-generator.json'),'utf8')).rules;
@@ -35,6 +35,14 @@ for(const id of read(path.join(__dirname,'modules.json'))){
     }finally{w.dispose()}
   }
   const demo=generate(state);fs.writeFileSync(path.join(dest,'demo.ino'),demo);
+  if(fs.existsSync(file('examples/invalid-pins.ck'))){
+    const invalid=JSON.parse(read(file('examples/invalid-pins.ck')).xml);
+    const error=spec.blocks.flatMap(b=>b.errors || []).find(e=>e.code.endsWith('_PINS'));
+    assert.ok(error && error.recovery);
+    const markerCode=generate(invalid);
+    assert.ok(markerCode.includes(error.code));
+    fs.writeFileSync(path.join(dest,'invalid.ino'),markerCode);
+  }
   const all=tb.map(t=>{
     const b=structuredClone(t);delete b.kind;
     return d.find(x=>x.type===b.type).output?{type:'serial_print',inputs:{MSG:{block:b}},fields:{NEWLINE:'TRUE'}}:b;

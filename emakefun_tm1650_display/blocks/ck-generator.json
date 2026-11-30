@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_tm1650_display_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1650Display.h": "#include <CkEmTm1650Display.h>"
+      },
+      "template": "CkEmTm1650Display::begin();\n"
+    },
+    {
+      "type": "emakefun_tm1650_display_number",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1650Display.h": "#include <CkEmTm1650Display.h>"
+      },
+      "template": "CkEmTm1650Display::number({{value:N}});\n"
+    },
+    {
+      "type": "emakefun_tm1650_display_dot",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1650Display.h": "#include <CkEmTm1650Display.h>"
+      },
+      "template": "CkEmTm1650Display::dot({{value:POS}}, {{value:ON}});\n"
+    },
+    {
+      "type": "emakefun_tm1650_display_light",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1650Display.h": "#include <CkEmTm1650Display.h>"
+      },
+      "template": "CkEmTm1650Display::light({{value:N}});\n"
+    },
+    {
+      "type": "emakefun_tm1650_display_clear",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1650Display.h": "#include <CkEmTm1650Display.h>"
+      },
+      "template": "CkEmTm1650Display::clear();\n"
+    }
+  ]
+}

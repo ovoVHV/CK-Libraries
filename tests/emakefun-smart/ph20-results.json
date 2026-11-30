@@ -1,0 +1,500 @@
+{
+  "scope": "14 new packages and the existing VL53L1X FOV update. Each board/package build links the CK-generated example and all-block probe in separate translation units. No serial upload or physical module validation.",
+  "desktop": "CK LAB 1.0.73; isolated local import on Uno; 16 passed without warnings",
+  "cores": {
+    "uno": "arduino:avr@1.8.6",
+    "s3": "esp32:esp32@3.3.6",
+    "c3": "esp32:esp32@3.3.6"
+  },
+  "legacyDisplayImport": "passed",
+  "packages": [
+    {
+      "id": "emakefun_aq01",
+      "blocks": 6,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "625e565c7154e520a1c9bf2e7ed3021f8dd46b1f3764545c46ca31f6c9a33d61",
+        "all": "f5e3efed7987ed85c22ea8e350f1e5b197cb9359de9a862530da7c5dd73f54a0"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 6180,
+          "staticRamBytes": 429,
+          "cliOutputSha256": "11b98c66437cb50a12bdc2f7c95642f44e1043f48eadb1c7b4365c9cb8c4c776"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 313203,
+          "staticRamBytes": 21664,
+          "cliOutputSha256": "f445d9f59c567a2168230ed59ffda3fadf49aaaefae9d1144f37ff6953e78746"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 302910,
+          "staticRamBytes": 12652,
+          "cliOutputSha256": "f7892f7b561d6bdd5e8c20383b99684aab6c9ca0cb61c624501bd1a910540bd4"
+        }
+      }
+    },
+    {
+      "id": "emakefun_touch_piano",
+      "blocks": 3,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "b3ebd7c6227cfb31a21cabbed5e7b29d69de226f7e8bd2989dcff01842c3f845",
+        "all": "94cebb282e72b963d0678200bf38afa231f685c14cbfcad79fd1913d1d111828"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 5554,
+          "staticRamBytes": 359,
+          "cliOutputSha256": "0ec34bb4f886e539e7cd65e0645b3177fac8b941c2a2a02125058d8130504522"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 315159,
+          "staticRamBytes": 21016,
+          "cliOutputSha256": "fab46000674756b63e0504415d601a9f4f616b7aff12b495dc4bf86c409094de"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 300242,
+          "staticRamBytes": 13276,
+          "cliOutputSha256": "0e2e7c96a38e850825ba9a20e219bafcec01e821d0efc0e98fb9077a02d5abe6"
+        }
+      },
+      "invalidPinsUno": "CK_TOUCH_PIANO_PINS"
+    },
+    {
+      "id": "emakefun_mini_joystick",
+      "blocks": 4,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "f0a69d5691af58f660210cb4355e9bd47487097bd8eee5a7c88f986e2da5a22e",
+        "all": "29077c5905c8bbd43efcccf55ec36e88595e33c77c5a50d3848b6ca1be2892ab"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 4536,
+          "staticRamBytes": 417,
+          "cliOutputSha256": "4e6d16863fb42f12637c35c45a1a736f6f1d6d1b68c984fd9e972c648fad6953"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 314271,
+          "staticRamBytes": 21688,
+          "cliOutputSha256": "b1c9450a4f49aff246bf334f65d3c08ddbedd91ad85a995ffda4e91f06fdda67"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 302306,
+          "staticRamBytes": 12652,
+          "cliOutputSha256": "bcf040c727739f5fc0dc3c7d2939f62156ae07e9ebe948e2715f049795556adf"
+        }
+      }
+    },
+    {
+      "id": "emakefun_tm1637_clock",
+      "blocks": 5,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "34f63d8c26e11140f6cfd40c67d507d83c53f116c64a95b1b984377fe092743f",
+        "all": "a7c767d620a2417c1106cbc56345d6723dc06b994bd57b0826cdff0982a9007c"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 3570,
+          "staticRamBytes": 212,
+          "cliOutputSha256": "3a7a77d439f149a3f6fc0601d8eb74a9aa65e68cbbad8d0b9126d66c13e9392e"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 314739,
+          "staticRamBytes": 20688,
+          "cliOutputSha256": "44c9677ed92f9be5b6d521364998f1ea9f9ffcbfc72439617097b2c000b1aad6"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 299036,
+          "staticRamBytes": 12948,
+          "cliOutputSha256": "264b9f36083e80cb49db27c7034b80baecb8cf191ba8020f8868067cb6c1324a"
+        }
+      },
+      "invalidPinsUno": "CK_TM1637_CLOCK_PINS"
+    },
+    {
+      "id": "emakefun_tm1650_display",
+      "blocks": 5,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "bac1f4e46b1d9dbc3b707e40f79e01a57a6447c91f0f4e3ef269931dcb936b35",
+        "all": "a4743b91230a225bdcbb23eea269d6a853bb83a1f90c9082afaf14fec8132ff2"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 5894,
+          "staticRamBytes": 574,
+          "cliOutputSha256": "91abf1310801082f759cb1ca6506a74eeaee61ce365a0edf2d1846efb3a57317"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 313267,
+          "staticRamBytes": 21824,
+          "cliOutputSha256": "a060a00aab74b847364e891932395400242dc2d38bc6d58c4a58e55b9f2681a8"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 302466,
+          "staticRamBytes": 12812,
+          "cliOutputSha256": "7f70f836b8c9cc37f48ab98d59ff9c0f3e26525e45b25511ed2801d9046f77ee"
+        }
+      }
+    },
+    {
+      "id": "emakefun_max7219_matrix",
+      "blocks": 5,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "a4cd29c9dfa0a5c8bf2194018b233335db4ba645e74332129f6054e36377360d",
+        "all": "1efd703f36d7afa4f51c0f09fde813e8daa5957d0865ffca441c192bbe4845d4"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 3432,
+          "staticRamBytes": 198,
+          "cliOutputSha256": "7c52c066443de45b16ea5223a96bf9a5a8d68260d68720f0e9c8462f1deed658"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 314571,
+          "staticRamBytes": 20688,
+          "cliOutputSha256": "54eab73a152ced317d5e59d38c8f2b6758d28a04f03846d8d759a907f10f7350"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 299054,
+          "staticRamBytes": 12948,
+          "cliOutputSha256": "29caa76fd4348b41866b2fb0bd3a73a2e5f6a641edd94f1e012605dcbc9b017a"
+        }
+      },
+      "invalidPinsUno": "CK_MAX7219_MATRIX_PINS"
+    },
+    {
+      "id": "emakefun_lcd1602",
+      "blocks": 4,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "a8920964eecb88a09e08d3f6ab9939bc0e7e7d8ad4507546cbc72bf1c2bda0dc",
+        "all": "1fcef7cd2a2347f56490c0161cf43bffa96ef4d07edd1ef3f0e04aaa2c37fc25"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 5712,
+          "staticRamBytes": 445,
+          "cliOutputSha256": "0fab6b61f70886b48410e022388a6372048d01f3e2a5d36de1d2e53c3d552585"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 314319,
+          "staticRamBytes": 21664,
+          "cliOutputSha256": "f3f94e8dec57ef708e2285ae3a4071418653b2d86fd20113def89582360a3d5b"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 303168,
+          "staticRamBytes": 12652,
+          "cliOutputSha256": "7e8a2c8815103817381ba7568359f6132284c74e6beff2456dd070968008b4b2"
+        }
+      }
+    },
+    {
+      "id": "emakefun_swift_lcd",
+      "blocks": 4,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "95c9db71eb7395d149a7debeedd17a290ccf3f4637ca283cd55c76a7668e7eba",
+        "all": "d46be5f78536a104b3f3fc3bc7ff27e3728679c8563dc5cb8f5aa078a4040a10"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 13108,
+          "staticRamBytes": 369,
+          "cliOutputSha256": "f82aacbd86812d6a081ecae64d1ae1de212e64d0436a9e01a7ce29e4c1b1bff0"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 353931,
+          "staticRamBytes": 22208,
+          "cliOutputSha256": "1a91eac52ae476f368dc6044f86de8370eeb3e28de7f10e75a6f5f7ff80fc191"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 338834,
+          "staticRamBytes": 13756,
+          "cliOutputSha256": "ae8ab434684af8a6794e22dfa8313c52ec8cf55009a3dd4992184f1038449e77"
+        }
+      },
+      "invalidPinsUno": "CK_SWIFT_LCD_PINS"
+    },
+    {
+      "id": "emakefun_ws2812_ring",
+      "blocks": 5,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "4f396e13524ab77b49fafdaa2849019b1c6546d266c4931a35236a517b4ca8dd",
+        "all": "bdd48ba559899167fc987880fd0f4135998422572e2c75d86c740ab4120347b5"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 3984,
+          "staticRamBytes": 217,
+          "cliOutputSha256": "b877f4de60a4f4b77d79d452d8efa9860aaf351904c264fe8c655af2c6b87ba1"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 314623,
+          "staticRamBytes": 20720,
+          "cliOutputSha256": "11625bb3e0f0b2e70c7e79dc7c951c55de4113c6eb49806c67cd19db32c62443"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 299368,
+          "staticRamBytes": 12988,
+          "cliOutputSha256": "be41b493d35a25bd01bf18843ddc0b75f4afc8e1d82ed69b90f21eb7c0da01f0"
+        }
+      },
+      "invalidPinsUno": "CK_WS2812_RING_PINS"
+    },
+    {
+      "id": "emakefun_ir_transceiver",
+      "blocks": 7,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "9f50a19dd7af5899c22afeda0eb7d2222c98502f5a0ddc2ffb1798d2094e9dfa",
+        "all": "ece2462757fbdfb20920fcf099bce4f2540c153cc453f944b8bdea497a6a0b83"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 10308,
+          "staticRamBytes": 511,
+          "cliOutputSha256": "a203d8605beb62ce9d53078d92d7bedb5fc814da0edc0aff72b73af4067f88af"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 336251,
+          "staticRamBytes": 21808,
+          "cliOutputSha256": "882fcb3a5d8219c00b788e60b2c431d4f28137f5a1d2bcc1c95d1b2a3b1c5340"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 322704,
+          "staticRamBytes": 14060,
+          "cliOutputSha256": "87e6b14e2fca549ecd8ea07b9ab5a0eabafc3d8e3f482244c434a489d58001fa"
+        }
+      },
+      "invalidPinsUno": "CK_IR_TRANSCEIVER_PINS"
+    },
+    {
+      "id": "emakefun_us03",
+      "blocks": 4,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "0dcb2726cee3ceb92e6caf1c823c9b6d2c7581ddb61d32024eee68ea2dfab9d1",
+        "all": "56fb3ddfa381731816981c8ea997e85e082e49512be404fd04e5fc1f8c1e0515"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 4616,
+          "staticRamBytes": 231,
+          "cliOutputSha256": "3423c9bc1b9198f3fdc48ca60f9ae378fe40446b73e4677a8cd5d4a6b77632aa"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 315103,
+          "staticRamBytes": 20720,
+          "cliOutputSha256": "5ebffa2623a7ce7fe8f705ce01cbf6a5ea2dc7b461dfb24f4476f89731eb4780"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 300388,
+          "staticRamBytes": 12972,
+          "cliOutputSha256": "edc235c8fe800806bc1d98e8a54757098056d2aabb6cbb091db2dbe011faa06b"
+        }
+      },
+      "invalidPinsUno": "CK_US03_PINS"
+    },
+    {
+      "id": "emakefun_sa8302_stepper",
+      "blocks": 3,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "f92110ad193d60b6ab2ecdaf900277980c10069476b5606301bfecad4e3ce54f",
+        "all": "ab312828f4b90b35b1e7db9ad2a915e9feb3be34e717e5612789bf5326cb57ff"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 3732,
+          "staticRamBytes": 196,
+          "cliOutputSha256": "c07e7c9246342a4c99dcb11c82005afbf857bcdff8f55c14c17a25fa05284b37"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 314359,
+          "staticRamBytes": 20688,
+          "cliOutputSha256": "833ab04de1f80bfb91e90a657669c83054aaa20290ef8fca8e673b1b1c76c341"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 298704,
+          "staticRamBytes": 12948,
+          "cliOutputSha256": "133ad36b6f65675c8b103272c90ef5193cb86bc8529e15861c05568244f9f8a7"
+        }
+      },
+      "invalidPinsUno": "CK_SA8302_STEPPER_PINS"
+    },
+    {
+      "id": "emakefun_font_oled",
+      "blocks": 3,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "75c9a77c62fba1b22e30ba769f52c2fe94bca54a6a7cf28a3aefc2e6fb48a52c",
+        "all": "756dd0eae5c2741336fd48d0bd78bab6162ec1f2bcdf86cfe68829c832b4c70b"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 12196,
+          "staticRamBytes": 905,
+          "cliOutputSha256": "78a180fea07f24fab0436be2dcd9f7b0ce8530faa38a7aeac1086e60416a045a"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 346827,
+          "staticRamBytes": 22520,
+          "cliOutputSha256": "2f482e36cf5d1a2772cafef544f3211ef436058b49d8801a4fa186b852fb1824"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 331214,
+          "staticRamBytes": 14060,
+          "cliOutputSha256": "06009de182122f27afa66f54d80b63bc840701475050c4806b91122de41d0185"
+        }
+      }
+    },
+    {
+      "id": "ck_vl53l1x",
+      "blocks": 5,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "fe4f479250a4fde8512cdc8261ab775626c17e71548817df9cccbd8063d19f03",
+        "all": "659e433fb6a625e6ecb270d8a19cacffd2c58f50fb9279fb63be5f5cfb0e4b69"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 9972,
+          "staticRamBytes": 504,
+          "cliOutputSha256": "c618aa7f48d63397339c7894b20259e5b83213b6395394242bb96f82371d3a4b"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 316027,
+          "staticRamBytes": 21752,
+          "cliOutputSha256": "a528f472fb005e58e21cc0ea3abd221a2709ec03f90273bf8cd9a5e9d2e648b1"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 306430,
+          "staticRamBytes": 12748,
+          "cliOutputSha256": "b808d35d8365f2f5ed220d802a74900b85d67f93ca47dec095f819fedcf935a3"
+        }
+      }
+    },
+    {
+      "id": "emakefun_cq01",
+      "blocks": 4,
+      "desktopImport": "passed",
+      "generatedSha256": {
+        "demo": "1c0c0bd38d0e2a696b97d65d70efceb438db1fe01b099f40a086624c8a2d43a7",
+        "all": "74db38cb08c4f2fa21b6cbb9b3378fac7ebf5628729977e57be974074fbbe791"
+      },
+      "builds": {
+        "uno": {
+          "fqbn": "arduino:avr:uno",
+          "exit": 0,
+          "sketchBytes": 6098,
+          "staticRamBytes": 421,
+          "cliOutputSha256": "ec4f7039924d280b00cf550faa69537bdc8bbdc2d417457ebf33e9339c3de665"
+        },
+        "s3": {
+          "fqbn": "esp32:esp32:esp32s3",
+          "exit": 0,
+          "sketchBytes": 312935,
+          "staticRamBytes": 21664,
+          "cliOutputSha256": "2227e691b87f531a6d1f5c1782e202e4c1a8ad8d7f5390a246303c1704fc1cb8"
+        },
+        "c3": {
+          "fqbn": "esp32:esp32:esp32c3",
+          "exit": 0,
+          "sketchBytes": 302506,
+          "staticRamBytes": 12644,
+          "cliOutputSha256": "24b507648c8fe6f712362fcc98441c2b633e3636214d0163192fa0eda4b0c76b"
+        }
+      }
+    }
+  ]
+}

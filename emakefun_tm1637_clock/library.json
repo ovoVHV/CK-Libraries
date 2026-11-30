@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_tm1637_clock",
+  "name": "Emakefun TM1637 时钟数码管",
+  "version": "1.0.0",
+  "description": "四位 CLK/DIO 数码管，可显示整数、时分冒号，亮度 0–7。",
+  "sentence": "四位 CLK/DIO 数码管，可显示整数、时分冒号，亮度 0–7。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Display",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/displayers/tm1637/TM1637",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmTm1637Clock.h"
+  ],
+  "vendor_category": "显示器",
+  "vendor_category_en": "Displays",
+  "vendor_category_order": 4
+}

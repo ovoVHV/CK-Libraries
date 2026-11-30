@@ -1,0 +1,33 @@
+{
+  "kind": "category",
+  "name": "Emakefun Mini-Joystick I²C 手柄",
+  "colour": "#167D73",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_mini_joystick_begin"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_mini_joystick_x"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_mini_joystick_y"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_mini_joystick_event",
+      "inputs": {
+        "KEY": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

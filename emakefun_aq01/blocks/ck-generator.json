@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_aq01_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmAq01.h": "#include <CkEmAq01.h>"
+      },
+      "template": "CkEmAq01::begin();\n"
+    },
+    {
+      "type": "emakefun_aq01_sample",
+      "kind": "statement",
+      "includes": {
+        "CkEmAq01.h": "#include <CkEmAq01.h>"
+      },
+      "template": "CkEmAq01::sample();\n"
+    },
+    {
+      "type": "emakefun_aq01_valid",
+      "kind": "expression",
+      "includes": {
+        "CkEmAq01.h": "#include <CkEmAq01.h>"
+      },
+      "template": "CkEmAq01::valid()"
+    },
+    {
+      "type": "emakefun_aq01_tvoc",
+      "kind": "expression",
+      "includes": {
+        "CkEmAq01.h": "#include <CkEmAq01.h>"
+      },
+      "template": "CkEmAq01::tvoc()"
+    },
+    {
+      "type": "emakefun_aq01_hcho",
+      "kind": "expression",
+      "includes": {
+        "CkEmAq01.h": "#include <CkEmAq01.h>"
+      },
+      "template": "CkEmAq01::hcho()"
+    },
+    {
+      "type": "emakefun_aq01_co2",
+      "kind": "expression",
+      "includes": {
+        "CkEmAq01.h": "#include <CkEmAq01.h>"
+      },
+      "template": "CkEmAq01::co2()"
+    }
+  ]
+}

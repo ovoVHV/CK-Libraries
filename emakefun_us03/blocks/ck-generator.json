@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_us03_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmUs03.h": "#include <CkEmUs03.h>"
+      },
+      "template": "static_assert(({{value:SIG}} >= 0 && {{value:SIG}} < NUM_DIGITAL_PINS), \"CK_US03_PINS: invalid or duplicate pin\");\nCkEmUs03::begin({{value:SIG}});\n"
+    },
+    {
+      "type": "emakefun_us03_dual",
+      "kind": "statement",
+      "includes": {
+        "CkEmUs03.h": "#include <CkEmUs03.h>"
+      },
+      "template": "static_assert(({{value:TRIG}} >= 0 && {{value:TRIG}} < NUM_DIGITAL_PINS) && ({{value:ECHO}} >= 0 && {{value:ECHO}} < NUM_DIGITAL_PINS) && ({{value:ECHO}} != {{value:TRIG}}), \"CK_US03_PINS: invalid or duplicate pin\");\nCkEmUs03::dual({{value:TRIG}}, {{value:ECHO}});\n"
+    },
+    {
+      "type": "emakefun_us03_cm",
+      "kind": "expression",
+      "includes": {
+        "CkEmUs03.h": "#include <CkEmUs03.h>"
+      },
+      "template": "CkEmUs03::cm()"
+    },
+    {
+      "type": "emakefun_us03_compensated",
+      "kind": "expression",
+      "includes": {
+        "CkEmUs03.h": "#include <CkEmUs03.h>"
+      },
+      "template": "CkEmUs03::compensated({{value:T}}, {{value:RH}})"
+    }
+  ]
+}

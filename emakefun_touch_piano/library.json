@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_touch_piano",
+  "name": "Emakefun 八键触摸钢琴 V2",
+  "version": "1.0.0",
+  "description": "两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+  "sentence": "两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Sensors",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/base_input_module/touch_piano/touch_piano",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmTouchPiano.h"
+  ],
+  "vendor_category": "基础输入模块",
+  "vendor_category_en": "Basic Input",
+  "vendor_category_order": 1
+}

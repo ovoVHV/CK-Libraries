@@ -1,0 +1,767 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_tm1650_display",
+  "display_name": "Emakefun TM1650 四位数码管",
+  "description": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "TM1650 四位数码管"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmTm1650Display",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmTm1650Display.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "TM1650",
+      "version": "1.1.0",
+      "headers": [
+        "TM1650.h"
+      ],
+      "license": "MIT",
+      "reason": "随包驱动 libraries/TM1650/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_tm1650_display_begin",
+      "display_name": "初始化 TM1650 四位显示",
+      "description": "初始化 TM1650 四位显示。适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+      "category": "Emakefun TM1650 四位数码管",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "TM1650 四位数码管"
+      ],
+      "semantics": {
+        "purpose": "初始化 TM1650 四位显示。适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+        "behavior": "初始化 TM1650 四位显示。适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+        "concepts": [
+          "TM1650 四位数码管"
+        ],
+        "side_effects": [
+          "初始化 TM1650 四位显示。适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmTm1650Display",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmTm1650Display.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TM1650",
+          "version": "1.1.0",
+          "headers": [
+            "TM1650.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/TM1650/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "板卡默认 Wire 总线。"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-36",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 36,
+                "valueType": "integer"
+              }
+            },
+            {
+              "id": "i2c-37",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 37,
+                "valueType": "integer"
+              }
+            },
+            {
+              "id": "i2c-38",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 38,
+                "valueType": "integer"
+              }
+            },
+            {
+              "id": "i2c-39",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 39,
+                "valueType": "integer"
+              }
+            },
+            {
+              "id": "i2c-52",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 52,
+                "valueType": "integer"
+              }
+            },
+            {
+              "id": "i2c-53",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 53,
+                "valueType": "integer"
+              }
+            },
+            {
+              "id": "i2c-54",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 54,
+                "valueType": "integer"
+              }
+            },
+            {
+              "id": "i2c-55",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 55,
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmTm1650Display.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmTm1650Display.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 TM1650 四位显示。适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+            "template": "CkEmTm1650Display::begin();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 TM1650 四位显示。适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "message": "初始化 TM1650 四位显示。适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun TM1650 四位数码管 示例",
+          "description": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "expected_behavior": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_tm1650_display_number",
+      "display_name": "TM1650 显示整数 %1",
+      "description": "TM1650 显示整数 参数1。",
+      "category": "Emakefun TM1650 四位数码管",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "TM1650 四位数码管"
+      ],
+      "semantics": {
+        "purpose": "TM1650 显示整数 参数1。",
+        "behavior": "TM1650 显示整数 参数1。",
+        "concepts": [
+          "TM1650 四位数码管"
+        ],
+        "side_effects": [
+          "TM1650 显示整数 参数1。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "N",
+          "kind": "value",
+          "description": "N",
+          "check": "Number",
+          "required": true,
+          "default": 1234
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmTm1650Display",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmTm1650Display.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TM1650",
+          "version": "1.1.0",
+          "headers": [
+            "TM1650.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/TM1650/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmTm1650Display.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmTm1650Display.h>"
+          },
+          {
+            "section": "statement",
+            "description": "TM1650 显示整数 参数1。",
+            "template": "CkEmTm1650Display::number({{value:N}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "TM1650 显示整数 参数1。",
+          "message": "TM1650 显示整数 参数1。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun TM1650 四位数码管 示例",
+          "description": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "expected_behavior": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_tm1650_display_dot",
+      "display_name": "TM1650 点亮小数点 位 %1（0–3） 开关 %2",
+      "description": "TM1650 点亮小数点 位 参数1（0–3） 开关 参数2。",
+      "category": "Emakefun TM1650 四位数码管",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "TM1650 四位数码管"
+      ],
+      "semantics": {
+        "purpose": "TM1650 点亮小数点 位 参数1（0–3） 开关 参数2。",
+        "behavior": "TM1650 点亮小数点 位 参数1（0–3） 开关 参数2。",
+        "concepts": [
+          "TM1650 四位数码管"
+        ],
+        "side_effects": [
+          "TM1650 点亮小数点 位 参数1（0–3） 开关 参数2。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "POS",
+          "kind": "value",
+          "description": "POS",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "ON",
+          "kind": "value",
+          "description": "ON",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmTm1650Display",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmTm1650Display.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TM1650",
+          "version": "1.1.0",
+          "headers": [
+            "TM1650.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/TM1650/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmTm1650Display.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmTm1650Display.h>"
+          },
+          {
+            "section": "statement",
+            "description": "TM1650 点亮小数点 位 参数1（0–3） 开关 参数2。",
+            "template": "CkEmTm1650Display::dot({{value:POS}}, {{value:ON}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "TM1650 点亮小数点 位 参数1（0–3） 开关 参数2。",
+          "message": "TM1650 点亮小数点 位 参数1（0–3） 开关 参数2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun TM1650 四位数码管 示例",
+          "description": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "expected_behavior": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_tm1650_display_light",
+      "display_name": "TM1650 亮度 %1（0–7）",
+      "description": "TM1650 亮度 参数1（0–7）。",
+      "category": "Emakefun TM1650 四位数码管",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "TM1650 四位数码管"
+      ],
+      "semantics": {
+        "purpose": "TM1650 亮度 参数1（0–7）。",
+        "behavior": "TM1650 亮度 参数1（0–7）。",
+        "concepts": [
+          "TM1650 四位数码管"
+        ],
+        "side_effects": [
+          "TM1650 亮度 参数1（0–7）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "N",
+          "kind": "value",
+          "description": "N",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmTm1650Display",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmTm1650Display.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TM1650",
+          "version": "1.1.0",
+          "headers": [
+            "TM1650.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/TM1650/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmTm1650Display.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmTm1650Display.h>"
+          },
+          {
+            "section": "statement",
+            "description": "TM1650 亮度 参数1（0–7）。",
+            "template": "CkEmTm1650Display::light({{value:N}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "TM1650 亮度 参数1（0–7）。",
+          "message": "TM1650 亮度 参数1（0–7）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun TM1650 四位数码管 示例",
+          "description": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "expected_behavior": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_tm1650_display_clear",
+      "display_name": "TM1650 清屏",
+      "description": "TM1650 清屏。",
+      "category": "Emakefun TM1650 四位数码管",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "TM1650 四位数码管"
+      ],
+      "semantics": {
+        "purpose": "TM1650 清屏。",
+        "behavior": "TM1650 清屏。",
+        "concepts": [
+          "TM1650 四位数码管"
+        ],
+        "side_effects": [
+          "TM1650 清屏。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmTm1650Display",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmTm1650Display.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "TM1650",
+          "version": "1.1.0",
+          "headers": [
+            "TM1650.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/TM1650/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmTm1650Display.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmTm1650Display.h>"
+          },
+          {
+            "section": "statement",
+            "description": "TM1650 清屏。",
+            "template": "CkEmTm1650Display::clear();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "TM1650 清屏。",
+          "message": "TM1650 清屏。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun TM1650 四位数码管 示例",
+          "description": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "expected_behavior": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

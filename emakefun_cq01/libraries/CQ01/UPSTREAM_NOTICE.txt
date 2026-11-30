@@ -1,0 +1,4 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/emakefun-arduino-library/CQ01-1.0.1.zip
+Archive SHA-256: 1f3852cc3f3d3dc526baa6d2e31e54d5f0352f8486f5a2c7066552da76878223
+Third-party notices: MIT
+增加基于同一原厂寄存器的 TryReadPpm：断线或读数不完整时返回 false。

@@ -1,0 +1,5 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/olikraus/U8g2-2.36.17.zip
+Archive SHA-256: 1db79b68b436266d2b96274f915a3cc8f03964551c2d12e9beaee8f298b7584d
+Third-party notices: BSD-2-Clause and file-specific notices
+补全 Arduino 包清单字段 includes。
+完整上游 u8g2_fonts.c 按声明边界拆分为 .inc 分片并按原序包含；拼接后 SHA-256: c7ba1d206aaa0e7fb0e1c43873243390c70bd05a5264ddfb412f394727ace9dc

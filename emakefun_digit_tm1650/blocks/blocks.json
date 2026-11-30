@@ -1,7 +1,7 @@
 [
   {
     "type": "emakefun_digit_tm1650_begin",
-    "message0": "初始化四位数码管 V1 I2C地址 %1",
+    "message0": "初始化 VK16K33（兼容） I2C地址 %1",
     "args0": [
       {
         "type": "input_value",
@@ -13,7 +13,7 @@
     "previousStatement": null,
     "nextStatement": null,
     "colour": "#B45309",
-    "tooltip": "初始化 Emakefun 四位数码管 V1（默认 0x70 = 112）。",
+    "tooltip": "初始化 Emakefun VK16K33 四位数码管（旧版兼容）（默认 0x70 = 112）。",
     "helpUrl": ""
   },
   {

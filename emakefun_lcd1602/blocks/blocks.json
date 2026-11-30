@@ -1,0 +1,66 @@
+[
+  {
+    "type": "emakefun_lcd1602_begin",
+    "message0": "初始化 I²C LCD1602",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "初始化 I²C LCD1602。PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_lcd1602_write",
+    "message0": "LCD1602 列 %1 行 %2 显示 %3",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "LCD1602 列 参数1 行 参数2 显示 参数3。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "COL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ROW",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MSG",
+        "check": "String"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_lcd1602_light",
+    "message0": "LCD1602 背光开关 %1",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "LCD1602 背光开关 参数1。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ON",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_lcd1602_clear",
+    "message0": "LCD1602 清屏",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "LCD1602 清屏。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  }
+]

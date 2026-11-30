@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_sa8302_stepper_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmSa8302Stepper.h": "#include <CkEmSa8302Stepper.h>"
+      },
+      "template": "static_assert(({{value:INA}} >= 0 && {{value:INA}} < NUM_DIGITAL_PINS) && ({{value:INB}} >= 0 && {{value:INB}} < NUM_DIGITAL_PINS) && ({{value:INB}} != {{value:INA}}) && ({{value:INC}} >= 0 && {{value:INC}} < NUM_DIGITAL_PINS) && ({{value:INC}} != {{value:INA}}) && ({{value:INC}} != {{value:INB}}) && ({{value:IND}} >= 0 && {{value:IND}} < NUM_DIGITAL_PINS) && ({{value:IND}} != {{value:INA}}) && ({{value:IND}} != {{value:INB}}) && ({{value:IND}} != {{value:INC}}), \"CK_SA8302_STEPPER_PINS: invalid or duplicate pin\");\nCkEmSa8302Stepper::begin({{value:INA}}, {{value:INB}}, {{value:INC}}, {{value:IND}});\n"
+    },
+    {
+      "type": "emakefun_sa8302_stepper_speed",
+      "kind": "statement",
+      "includes": {
+        "CkEmSa8302Stepper.h": "#include <CkEmSa8302Stepper.h>"
+      },
+      "template": "CkEmSa8302Stepper::speed({{value:RPM}});\n"
+    },
+    {
+      "type": "emakefun_sa8302_stepper_step",
+      "kind": "statement",
+      "includes": {
+        "CkEmSa8302Stepper.h": "#include <CkEmSa8302Stepper.h>"
+      },
+      "template": "CkEmSa8302Stepper::step({{value:N}});\n"
+    }
+  ]
+}

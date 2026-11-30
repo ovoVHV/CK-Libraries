@@ -1,0 +1,99 @@
+[
+  {
+    "type": "emakefun_ir_transceiver_begin",
+    "message0": "初始化红外接收 引脚 %1",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "初始化红外接收 引脚。接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "RX",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_ir_transceiver_poll",
+    "message0": "红外 收到新帧？",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "红外 收到新帧？。",
+    "helpUrl": "",
+    "output": "Boolean"
+  },
+  {
+    "type": "emakefun_ir_transceiver_address",
+    "message0": "红外 最近地址",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "红外 最近地址。",
+    "helpUrl": "",
+    "output": "Number"
+  },
+  {
+    "type": "emakefun_ir_transceiver_command",
+    "message0": "红外 最近命令",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "红外 最近命令。",
+    "helpUrl": "",
+    "output": "Number"
+  },
+  {
+    "type": "emakefun_ir_transceiver_repeat",
+    "message0": "红外 最近帧是重复帧？",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "红外 最近帧是重复帧？。",
+    "helpUrl": "",
+    "output": "Boolean"
+  },
+  {
+    "type": "emakefun_ir_transceiver_sender",
+    "message0": "初始化红外发射 引脚 %1",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "初始化红外发射 引脚 参数1。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "TX",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_ir_transceiver_send",
+    "message0": "发送 NEC 地址 %1 命令 %2 重复 %3",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "发送 NEC 地址 参数1 命令 参数2 重复 参数3。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CMD",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "COUNT",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  }
+]

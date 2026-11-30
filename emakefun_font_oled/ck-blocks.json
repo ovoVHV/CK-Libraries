@@ -1,0 +1,487 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_font_oled",
+  "display_name": "Emakefun SH1106 中文字库 OLED",
+  "description": "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "SH1106 中文字库 OLED"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmFontOled",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmFontOled.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EmFontOLED",
+      "version": "1.0.0",
+      "headers": [
+        "em_oled.h"
+      ],
+      "license": "Vendor example; no separate license in archive",
+      "reason": "随包驱动 libraries/EmFontOLED/；详见 UPSTREAM_NOTICE.txt。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "U8g2",
+      "version": "2.36.17",
+      "headers": [
+        "U8g2lib.h"
+      ],
+      "license": "BSD-2-Clause and file-specific notices",
+      "reason": "随包驱动 libraries/U8g2/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_font_oled_begin",
+      "display_name": "初始化 SH1106 字库 OLED",
+      "description": "初始化 SH1106 字库 OLED。原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+      "category": "Emakefun SH1106 中文字库 OLED",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SH1106 中文字库 OLED"
+      ],
+      "semantics": {
+        "purpose": "初始化 SH1106 字库 OLED。原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+        "behavior": "初始化 SH1106 字库 OLED。原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+        "concepts": [
+          "SH1106 中文字库 OLED"
+        ],
+        "side_effects": [
+          "初始化 SH1106 字库 OLED。原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmFontOled",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmFontOled.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmFontOLED",
+          "version": "1.0.0",
+          "headers": [
+            "em_oled.h"
+          ],
+          "license": "Vendor example; no separate license in archive",
+          "reason": "随包驱动 libraries/EmFontOLED/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "U8g2",
+          "version": "2.36.17",
+          "headers": [
+            "U8g2lib.h"
+          ],
+          "license": "BSD-2-Clause and file-specific notices",
+          "reason": "随包驱动 libraries/U8g2/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "板卡默认 Wire 总线。"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-60",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 60,
+                "valueType": "integer"
+              }
+            },
+            {
+              "id": "i2c-81",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 81,
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmFontOled.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmFontOled.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 SH1106 字库 OLED。原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+            "template": "CkEmFontOled::begin();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 SH1106 字库 OLED。原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+          "message": "初始化 SH1106 字库 OLED。原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SH1106 中文字库 OLED 示例",
+          "description": "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+          "expected_behavior": "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_font_oled_write",
+      "display_name": "字库 OLED 显示整页文字 X %1 Y %2 内容 %3",
+      "description": "字库 OLED 显示整页文字 X 参数1 Y 参数2 内容 参数3。",
+      "category": "Emakefun SH1106 中文字库 OLED",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SH1106 中文字库 OLED"
+      ],
+      "semantics": {
+        "purpose": "字库 OLED 显示整页文字 X 参数1 Y 参数2 内容 参数3。",
+        "behavior": "字库 OLED 显示整页文字 X 参数1 Y 参数2 内容 参数3。",
+        "concepts": [
+          "SH1106 中文字库 OLED"
+        ],
+        "side_effects": [
+          "字库 OLED 显示整页文字 X 参数1 Y 参数2 内容 参数3。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "X",
+          "kind": "value",
+          "description": "X",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "Y",
+          "kind": "value",
+          "description": "Y",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "MSG",
+          "kind": "value",
+          "description": "MSG",
+          "check": "String",
+          "required": true,
+          "default": "你好 CK"
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmFontOled",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmFontOled.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmFontOLED",
+          "version": "1.0.0",
+          "headers": [
+            "em_oled.h"
+          ],
+          "license": "Vendor example; no separate license in archive",
+          "reason": "随包驱动 libraries/EmFontOLED/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "U8g2",
+          "version": "2.36.17",
+          "headers": [
+            "U8g2lib.h"
+          ],
+          "license": "BSD-2-Clause and file-specific notices",
+          "reason": "随包驱动 libraries/U8g2/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmFontOled.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmFontOled.h>"
+          },
+          {
+            "section": "statement",
+            "description": "字库 OLED 显示整页文字 X 参数1 Y 参数2 内容 参数3。",
+            "template": "CkEmFontOled::write({{value:X}}, {{value:Y}}, {{value:MSG}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "字库 OLED 显示整页文字 X 参数1 Y 参数2 内容 参数3。",
+          "message": "字库 OLED 显示整页文字 X 参数1 Y 参数2 内容 参数3。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SH1106 中文字库 OLED 示例",
+          "description": "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+          "expected_behavior": "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_font_oled_clear",
+      "display_name": "字库 OLED 清屏",
+      "description": "字库 OLED 清屏。",
+      "category": "Emakefun SH1106 中文字库 OLED",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SH1106 中文字库 OLED"
+      ],
+      "semantics": {
+        "purpose": "字库 OLED 清屏。",
+        "behavior": "字库 OLED 清屏。",
+        "concepts": [
+          "SH1106 中文字库 OLED"
+        ],
+        "side_effects": [
+          "字库 OLED 清屏。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmFontOled",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmFontOled.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmFontOLED",
+          "version": "1.0.0",
+          "headers": [
+            "em_oled.h"
+          ],
+          "license": "Vendor example; no separate license in archive",
+          "reason": "随包驱动 libraries/EmFontOLED/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "U8g2",
+          "version": "2.36.17",
+          "headers": [
+            "U8g2lib.h"
+          ],
+          "license": "BSD-2-Clause and file-specific notices",
+          "reason": "随包驱动 libraries/U8g2/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmFontOled.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmFontOled.h>"
+          },
+          {
+            "section": "statement",
+            "description": "字库 OLED 清屏。",
+            "template": "CkEmFontOled::clear();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "字库 OLED 清屏。",
+          "message": "字库 OLED 清屏。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SH1106 中文字库 OLED 示例",
+          "description": "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+          "expected_behavior": "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -19,6 +19,12 @@ void sample(int slot) {
   if (slot < 0 || slot >= 2 || !slots[slot].init) return;
   uint16_t d = slots[slot].dev.readSingle(); slots[slot].mm = slots[slot].dev.timeoutOccurred() ? NAN : static_cast<float>(d);
 }
+void roi(int slot, int width, int height) {
+  if (slot < 0 || slot >= 2 || !slots[slot].init ||
+      width < 4 || width > 16 || height < 4 || height > 16) return;
+  slots[slot].dev.setROISize(width, height);
+  slots[slot].mm = NAN;
+}
 bool ready(int slot) { return slot >= 0 && slot < 2 && slots[slot].init && isfinite(slots[slot].mm); }
 float distanceMm(int slot) { return (slot >= 0 && slot < 2) ? slots[slot].mm : NAN; }
 }

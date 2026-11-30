@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_swift_lcd_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmSwiftLcd.h": "#include <CkEmSwiftLcd.h>"
+      },
+      "template": "static_assert(({{value:CS}} >= 0 && {{value:CS}} < NUM_DIGITAL_PINS) && ({{value:DC}} >= 0 && {{value:DC}} < NUM_DIGITAL_PINS) && ({{value:DC}} != {{value:CS}}), \"CK_SWIFT_LCD_PINS: invalid or duplicate pin\");\nCkEmSwiftLcd::begin({{value:MODEL}}, {{value:CS}}, {{value:DC}});\n"
+    },
+    {
+      "type": "emakefun_swift_lcd_fill",
+      "kind": "statement",
+      "includes": {
+        "CkEmSwiftLcd.h": "#include <CkEmSwiftLcd.h>"
+      },
+      "template": "CkEmSwiftLcd::fill({{value:COLOR}});\n"
+    },
+    {
+      "type": "emakefun_swift_lcd_write",
+      "kind": "statement",
+      "includes": {
+        "CkEmSwiftLcd.h": "#include <CkEmSwiftLcd.h>"
+      },
+      "template": "CkEmSwiftLcd::write({{value:X}}, {{value:Y}}, {{value:MSG}});\n"
+    },
+    {
+      "type": "emakefun_swift_lcd_rotation",
+      "kind": "statement",
+      "includes": {
+        "CkEmSwiftLcd.h": "#include <CkEmSwiftLcd.h>"
+      },
+      "template": "CkEmSwiftLcd::rotation({{value:N}});\n"
+    }
+  ]
+}

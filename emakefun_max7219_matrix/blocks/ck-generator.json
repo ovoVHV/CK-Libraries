@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_max7219_matrix_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmMax7219Matrix.h": "#include <CkEmMax7219Matrix.h>"
+      },
+      "template": "static_assert(({{value:DIN}} >= 0 && {{value:DIN}} < NUM_DIGITAL_PINS) && ({{value:CS}} >= 0 && {{value:CS}} < NUM_DIGITAL_PINS) && ({{value:CS}} != {{value:DIN}}) && ({{value:CLK}} >= 0 && {{value:CLK}} < NUM_DIGITAL_PINS) && ({{value:CLK}} != {{value:DIN}}) && ({{value:CLK}} != {{value:CS}}), \"CK_MAX7219_MATRIX_PINS: invalid or duplicate pin\");\nCkEmMax7219Matrix::begin({{value:DIN}}, {{value:CS}}, {{value:CLK}}, {{value:COUNT}});\n"
+    },
+    {
+      "type": "emakefun_max7219_matrix_pixel",
+      "kind": "statement",
+      "includes": {
+        "CkEmMax7219Matrix.h": "#include <CkEmMax7219Matrix.h>"
+      },
+      "template": "CkEmMax7219Matrix::pixel({{value:X}}, {{value:Y}}, {{value:ON}});\n"
+    },
+    {
+      "type": "emakefun_max7219_matrix_column",
+      "kind": "statement",
+      "includes": {
+        "CkEmMax7219Matrix.h": "#include <CkEmMax7219Matrix.h>"
+      },
+      "template": "CkEmMax7219Matrix::column({{value:X}}, {{value:BITS}});\n"
+    },
+    {
+      "type": "emakefun_max7219_matrix_light",
+      "kind": "statement",
+      "includes": {
+        "CkEmMax7219Matrix.h": "#include <CkEmMax7219Matrix.h>"
+      },
+      "template": "CkEmMax7219Matrix::light({{value:N}});\n"
+    },
+    {
+      "type": "emakefun_max7219_matrix_clear",
+      "kind": "statement",
+      "includes": {
+        "CkEmMax7219Matrix.h": "#include <CkEmMax7219Matrix.h>"
+      },
+      "template": "CkEmMax7219Matrix::clear();\n"
+    }
+  ]
+}

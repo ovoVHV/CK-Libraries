@@ -1,0 +1,10 @@
+{
+  "board": "arduino:avr:uno",
+  "positive": "demo.ck",
+  "negative": "invalid-pins.ck",
+  "blockId": "emakefun_touch_piano-invalid-pin",
+  "input": "DIO",
+  "invalid": 7,
+  "repair": 14,
+  "errorCode": "CK_TOUCH_PIANO_PINS"
+}

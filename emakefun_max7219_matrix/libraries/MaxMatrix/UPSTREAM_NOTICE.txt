@@ -1,0 +1,4 @@
+Upstream: https://emakefun.github.io/emakefun-docsify/zh-cn/ph2.0_sensors/displayers/8x32_dot_matrix/8x32_dot_matrix.zip
+Archive SHA-256: 1546dc70a06a919c89d2dddccb0ff79803eb355918b230a2ff0106fd22fd3c60
+Third-party notices: Oscar Kin-Chung Au; see original file notices
+Original driver sources; build packaging only.

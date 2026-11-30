@@ -1,0 +1,4 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/z3t0/IRremote-4.5.0.zip
+Archive SHA-256: 0cb327efb5f109bd7ea58de93c86d91144173a4e0447a42406573e0034e103d8
+Third-party notices: MIT
+Original driver sources; build packaging only.

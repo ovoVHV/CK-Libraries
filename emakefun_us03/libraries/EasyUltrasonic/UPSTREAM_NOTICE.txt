@@ -1,0 +1,4 @@
+Upstream: https://codeload.github.com/emakefun/EasyUltrasonic/zip/refs/tags/V0.0.1
+Archive SHA-256: ab54cc70effd48648a8c66bcb5ae4b381b7cfbc14f1dd1e6c780e875314bdbc2
+Third-party notices: MIT
+Original driver sources; build packaging only.

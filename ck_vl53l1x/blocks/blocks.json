@@ -64,5 +64,32 @@
     "colour": "#347A8C",
     "tooltip": "读取目标距离（毫米）。",
     "helpUrl": ""
+  },
+  {
+    "type": "ck_vl53l1x_roi",
+    "message0": "VL53L1X 设置视场 通道 %1 宽 %2 高 %3（4–16）",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CHANNEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "WIDTH",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "HEIGHT",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#347A8C",
+    "tooltip": "在初始化后设置有效感光区域的宽和高。数值越小，视场越窄；下一次采样生效。",
+    "helpUrl": ""
   }
 ]

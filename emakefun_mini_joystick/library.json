@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_mini_joystick",
+  "name": "Emakefun Mini-Joystick I²C 手柄",
+  "version": "1.0.0",
+  "description": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+  "sentence": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Sensors",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/base_input_module/mini-joystick/mini-joystick_zh-cn",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmMiniJoystick.h"
+  ],
+  "vendor_category": "基础输入模块",
+  "vendor_category_en": "Basic Input",
+  "vendor_category_order": 1
+}

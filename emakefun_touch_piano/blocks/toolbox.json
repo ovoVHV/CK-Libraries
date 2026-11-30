@@ -1,0 +1,37 @@
+{
+  "kind": "category",
+  "name": "Emakefun 八键触摸钢琴 V2",
+  "colour": "#167D73",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_touch_piano_begin",
+      "inputs": {
+        "CLK": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 7
+            }
+          }
+        },
+        "DIO": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 14
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_touch_piano_key"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_touch_piano_raw"
+    }
+  ]
+}

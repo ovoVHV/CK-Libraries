@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_touch_piano_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmTouchPiano.h": "#include <CkEmTouchPiano.h>"
+      },
+      "template": "static_assert(({{value:CLK}} >= 0 && {{value:CLK}} < NUM_DIGITAL_PINS) && ({{value:DIO}} >= 0 && {{value:DIO}} < NUM_DIGITAL_PINS) && ({{value:DIO}} != {{value:CLK}}), \"CK_TOUCH_PIANO_PINS: invalid or duplicate pin\");\nCkEmTouchPiano::begin({{value:CLK}}, {{value:DIO}});\n"
+    },
+    {
+      "type": "emakefun_touch_piano_key",
+      "kind": "expression",
+      "includes": {
+        "CkEmTouchPiano.h": "#include <CkEmTouchPiano.h>"
+      },
+      "template": "CkEmTouchPiano::key()"
+    },
+    {
+      "type": "emakefun_touch_piano_raw",
+      "kind": "expression",
+      "includes": {
+        "CkEmTouchPiano.h": "#include <CkEmTouchPiano.h>"
+      },
+      "template": "CkEmTouchPiano::raw()"
+    }
+  ]
+}

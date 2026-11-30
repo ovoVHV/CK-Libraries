@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_mini_joystick_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmMiniJoystick.h": "#include <CkEmMiniJoystick.h>"
+      },
+      "template": "CkEmMiniJoystick::begin();\n"
+    },
+    {
+      "type": "emakefun_mini_joystick_x",
+      "kind": "expression",
+      "includes": {
+        "CkEmMiniJoystick.h": "#include <CkEmMiniJoystick.h>"
+      },
+      "template": "CkEmMiniJoystick::x()"
+    },
+    {
+      "type": "emakefun_mini_joystick_y",
+      "kind": "expression",
+      "includes": {
+        "CkEmMiniJoystick.h": "#include <CkEmMiniJoystick.h>"
+      },
+      "template": "CkEmMiniJoystick::y()"
+    },
+    {
+      "type": "emakefun_mini_joystick_event",
+      "kind": "expression",
+      "includes": {
+        "CkEmMiniJoystick.h": "#include <CkEmMiniJoystick.h>"
+      },
+      "template": "CkEmMiniJoystick::event({{value:KEY}})"
+    }
+  ]
+}

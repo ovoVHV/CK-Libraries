@@ -1,0 +1,62 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_ir_transceiver_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmIrTransceiver.h": "#include <CkEmIrTransceiver.h>"
+      },
+      "template": "static_assert(({{value:RX}} >= 0 && {{value:RX}} < NUM_DIGITAL_PINS), \"CK_IR_TRANSCEIVER_PINS: invalid or duplicate pin\");\nCkEmIrTransceiver::begin({{value:RX}});\n"
+    },
+    {
+      "type": "emakefun_ir_transceiver_poll",
+      "kind": "expression",
+      "includes": {
+        "CkEmIrTransceiver.h": "#include <CkEmIrTransceiver.h>"
+      },
+      "template": "CkEmIrTransceiver::poll()"
+    },
+    {
+      "type": "emakefun_ir_transceiver_address",
+      "kind": "expression",
+      "includes": {
+        "CkEmIrTransceiver.h": "#include <CkEmIrTransceiver.h>"
+      },
+      "template": "CkEmIrTransceiver::address()"
+    },
+    {
+      "type": "emakefun_ir_transceiver_command",
+      "kind": "expression",
+      "includes": {
+        "CkEmIrTransceiver.h": "#include <CkEmIrTransceiver.h>"
+      },
+      "template": "CkEmIrTransceiver::command()"
+    },
+    {
+      "type": "emakefun_ir_transceiver_repeat",
+      "kind": "expression",
+      "includes": {
+        "CkEmIrTransceiver.h": "#include <CkEmIrTransceiver.h>"
+      },
+      "template": "CkEmIrTransceiver::repeat()"
+    },
+    {
+      "type": "emakefun_ir_transceiver_sender",
+      "kind": "statement",
+      "includes": {
+        "CkEmIrTransceiver.h": "#include <CkEmIrTransceiver.h>"
+      },
+      "template": "static_assert(({{value:TX}} >= 0 && {{value:TX}} < NUM_DIGITAL_PINS), \"CK_IR_TRANSCEIVER_PINS: invalid or duplicate pin\");\nCkEmIrTransceiver::sender({{value:TX}});\n"
+    },
+    {
+      "type": "emakefun_ir_transceiver_send",
+      "kind": "statement",
+      "includes": {
+        "CkEmIrTransceiver.h": "#include <CkEmIrTransceiver.h>"
+      },
+      "template": "CkEmIrTransceiver::send({{value:ADDR}}, {{value:CMD}}, {{value:COUNT}});\n"
+    }
+  ]
+}

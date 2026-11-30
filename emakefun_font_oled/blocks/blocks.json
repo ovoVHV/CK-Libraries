@@ -1,0 +1,49 @@
+[
+  {
+    "type": "emakefun_font_oled_begin",
+    "message0": "初始化 SH1106 字库 OLED",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "初始化 SH1106 字库 OLED。原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_font_oled_write",
+    "message0": "字库 OLED 显示整页文字 X %1 Y %2 内容 %3",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "字库 OLED 显示整页文字 X 参数1 Y 参数2 内容 参数3。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "X",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "Y",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MSG",
+        "check": "String"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_font_oled_clear",
+    "message0": "字库 OLED 清屏",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "字库 OLED 清屏。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  }
+]

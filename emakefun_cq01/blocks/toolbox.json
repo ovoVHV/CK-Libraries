@@ -1,0 +1,23 @@
+{
+  "kind": "category",
+  "name": "Emakefun CQ01 二氧化碳",
+  "colour": "#15748B",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_cq01_begin"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_cq01_sample"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_cq01_ready"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_cq01_co2"
+    }
+  ]
+}

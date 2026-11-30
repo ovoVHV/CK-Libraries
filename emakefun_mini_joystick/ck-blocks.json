@@ -1,0 +1,529 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_mini_joystick",
+  "display_name": "Emakefun Mini-Joystick I²C 手柄",
+  "description": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "Mini-Joystick I²C 手柄"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmMiniJoystick",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmMiniJoystick.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EmJoystick",
+      "version": "1.0.0",
+      "headers": [
+        "JoystickHandle.h"
+      ],
+      "license": "Vendor source; no license in archive",
+      "reason": "随包驱动 libraries/EmJoystick/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_mini_joystick_begin",
+      "display_name": "初始化 Mini-Joystick 手柄",
+      "description": "初始化 Mini-Joystick 手柄。I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+      "category": "Emakefun Mini-Joystick I²C 手柄",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "Mini-Joystick I²C 手柄"
+      ],
+      "semantics": {
+        "purpose": "初始化 Mini-Joystick 手柄。I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+        "behavior": "初始化 Mini-Joystick 手柄。I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+        "concepts": [
+          "Mini-Joystick I²C 手柄"
+        ],
+        "side_effects": [
+          "初始化 Mini-Joystick 手柄。I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmMiniJoystick",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmMiniJoystick.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmJoystick",
+          "version": "1.0.0",
+          "headers": [
+            "JoystickHandle.h"
+          ],
+          "license": "Vendor source; no license in archive",
+          "reason": "随包驱动 libraries/EmJoystick/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "板卡默认 Wire 总线。"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-90",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 90,
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmMiniJoystick.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmMiniJoystick.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 Mini-Joystick 手柄。I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+            "template": "CkEmMiniJoystick::begin();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 Mini-Joystick 手柄。I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+          "message": "初始化 Mini-Joystick 手柄。I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun Mini-Joystick I²C 手柄 示例",
+          "description": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+          "expected_behavior": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_mini_joystick_x",
+      "display_name": "手柄 X 轴",
+      "description": "手柄 X 轴。",
+      "category": "Emakefun Mini-Joystick I²C 手柄",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "Mini-Joystick I²C 手柄"
+      ],
+      "semantics": {
+        "purpose": "手柄 X 轴。",
+        "behavior": "手柄 X 轴。",
+        "concepts": [
+          "Mini-Joystick I²C 手柄"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "手柄 X 轴。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmMiniJoystick",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmMiniJoystick.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmJoystick",
+          "version": "1.0.0",
+          "headers": [
+            "JoystickHandle.h"
+          ],
+          "license": "Vendor source; no license in archive",
+          "reason": "随包驱动 libraries/EmJoystick/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmMiniJoystick.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmMiniJoystick.h>"
+          },
+          {
+            "section": "expression",
+            "description": "手柄 X 轴。",
+            "template": "CkEmMiniJoystick::x()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "手柄 X 轴。",
+          "message": "手柄 X 轴。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun Mini-Joystick I²C 手柄 示例",
+          "description": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+          "expected_behavior": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_mini_joystick_y",
+      "display_name": "手柄 Y 轴",
+      "description": "手柄 Y 轴。",
+      "category": "Emakefun Mini-Joystick I²C 手柄",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "Mini-Joystick I²C 手柄"
+      ],
+      "semantics": {
+        "purpose": "手柄 Y 轴。",
+        "behavior": "手柄 Y 轴。",
+        "concepts": [
+          "Mini-Joystick I²C 手柄"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "手柄 Y 轴。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmMiniJoystick",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmMiniJoystick.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmJoystick",
+          "version": "1.0.0",
+          "headers": [
+            "JoystickHandle.h"
+          ],
+          "license": "Vendor source; no license in archive",
+          "reason": "随包驱动 libraries/EmJoystick/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmMiniJoystick.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmMiniJoystick.h>"
+          },
+          {
+            "section": "expression",
+            "description": "手柄 Y 轴。",
+            "template": "CkEmMiniJoystick::y()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "手柄 Y 轴。",
+          "message": "手柄 Y 轴。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun Mini-Joystick I²C 手柄 示例",
+          "description": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+          "expected_behavior": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_mini_joystick_event",
+      "display_name": "手柄按键 %1 事件（0–4 对应 A/B/C/D/OK）",
+      "description": "手柄按键 参数1 事件（0–4 对应 A/B/C/D/OK）。",
+      "category": "Emakefun Mini-Joystick I²C 手柄",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "Mini-Joystick I²C 手柄"
+      ],
+      "semantics": {
+        "purpose": "手柄按键 参数1 事件（0–4 对应 A/B/C/D/OK）。",
+        "behavior": "手柄按键 参数1 事件（0–4 对应 A/B/C/D/OK）。",
+        "concepts": [
+          "Mini-Joystick I²C 手柄"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "KEY",
+          "kind": "value",
+          "description": "KEY",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "手柄按键 参数1 事件（0–4 对应 A/B/C/D/OK）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmMiniJoystick",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmMiniJoystick.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmJoystick",
+          "version": "1.0.0",
+          "headers": [
+            "JoystickHandle.h"
+          ],
+          "license": "Vendor source; no license in archive",
+          "reason": "随包驱动 libraries/EmJoystick/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmMiniJoystick.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmMiniJoystick.h>"
+          },
+          {
+            "section": "expression",
+            "description": "手柄按键 参数1 事件（0–4 对应 A/B/C/D/OK）。",
+            "template": "CkEmMiniJoystick::event({{value:KEY}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "手柄按键 参数1 事件（0–4 对应 A/B/C/D/OK）。",
+          "message": "手柄按键 参数1 事件（0–4 对应 A/B/C/D/OK）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun Mini-Joystick I²C 手柄 示例",
+          "description": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+          "expected_behavior": "I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

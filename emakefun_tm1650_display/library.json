@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_tm1650_display",
+  "name": "Emakefun TM1650 四位数码管",
+  "version": "1.0.0",
+  "description": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+  "sentence": "适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Display",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/displayers/tm1650/TM1650",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmTm1650Display.h"
+  ],
+  "vendor_category": "显示器",
+  "vendor_category_en": "Displays",
+  "vendor_category_order": 4
+}

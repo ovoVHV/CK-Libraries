@@ -1,0 +1,4 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_GFX_Library-1.12.4.zip
+Archive SHA-256: 4709ba79b911013829a321c583a441cbc6cc06c0aac549df5679fb27e8913a41
+Third-party notices: BSD-3-Clause
+补全 Arduino 包清单字段 includes。

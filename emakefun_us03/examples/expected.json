@@ -1,0 +1,10 @@
+{
+  "board": "arduino:avr:uno",
+  "positive": "demo.ck",
+  "negative": "invalid-pins.ck",
+  "blockId": "emakefun_us03-invalid-pin",
+  "input": "SIG",
+  "invalid": -1,
+  "repair": 5,
+  "errorCode": "CK_US03_PINS"
+}

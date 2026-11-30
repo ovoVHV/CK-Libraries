@@ -1,0 +1,81 @@
+{
+  "kind": "category",
+  "name": "Emakefun 红外遥控收发",
+  "colour": "#15748B",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_ir_transceiver_begin",
+      "inputs": {
+        "RX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ir_transceiver_poll"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ir_transceiver_address"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ir_transceiver_command"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ir_transceiver_repeat"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ir_transceiver_sender",
+      "inputs": {
+        "TX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ir_transceiver_send",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "CMD": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 69
+            }
+          }
+        },
+        "COUNT": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "board": "arduino:avr:uno",
+  "positive": "demo.ck",
+  "negative": "invalid-pins.ck",
+  "blockId": "emakefun_max7219_matrix-invalid-pin",
+  "input": "CLK",
+  "invalid": 8,
+  "repair": 10,
+  "errorCode": "CK_MAX7219_MATRIX_PINS"
+}

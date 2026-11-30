@@ -1,0 +1,4 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_BusIO-1.17.4.zip
+Archive SHA-256: c7bab1b6c6eee64b50964c8e149b795719a01f1d9dfcdcef170b35daa696349b
+Third-party notices: MIT
+补全 Arduino 包清单字段 includes。

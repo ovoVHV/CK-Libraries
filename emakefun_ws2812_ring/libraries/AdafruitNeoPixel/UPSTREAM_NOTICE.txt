@@ -1,0 +1,4 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_NeoPixel-1.15.2.zip
+Archive SHA-256: 0ace1255f48d76f7fc2a40483387aa014686e3e60274bef496b0e967fe89965d
+Third-party notices: LGPL-3.0-or-later
+Original driver sources; build packaging only.

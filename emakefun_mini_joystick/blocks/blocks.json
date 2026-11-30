@@ -1,0 +1,46 @@
+[
+  {
+    "type": "emakefun_mini_joystick_begin",
+    "message0": "初始化 Mini-Joystick 手柄",
+    "inputsInline": true,
+    "colour": "#167D73",
+    "tooltip": "初始化 Mini-Joystick 手柄。I²C 地址 0x5A。读取 X/Y 轴和 A、B、C、D、OK 五键的事件；无效按键或通信失败返回 -1（轴短读为 255）。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_mini_joystick_x",
+    "message0": "手柄 X 轴",
+    "inputsInline": true,
+    "colour": "#167D73",
+    "tooltip": "手柄 X 轴。",
+    "helpUrl": "",
+    "output": "Number"
+  },
+  {
+    "type": "emakefun_mini_joystick_y",
+    "message0": "手柄 Y 轴",
+    "inputsInline": true,
+    "colour": "#167D73",
+    "tooltip": "手柄 Y 轴。",
+    "helpUrl": "",
+    "output": "Number"
+  },
+  {
+    "type": "emakefun_mini_joystick_event",
+    "message0": "手柄按键 %1 事件（0–4 对应 A/B/C/D/OK）",
+    "inputsInline": true,
+    "colour": "#167D73",
+    "tooltip": "手柄按键 参数1 事件（0–4 对应 A/B/C/D/OK）。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "KEY",
+        "check": "Number"
+      }
+    ],
+    "output": "Number"
+  }
+]

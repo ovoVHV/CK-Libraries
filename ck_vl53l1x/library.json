@@ -1,8 +1,8 @@
 {
   "id": "ck_vl53l1x",
   "name": "VL53L1X 激光测距",
-  "description": "基于 Pololu VL53L1X 官方库读取 4m 长距激光飞行时间测距。",
-  "version": "1.0.0",
+  "description": "基于 Pololu VL53L1X 驱动：长距测量（mm），可设置 4–16 SPAD 宽高调节视场。",
+  "version": "1.1.0",
   "author": "CK Library Batch",
   "architectures": [
     "avr",
@@ -12,7 +12,7 @@
   "includes": [
     "CKVl53l1x.h"
   ],
-  "sentence": "基于 Pololu VL53L1X 官方库读取 4m 长距激光飞行时间测距。",
+  "sentence": "基于 Pololu VL53L1X 驱动：长距测量（mm），可设置 4–16 SPAD 宽高调节视场。",
   "category": "Sensors",
   "icon": "assets/icon.png"
 }

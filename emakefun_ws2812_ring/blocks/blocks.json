@@ -1,0 +1,93 @@
+[
+  {
+    "type": "emakefun_ws2812_ring_begin",
+    "message0": "初始化 WS2812B 引脚 %1 灯数 %2",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "初始化 WS2812B 引脚。单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "PIN",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "COUNT",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_ws2812_ring_pixel",
+    "message0": "WS2812B 灯号 %1 红 %2 绿 %3 蓝 %4",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "WS2812B 灯号 参数1 红 参数2 绿 参数3 蓝 参数4。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "N",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "R",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "G",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "B",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_ws2812_ring_show",
+    "message0": "WS2812B 刷新灯环",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "WS2812B 刷新灯环。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_ws2812_ring_light",
+    "message0": "WS2812B 亮度 %1（0–255）",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "WS2812B 亮度 参数1（0–255）。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "N",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_ws2812_ring_clear",
+    "message0": "WS2812B 清除并刷新",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "WS2812B 清除并刷新。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  }
+]

@@ -1,0 +1,5 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/arkhipenko/TM1650-1.1.0.zip
+Archive SHA-256: 354819b9b71f5a0a697574482e73cfb38dea9947839b623a70031d4fefa11e17
+Third-party notices: MIT
+按目标架构包含 pgmspace 头文件。
+补全 Arduino 包清单字段 includes。

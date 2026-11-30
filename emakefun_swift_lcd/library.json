@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_swift_lcd",
+  "name": "Emakefun SWIFT-LCD-13 / 20 彩屏",
+  "version": "1.0.0",
+  "description": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+  "sentence": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Display",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/displayers/swift_lcd_13/swift_lcd_13",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmSwiftLcd.h"
+  ],
+  "vendor_category": "显示器",
+  "vendor_category_en": "Displays",
+  "vendor_category_order": 4
+}

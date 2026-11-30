@@ -1,0 +1,65 @@
+{
+  "kind": "category",
+  "name": "Emakefun TM1650 四位数码管",
+  "colour": "#80518C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_tm1650_display_begin"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_tm1650_display_number",
+      "inputs": {
+        "N": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1234
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_tm1650_display_dot",
+      "inputs": {
+        "POS": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "ON": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_tm1650_display_light",
+      "inputs": {
+        "N": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_tm1650_display_clear"
+    }
+  ]
+}

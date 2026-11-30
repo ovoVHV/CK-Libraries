@@ -1,0 +1,5 @@
+Upstream: https://emakefun.github.io/emakefun-docsify/zh-cn/ph2.0_sensors/displayers/oled/chinese_font_demo.zip
+Archive SHA-256: 29400cbac100fb27d36273068b70d56cdfb92efcecac58ffb681aa6daef9897f
+Third-party notices: Vendor example; no separate license in archive
+按厂商规格将示例中的 SSD1306 初始化更正为 SH1106。
+修正 UTF-8 边界、指针类型与缺失返回值，去掉读取字库时的串口空行。

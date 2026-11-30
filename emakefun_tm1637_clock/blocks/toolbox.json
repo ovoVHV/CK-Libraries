@@ -1,0 +1,83 @@
+{
+  "kind": "category",
+  "name": "Emakefun TM1637 时钟数码管",
+  "colour": "#80518C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_tm1637_clock_begin",
+      "inputs": {
+        "CLK": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 4
+            }
+          }
+        },
+        "DIO": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_tm1637_clock_number",
+      "inputs": {
+        "N": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1234
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_tm1637_clock_time",
+      "inputs": {
+        "H": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 12
+            }
+          }
+        },
+        "M": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 30
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_tm1637_clock_light",
+      "inputs": {
+        "N": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_tm1637_clock_clear"
+    }
+  ]
+}

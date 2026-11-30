@@ -1,0 +1,58 @@
+[
+  {
+    "type": "emakefun_aq01_begin",
+    "message0": "初始化 AQ01",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "初始化 AQ01。每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_aq01_sample",
+    "message0": "AQ01 更新三项读数",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "AQ01 更新三项读数。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_aq01_valid",
+    "message0": "AQ01 最近采样有效？",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "AQ01 最近采样有效？。",
+    "helpUrl": "",
+    "output": "Boolean"
+  },
+  {
+    "type": "emakefun_aq01_tvoc",
+    "message0": "AQ01 TVOC（mg/m³）",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "AQ01 TVOC（mg/m³）。",
+    "helpUrl": "",
+    "output": "Number"
+  },
+  {
+    "type": "emakefun_aq01_hcho",
+    "message0": "AQ01 估算甲醛（mg/m³）",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "AQ01 估算甲醛（mg/m³）。",
+    "helpUrl": "",
+    "output": "Number"
+  },
+  {
+    "type": "emakefun_aq01_co2",
+    "message0": "AQ01 估算 CO₂（ppm）",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "AQ01 估算 CO₂（ppm）。",
+    "helpUrl": "",
+    "output": "Number"
+  }
+]

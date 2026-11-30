@@ -1,0 +1,5 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/cyfney/EasyI2c-1.1.0.zip
+Archive SHA-256: e55ce7e1a29c3b6fbf565532e1f9237f90aff872eaf997f6b37ce91eff2fab84
+Third-party notices: MIT
+增加有界 TryRead：短读、断线返回失败；原有 API 未变。
+补全 Arduino 包清单字段 architectures。

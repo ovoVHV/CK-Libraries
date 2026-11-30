@@ -1,0 +1,42 @@
+[
+  {
+    "type": "emakefun_touch_piano_begin",
+    "message0": "初始化触摸钢琴 CLK %1 数据 %2",
+    "inputsInline": true,
+    "colour": "#167D73",
+    "tooltip": "初始化触摸钢琴 CLK。两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CLK",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DIO",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_touch_piano_key",
+    "message0": "钢琴当前单键号",
+    "inputsInline": true,
+    "colour": "#167D73",
+    "tooltip": "钢琴当前单键号。",
+    "helpUrl": "",
+    "output": "Number"
+  },
+  {
+    "type": "emakefun_touch_piano_raw",
+    "message0": "钢琴原始 16 位键码",
+    "inputsInline": true,
+    "colour": "#167D73",
+    "tooltip": "钢琴原始 16 位键码。",
+    "helpUrl": "",
+    "output": "Number"
+  }
+]

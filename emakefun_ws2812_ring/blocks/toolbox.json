@@ -1,0 +1,89 @@
+{
+  "kind": "category",
+  "name": "Emakefun WS2812B 可寻址灯环",
+  "colour": "#80518C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_ws2812_ring_begin",
+      "inputs": {
+        "PIN": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 6
+            }
+          }
+        },
+        "COUNT": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 12
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ws2812_ring_pixel",
+      "inputs": {
+        "N": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "R": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 64
+            }
+          }
+        },
+        "G": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 12
+            }
+          }
+        },
+        "B": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ws2812_ring_show"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ws2812_ring_light",
+      "inputs": {
+        "N": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 32
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ws2812_ring_clear"
+    }
+  ]
+}

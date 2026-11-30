@@ -1,8 +1,8 @@
 # CK-Libraries（CK LAB 标准积木库仓库）
 
-本仓库收录面向 **CK LAB（V1.0.61+）** 的标准 `schema v2` 硬件积木库，当前共收录 **112 个积木库**：
+本仓库收录面向 **CK LAB（V1.0.61+）** 的标准 `schema v2` 硬件积木库，当前共收录 **126 个积木库**：
 - **通用官方传感器与电机/执行器库（69 个）**：49 个常用传感器 + 20 个电机/舵机/步进/继电器驱动库，基于 Arduino Library Index 官方锁定驱动构建，经真实 CK 桌面端导入、编译、错例定位与修复全链路验收；
-- **Emakefun（易创空间）品牌库（43 个）**：按键阵列、传感器、电机驱动、显示、音频与通信模块。完整清单见 [registry.json](registry.json)。
+- **Emakefun（易创空间）品牌库（57 个）**：按键阵列、传感器、电机驱动、显示、音频与通信模块。查找模块、接线协议和对应积木请看 [PH2.0 原厂目录对照表](docs/emakefun-ph20.md)；完整包索引见 [registry.json](registry.json)。
 
 ## 在 CK LAB 中一键在线导入
 
@@ -64,7 +64,7 @@
 | `ck_tsl2591` | TSL2591 高动态光照 | AVR, ESP32 | 6 | 基于 Adafruit TSL2591 官方库读取高动态范围可见光、红外光与 Lux 照度。 |
 | `ck_veml7700` | VEML7700 环境光 | AVR, ESP32 | 5 | 基于 Adafruit VEML7700 官方库读取高精度环境照度（lx）与白光通道。 |
 | `ck_vl53l0x` | VL53L0X 激光测距 | AVR, ESP32 | 4 | 基于 Pololu VL53L0X 官方库读取 2m 量程激光飞行时间测距。 |
-| `ck_vl53l1x` | VL53L1X 激光测距 | AVR, ESP32 | 4 | 基于 Pololu VL53L1X 官方库读取 4m 长距激光飞行时间测距。 |
+| `ck_vl53l1x` | VL53L1X 激光测距 | AVR, ESP32 | 5 | 基于 Pololu VL53L1X 官方库读取 4m 长距激光飞行时间测距。 |
 | `ck_vl6180x` | VL6180X 激光测距 | AVR, ESP32 | 4 | 基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。 |
 
 ## 通用电机与执行器积木库（20 个）
@@ -126,7 +126,7 @@
 | `emakefun_encoder_board` | Emakefun 编码电机驱动板 | Device Control | AVR, ESP32 | 7 | [emakefun_encoder_motor_board](https://github.com/emakefun-arduino-library/emakefun_encoder_motor_board) |
 | `emakefun_gpio_board` | Emakefun I2C GPIO 扩展板 | Device Control | AVR, ESP32 | 7 | [emakefun_gpio_expansion_board](https://github.com/emakefun-arduino-library/emakefun_gpio_expansion_board) |
 | `emakefun_digit_vk16k33` | Emakefun VK16K33 四位数码管 | 显示与灯光模块 | AVR, ESP32 | 5 | [emakefun_digit_display_xk16k33](https://github.com/emakefun-arduino-library/emakefun_digit_display_xk16k33) |
-| `emakefun_digit_tm1650` | Emakefun 四位数码管 V1 | 显示与灯光模块 | AVR, ESP32 | 5 | [emakefun_digit_display](https://github.com/emakefun-arduino-library/emakefun_digit_display) |
+| `emakefun_digit_tm1650` | VK16K33 旧工程兼容（非 TM1650） | 显示与灯光模块 | AVR, ESP32 | 5 | [emakefun_digit_display](https://github.com/emakefun-arduino-library/emakefun_digit_display) |
 | `emakefun_esp32_servo` | Emakefun ESP32 舵机驱动 | Device Control | ESP32 | 3 | [em_esp32_servo](https://github.com/emakefun-arduino-library/em_esp32_servo) |
 | `emakefun_esp32_encoder` | Emakefun ESP32 编码电机 | Device Control | ESP32 | 6 | [em_esp32_encoder_motor](https://github.com/emakefun-arduino-library/em_esp32_encoder_motor) |
 

@@ -1,0 +1,4 @@
+Upstream: https://emakefun.github.io/emakefun-docsify/zh-cn/ph2.0_sensors/displayers/tm1637/TM1637Test.zip
+Archive SHA-256: f3ec53012684dd732295cc8544d90de09148bb6601d251d1b691fbd90a77fb03
+Third-party notices: LGPL-2.1-or-later
+Original driver sources; build packaging only.

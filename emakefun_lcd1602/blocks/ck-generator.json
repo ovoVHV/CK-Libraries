@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_lcd1602_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmLcd1602.h": "#include <CkEmLcd1602.h>"
+      },
+      "template": "CkEmLcd1602::begin();\n"
+    },
+    {
+      "type": "emakefun_lcd1602_write",
+      "kind": "statement",
+      "includes": {
+        "CkEmLcd1602.h": "#include <CkEmLcd1602.h>"
+      },
+      "template": "CkEmLcd1602::write({{value:COL}}, {{value:ROW}}, {{value:MSG}});\n"
+    },
+    {
+      "type": "emakefun_lcd1602_light",
+      "kind": "statement",
+      "includes": {
+        "CkEmLcd1602.h": "#include <CkEmLcd1602.h>"
+      },
+      "template": "CkEmLcd1602::light({{value:ON}});\n"
+    },
+    {
+      "type": "emakefun_lcd1602_clear",
+      "kind": "statement",
+      "includes": {
+        "CkEmLcd1602.h": "#include <CkEmLcd1602.h>"
+      },
+      "template": "CkEmLcd1602::clear();\n"
+    }
+  ]
+}

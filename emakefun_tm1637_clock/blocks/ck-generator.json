@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_tm1637_clock_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1637Clock.h": "#include <CkEmTm1637Clock.h>"
+      },
+      "template": "static_assert(({{value:CLK}} >= 0 && {{value:CLK}} < NUM_DIGITAL_PINS) && ({{value:DIO}} >= 0 && {{value:DIO}} < NUM_DIGITAL_PINS) && ({{value:DIO}} != {{value:CLK}}), \"CK_TM1637_CLOCK_PINS: invalid or duplicate pin\");\nCkEmTm1637Clock::begin({{value:CLK}}, {{value:DIO}});\n"
+    },
+    {
+      "type": "emakefun_tm1637_clock_number",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1637Clock.h": "#include <CkEmTm1637Clock.h>"
+      },
+      "template": "CkEmTm1637Clock::number({{value:N}});\n"
+    },
+    {
+      "type": "emakefun_tm1637_clock_time",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1637Clock.h": "#include <CkEmTm1637Clock.h>"
+      },
+      "template": "CkEmTm1637Clock::time({{value:H}}, {{value:M}});\n"
+    },
+    {
+      "type": "emakefun_tm1637_clock_light",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1637Clock.h": "#include <CkEmTm1637Clock.h>"
+      },
+      "template": "CkEmTm1637Clock::light({{value:N}});\n"
+    },
+    {
+      "type": "emakefun_tm1637_clock_clear",
+      "kind": "statement",
+      "includes": {
+        "CkEmTm1637Clock.h": "#include <CkEmTm1637Clock.h>"
+      },
+      "template": "CkEmTm1637Clock::clear();\n"
+    }
+  ]
+}

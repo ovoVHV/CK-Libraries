@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_font_oled_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmFontOled.h": "#include <CkEmFontOled.h>"
+      },
+      "template": "CkEmFontOled::begin();\n"
+    },
+    {
+      "type": "emakefun_font_oled_write",
+      "kind": "statement",
+      "includes": {
+        "CkEmFontOled.h": "#include <CkEmFontOled.h>"
+      },
+      "template": "CkEmFontOled::write({{value:X}}, {{value:Y}}, {{value:MSG}});\n"
+    },
+    {
+      "type": "emakefun_font_oled_clear",
+      "kind": "statement",
+      "includes": {
+        "CkEmFontOled.h": "#include <CkEmFontOled.h>"
+      },
+      "template": "CkEmFontOled::clear();\n"
+    }
+  ]
+}

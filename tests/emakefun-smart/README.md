@@ -47,4 +47,13 @@
 
 ## 复验
 
+本目录另含 [PH2.0 对照表](../../docs/emakefun-ph20.md) 的增量验证，独立于原来的 25 个智能模块。`ph20-modules.json` 是新增品牌包，`ph20-validation.json` 还包含新版通用 VL53L1X。先设置 `CK_DESKTOP`，用桌面生成器输出草图：
+
+```sh
+node tests/emakefun-smart/generate.cjs generated ph20-validation.json
+python tests/emakefun-smart/compile.py --catalog ph20-validation.json --cli <arduino-cli> --config <arduino-cli.yaml> --generated generated --fqbn arduino:avr:uno
+```
+
+另以 `esp32:esp32:esp32s3`、`esp32:esp32:esp32c3` 分别运行第二条；配置中使用空用户库目录。在 Uno 命令末加 `--invalid-pins` 可验证接线错例：生成源码须被编译器拒绝，并出现预期错误码。正例合并同一包的示例与全积木探针到独立编译单元进行链接，不烧录。实测结果见 [ph20-results.json](ph20-results.json)。
+
 `modules.json` 固定模块范围。设置 `CK_DESKTOP` 指向已安装项目依赖的 CK 源码 `desktop/apps/desktop`，执行 `node tests/emakefun-smart/generate.cjs <输出目录>`。每包输出 `demo.ino` 和 `all.ino`，分别放入同名 Arduino 草图目录即可独立编译；指定该包 `libraries/` 下的每个依赖。`test.cmd` 在 VS x64 Native Tools 中运行上述五类行为测试。原始安装状态、各目标、组合规模、编译器输出和生成源文件摘要见 [results.json](results.json)。

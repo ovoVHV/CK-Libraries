@@ -1,0 +1,4 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_ST7735_and_ST7789_Library-1.11.0.zip
+Archive SHA-256: caaccddae871e6a46d8a711b63ad07ffc80344bfcbd3218a24c061e5e0e869ad
+Third-party notices: See README.txt and driver file notices
+补全 Arduino 包清单字段 includes。

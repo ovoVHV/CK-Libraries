@@ -1,0 +1,4 @@
+Upstream: https://emakefun.github.io/emakefun-docsify/zh-cn/ph2.0_sensors/base_input_module/mini-joystick/mini-joystick_arduino_demo.zip
+Archive SHA-256: 5da8ac0fb27650b507077aab4a3aaf6bb0712f5ae966bfa4ff1628c01450cad6
+Third-party notices: Vendor source; no license in archive
+读失败时返回 0xff，避免未初始化字节。

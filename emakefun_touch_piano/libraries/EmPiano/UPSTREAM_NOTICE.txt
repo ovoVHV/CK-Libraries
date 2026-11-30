@@ -1,0 +1,4 @@
+Upstream: https://emakefun.github.io/emakefun-docsify/zh-cn/ph2.0_sensors/base_input_module/touch_piano/em_piano_test.zip
+Archive SHA-256: 1d4cc509390be18d12710e00b4963d6737f88703381119d16e09a9fe2adf755b
+Third-party notices: GPL-3.0-only
+Original driver sources; build packaging only.

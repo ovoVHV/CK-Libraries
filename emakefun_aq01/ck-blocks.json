@@ -1,0 +1,811 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_aq01",
+  "display_name": "Emakefun AQ01 空气质量",
+  "description": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "AQ01 空气质量"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmAq01",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmAq01.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "AQ01",
+      "version": "1.0.2",
+      "headers": [
+        "aq01.h"
+      ],
+      "license": "MIT",
+      "reason": "随包驱动 libraries/AQ01/；详见 UPSTREAM_NOTICE.txt。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EasyI2c",
+      "version": "1.1.0",
+      "headers": [
+        "easy_i2c.h"
+      ],
+      "license": "MIT",
+      "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_aq01_begin",
+      "display_name": "初始化 AQ01",
+      "description": "初始化 AQ01。每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+      "category": "Emakefun AQ01 空气质量",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "AQ01 空气质量"
+      ],
+      "semantics": {
+        "purpose": "初始化 AQ01。每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+        "behavior": "初始化 AQ01。每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+        "concepts": [
+          "AQ01 空气质量"
+        ],
+        "side_effects": [
+          "初始化 AQ01。每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmAq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmAq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AQ01",
+          "version": "1.0.2",
+          "headers": [
+            "aq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "板卡默认 Wire 总线。"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-66",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 66,
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmAq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmAq01.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 AQ01。每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+            "template": "CkEmAq01::begin();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 AQ01。每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "message": "初始化 AQ01。每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun AQ01 空气质量 示例",
+          "description": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "expected_behavior": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_aq01_sample",
+      "display_name": "AQ01 更新三项读数",
+      "description": "AQ01 更新三项读数。",
+      "category": "Emakefun AQ01 空气质量",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "AQ01 空气质量"
+      ],
+      "semantics": {
+        "purpose": "AQ01 更新三项读数。",
+        "behavior": "AQ01 更新三项读数。",
+        "concepts": [
+          "AQ01 空气质量"
+        ],
+        "side_effects": [
+          "AQ01 更新三项读数。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmAq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmAq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AQ01",
+          "version": "1.0.2",
+          "headers": [
+            "aq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmAq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmAq01.h>"
+          },
+          {
+            "section": "statement",
+            "description": "AQ01 更新三项读数。",
+            "template": "CkEmAq01::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "AQ01 更新三项读数。",
+          "message": "AQ01 更新三项读数。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun AQ01 空气质量 示例",
+          "description": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "expected_behavior": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_aq01_valid",
+      "display_name": "AQ01 最近采样有效？",
+      "description": "AQ01 最近采样有效？。",
+      "category": "Emakefun AQ01 空气质量",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "AQ01 空气质量"
+      ],
+      "semantics": {
+        "purpose": "AQ01 最近采样有效？。",
+        "behavior": "AQ01 最近采样有效？。",
+        "concepts": [
+          "AQ01 空气质量"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "AQ01 最近采样有效？。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmAq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmAq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AQ01",
+          "version": "1.0.2",
+          "headers": [
+            "aq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmAq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmAq01.h>"
+          },
+          {
+            "section": "expression",
+            "description": "AQ01 最近采样有效？。",
+            "template": "CkEmAq01::valid()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "AQ01 最近采样有效？。",
+          "message": "AQ01 最近采样有效？。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun AQ01 空气质量 示例",
+          "description": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "expected_behavior": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_aq01_tvoc",
+      "display_name": "AQ01 TVOC（mg/m³）",
+      "description": "AQ01 TVOC（mg/m³）。",
+      "category": "Emakefun AQ01 空气质量",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "AQ01 空气质量"
+      ],
+      "semantics": {
+        "purpose": "AQ01 TVOC（mg/m³）。",
+        "behavior": "AQ01 TVOC（mg/m³）。",
+        "concepts": [
+          "AQ01 空气质量"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "AQ01 TVOC（mg/m³）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmAq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmAq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AQ01",
+          "version": "1.0.2",
+          "headers": [
+            "aq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmAq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmAq01.h>"
+          },
+          {
+            "section": "expression",
+            "description": "AQ01 TVOC（mg/m³）。",
+            "template": "CkEmAq01::tvoc()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "AQ01 TVOC（mg/m³）。",
+          "message": "AQ01 TVOC（mg/m³）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun AQ01 空气质量 示例",
+          "description": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "expected_behavior": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_aq01_hcho",
+      "display_name": "AQ01 估算甲醛（mg/m³）",
+      "description": "AQ01 估算甲醛（mg/m³）。",
+      "category": "Emakefun AQ01 空气质量",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "AQ01 空气质量"
+      ],
+      "semantics": {
+        "purpose": "AQ01 估算甲醛（mg/m³）。",
+        "behavior": "AQ01 估算甲醛（mg/m³）。",
+        "concepts": [
+          "AQ01 空气质量"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "AQ01 估算甲醛（mg/m³）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmAq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmAq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AQ01",
+          "version": "1.0.2",
+          "headers": [
+            "aq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmAq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmAq01.h>"
+          },
+          {
+            "section": "expression",
+            "description": "AQ01 估算甲醛（mg/m³）。",
+            "template": "CkEmAq01::hcho()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "AQ01 估算甲醛（mg/m³）。",
+          "message": "AQ01 估算甲醛（mg/m³）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun AQ01 空气质量 示例",
+          "description": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "expected_behavior": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_aq01_co2",
+      "display_name": "AQ01 估算 CO₂（ppm）",
+      "description": "AQ01 估算 CO₂（ppm）。",
+      "category": "Emakefun AQ01 空气质量",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "AQ01 空气质量"
+      ],
+      "semantics": {
+        "purpose": "AQ01 估算 CO₂（ppm）。",
+        "behavior": "AQ01 估算 CO₂（ppm）。",
+        "concepts": [
+          "AQ01 空气质量"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "AQ01 估算 CO₂（ppm）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmAq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmAq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AQ01",
+          "version": "1.0.2",
+          "headers": [
+            "aq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmAq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmAq01.h>"
+          },
+          {
+            "section": "expression",
+            "description": "AQ01 估算 CO₂（ppm）。",
+            "template": "CkEmAq01::co2()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "AQ01 估算 CO₂（ppm）。",
+          "message": "AQ01 估算 CO₂（ppm）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun AQ01 空气质量 示例",
+          "description": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "expected_behavior": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

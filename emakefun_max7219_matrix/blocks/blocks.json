@@ -1,0 +1,110 @@
+[
+  {
+    "type": "emakefun_max7219_matrix_begin",
+    "message0": "初始化 MAX7219 DIN %1 CS %2 CLK %3 面板数 %4（1 或 4）",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "初始化 MAX7219 DIN。一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "DIN",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CS",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CLK",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "COUNT",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_max7219_matrix_pixel",
+    "message0": "点阵 X %1 Y %2 亮灭 %3",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "点阵 X 参数1 Y 参数2 亮灭 参数3。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "X",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "Y",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ON",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_max7219_matrix_column",
+    "message0": "点阵列 %1 位图 %2（0–255）",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "点阵列 参数1 位图 参数2（0–255）。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "X",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "BITS",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_max7219_matrix_light",
+    "message0": "点阵亮度 %1（0–15）",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "点阵亮度 参数1（0–15）。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "N",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_max7219_matrix_clear",
+    "message0": "MAX7219 清屏",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "MAX7219 清屏。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  }
+]

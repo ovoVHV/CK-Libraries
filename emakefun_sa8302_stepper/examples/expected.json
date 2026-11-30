@@ -1,0 +1,10 @@
+{
+  "board": "arduino:avr:uno",
+  "positive": "demo.ck",
+  "negative": "invalid-pins.ck",
+  "blockId": "emakefun_sa8302_stepper-invalid-pin",
+  "input": "IND",
+  "invalid": 5,
+  "repair": 10,
+  "errorCode": "CK_SA8302_STEPPER_PINS"
+}

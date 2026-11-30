@@ -1,0 +1,90 @@
+[
+  {
+    "type": "emakefun_swift_lcd_begin",
+    "message0": "初始化 SWIFT-LCD 型号 %1（13 或 20） CS %2 DC %3",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "初始化 SWIFT-LCD 型号。默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "MODEL",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CS",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DC",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_swift_lcd_fill",
+    "message0": "SWIFT-LCD 全屏颜色 %1",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "SWIFT-LCD 全屏颜色 参数1。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "COLOR",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_swift_lcd_write",
+    "message0": "SWIFT-LCD X %1 Y %2 文字 %3",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "SWIFT-LCD X 参数1 Y 参数2 文字 参数3。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "X",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "Y",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MSG",
+        "check": "String"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_swift_lcd_rotation",
+    "message0": "SWIFT-LCD 旋转方向 %1（0–3）",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "SWIFT-LCD 旋转方向 参数1（0–3）。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "N",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  }
+]

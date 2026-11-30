@@ -1,0 +1,628 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_us03",
+  "display_name": "Emakefun US-03 单线 / US-04 双线超声波",
+  "description": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "US-03 单线 / US-04 双线超声波"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmUs03",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmUs03.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EasyUltrasonic",
+      "version": "1.1.1",
+      "headers": [
+        "EasyUltrasonic.h"
+      ],
+      "license": "MIT",
+      "reason": "随包驱动 libraries/EasyUltrasonic/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_us03_begin",
+      "display_name": "初始化 US-03 单线 SIG %1",
+      "description": "初始化 US-03 单线 SIG。US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+      "category": "Emakefun US-03 单线 / US-04 双线超声波",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "US-03 单线 / US-04 双线超声波"
+      ],
+      "semantics": {
+        "purpose": "初始化 US-03 单线 SIG。US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+        "behavior": "初始化 US-03 单线 SIG。US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+        "concepts": [
+          "US-03 单线 / US-04 双线超声波"
+        ],
+        "side_effects": [
+          "初始化 US-03 单线 SIG。US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "SIG",
+          "kind": "value",
+          "description": "SIG",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmUs03",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmUs03.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyUltrasonic",
+          "version": "1.1.1",
+          "headers": [
+            "EasyUltrasonic.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyUltrasonic/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "sig",
+            "description": "SIG",
+            "source": {
+              "kind": "input",
+              "name": "SIG"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input",
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "sig",
+              "resource": {
+                "kind": "input",
+                "name": "SIG",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmUs03.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmUs03.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 US-03 单线 SIG。US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+            "template": "static_assert(({{value:SIG}} >= 0 && {{value:SIG}} < NUM_DIGITAL_PINS), \"CK_US03_PINS: invalid or duplicate pin\");\nCkEmUs03::begin({{value:SIG}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 US-03 单线 SIG。US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+          "message": "初始化 US-03 单线 SIG。US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun US-03 单线 / US-04 双线超声波 示例",
+          "description": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+          "expected_behavior": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_US03_PINS",
+          "severity": "error",
+          "message": "接线引脚须为当前板卡范围内、不重复的数字常量。",
+          "cause": "引脚越界、重复或使用了变量。",
+          "recovery": "按板卡引脚图选择不同的有效引脚常量。"
+        }
+      ]
+    },
+    {
+      "type": "emakefun_us03_dual",
+      "display_name": "初始化 US-04 Trig %1 Echo %2",
+      "description": "初始化 US-04 Trig 参数1 Echo 参数2。",
+      "category": "Emakefun US-03 单线 / US-04 双线超声波",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "US-03 单线 / US-04 双线超声波"
+      ],
+      "semantics": {
+        "purpose": "初始化 US-04 Trig 参数1 Echo 参数2。",
+        "behavior": "初始化 US-04 Trig 参数1 Echo 参数2。",
+        "concepts": [
+          "US-03 单线 / US-04 双线超声波"
+        ],
+        "side_effects": [
+          "初始化 US-04 Trig 参数1 Echo 参数2。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "TRIG",
+          "kind": "value",
+          "description": "TRIG",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        },
+        {
+          "name": "ECHO",
+          "kind": "value",
+          "description": "ECHO",
+          "check": "Number",
+          "required": true,
+          "default": 6
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmUs03",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmUs03.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyUltrasonic",
+          "version": "1.1.1",
+          "headers": [
+            "EasyUltrasonic.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyUltrasonic/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "trig",
+            "description": "TRIG",
+            "source": {
+              "kind": "input",
+              "name": "TRIG"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "echo",
+            "description": "ECHO",
+            "source": {
+              "kind": "input",
+              "name": "ECHO"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "trig",
+              "resource": {
+                "kind": "input",
+                "name": "TRIG",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "echo",
+              "resource": {
+                "kind": "input",
+                "name": "ECHO",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmUs03.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmUs03.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 US-04 Trig 参数1 Echo 参数2。",
+            "template": "static_assert(({{value:TRIG}} >= 0 && {{value:TRIG}} < NUM_DIGITAL_PINS) && ({{value:ECHO}} >= 0 && {{value:ECHO}} < NUM_DIGITAL_PINS) && ({{value:ECHO}} != {{value:TRIG}}), \"CK_US03_PINS: invalid or duplicate pin\");\nCkEmUs03::dual({{value:TRIG}}, {{value:ECHO}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 US-04 Trig 参数1 Echo 参数2。",
+          "message": "初始化 US-04 Trig 参数1 Echo 参数2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun US-03 单线 / US-04 双线超声波 示例",
+          "description": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+          "expected_behavior": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_US03_PINS",
+          "severity": "error",
+          "message": "接线引脚须为当前板卡范围内、不重复的数字常量。",
+          "cause": "引脚越界、重复或使用了变量。",
+          "recovery": "按板卡引脚图选择不同的有效引脚常量。"
+        }
+      ]
+    },
+    {
+      "type": "emakefun_us03_cm",
+      "display_name": "超声波距离（cm）",
+      "description": "超声波距离（cm）。",
+      "category": "Emakefun US-03 单线 / US-04 双线超声波",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "US-03 单线 / US-04 双线超声波"
+      ],
+      "semantics": {
+        "purpose": "超声波距离（cm）。",
+        "behavior": "超声波距离（cm）。",
+        "concepts": [
+          "US-03 单线 / US-04 双线超声波"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "超声波距离（cm）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmUs03",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmUs03.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyUltrasonic",
+          "version": "1.1.1",
+          "headers": [
+            "EasyUltrasonic.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyUltrasonic/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmUs03.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmUs03.h>"
+          },
+          {
+            "section": "expression",
+            "description": "超声波距离（cm）。",
+            "template": "CkEmUs03::cm()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "超声波距离（cm）。",
+          "message": "超声波距离（cm）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun US-03 单线 / US-04 双线超声波 示例",
+          "description": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+          "expected_behavior": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_us03_compensated",
+      "display_name": "温湿度补偿距离（cm） 温度 °C %1 湿度 %% %2",
+      "description": "温湿度补偿距离（cm） 温度 °C 参数1 湿度 参数参数 参数2。",
+      "category": "Emakefun US-03 单线 / US-04 双线超声波",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "US-03 单线 / US-04 双线超声波"
+      ],
+      "semantics": {
+        "purpose": "温湿度补偿距离（cm） 温度 °C 参数1 湿度 参数参数 参数2。",
+        "behavior": "温湿度补偿距离（cm） 温度 °C 参数1 湿度 参数参数 参数2。",
+        "concepts": [
+          "US-03 单线 / US-04 双线超声波"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "T",
+          "kind": "value",
+          "description": "T",
+          "check": "Number",
+          "required": true,
+          "default": 25
+        },
+        {
+          "name": "RH",
+          "kind": "value",
+          "description": "RH",
+          "check": "Number",
+          "required": true,
+          "default": 50
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "温湿度补偿距离（cm） 温度 °C 参数1 湿度 参数参数 参数2。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmUs03",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmUs03.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyUltrasonic",
+          "version": "1.1.1",
+          "headers": [
+            "EasyUltrasonic.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyUltrasonic/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmUs03.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmUs03.h>"
+          },
+          {
+            "section": "expression",
+            "description": "温湿度补偿距离（cm） 温度 °C 参数1 湿度 参数参数 参数2。",
+            "template": "CkEmUs03::compensated({{value:T}}, {{value:RH}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "温湿度补偿距离（cm） 温度 °C 参数1 湿度 参数参数 参数2。",
+          "message": "温湿度补偿距离（cm） 温度 °C 参数1 湿度 参数参数 参数2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun US-03 单线 / US-04 双线超声波 示例",
+          "description": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+          "expected_behavior": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

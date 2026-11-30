@@ -1,0 +1,766 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_max7219_matrix",
+  "display_name": "Emakefun MAX7219 点阵 8×8 / 8×32",
+  "description": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "MAX7219 点阵 8×8 / 8×32"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmMax7219Matrix",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmMax7219Matrix.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "MaxMatrix",
+      "version": "1.0.0",
+      "headers": [
+        "MaxMatrix.h"
+      ],
+      "license": "Oscar Kin-Chung Au; see original file notices",
+      "reason": "随包驱动 libraries/MaxMatrix/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_max7219_matrix_begin",
+      "display_name": "初始化 MAX7219 DIN %1 CS %2 CLK %3 面板数 %4（1 或 4）",
+      "description": "初始化 MAX7219 DIN。一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+      "category": "Emakefun MAX7219 点阵 8×8 / 8×32",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MAX7219 点阵 8×8 / 8×32"
+      ],
+      "semantics": {
+        "purpose": "初始化 MAX7219 DIN。一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+        "behavior": "初始化 MAX7219 DIN。一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+        "concepts": [
+          "MAX7219 点阵 8×8 / 8×32"
+        ],
+        "side_effects": [
+          "初始化 MAX7219 DIN。一块或四块级联。坐标从 0 开始，范围外的操作忽略。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "DIN",
+          "kind": "value",
+          "description": "DIN",
+          "check": "Number",
+          "required": true,
+          "default": 8
+        },
+        {
+          "name": "CS",
+          "kind": "value",
+          "description": "CS",
+          "check": "Number",
+          "required": true,
+          "default": 9
+        },
+        {
+          "name": "CLK",
+          "kind": "value",
+          "description": "CLK",
+          "check": "Number",
+          "required": true,
+          "default": 10
+        },
+        {
+          "name": "COUNT",
+          "kind": "value",
+          "description": "COUNT",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmMax7219Matrix",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmMax7219Matrix.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MaxMatrix",
+          "version": "1.0.0",
+          "headers": [
+            "MaxMatrix.h"
+          ],
+          "license": "Oscar Kin-Chung Au; see original file notices",
+          "reason": "随包驱动 libraries/MaxMatrix/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "din",
+            "description": "DIN",
+            "source": {
+              "kind": "input",
+              "name": "DIN"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "cs",
+            "description": "CS",
+            "source": {
+              "kind": "input",
+              "name": "CS"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "clk",
+            "description": "CLK",
+            "source": {
+              "kind": "input",
+              "name": "CLK"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "din",
+              "resource": {
+                "kind": "input",
+                "name": "DIN",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "cs",
+              "resource": {
+                "kind": "input",
+                "name": "CS",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "clk",
+              "resource": {
+                "kind": "input",
+                "name": "CLK",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "一块或四块级联。坐标从 0 开始，范围外的操作忽略。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmMax7219Matrix.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmMax7219Matrix.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 MAX7219 DIN。一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+            "template": "static_assert(({{value:DIN}} >= 0 && {{value:DIN}} < NUM_DIGITAL_PINS) && ({{value:CS}} >= 0 && {{value:CS}} < NUM_DIGITAL_PINS) && ({{value:CS}} != {{value:DIN}}) && ({{value:CLK}} >= 0 && {{value:CLK}} < NUM_DIGITAL_PINS) && ({{value:CLK}} != {{value:DIN}}) && ({{value:CLK}} != {{value:CS}}), \"CK_MAX7219_MATRIX_PINS: invalid or duplicate pin\");\nCkEmMax7219Matrix::begin({{value:DIN}}, {{value:CS}}, {{value:CLK}}, {{value:COUNT}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 MAX7219 DIN。一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "message": "初始化 MAX7219 DIN。一块或四块级联。坐标从 0 开始，范围外的操作忽略。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun MAX7219 点阵 8×8 / 8×32 示例",
+          "description": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "expected_behavior": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_MAX7219_MATRIX_PINS",
+          "severity": "error",
+          "message": "接线引脚须为当前板卡范围内、不重复的数字常量。",
+          "cause": "引脚越界、重复或使用了变量。",
+          "recovery": "按板卡引脚图选择不同的有效引脚常量。"
+        }
+      ]
+    },
+    {
+      "type": "emakefun_max7219_matrix_pixel",
+      "display_name": "点阵 X %1 Y %2 亮灭 %3",
+      "description": "点阵 X 参数1 Y 参数2 亮灭 参数3。",
+      "category": "Emakefun MAX7219 点阵 8×8 / 8×32",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MAX7219 点阵 8×8 / 8×32"
+      ],
+      "semantics": {
+        "purpose": "点阵 X 参数1 Y 参数2 亮灭 参数3。",
+        "behavior": "点阵 X 参数1 Y 参数2 亮灭 参数3。",
+        "concepts": [
+          "MAX7219 点阵 8×8 / 8×32"
+        ],
+        "side_effects": [
+          "点阵 X 参数1 Y 参数2 亮灭 参数3。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "X",
+          "kind": "value",
+          "description": "X",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        },
+        {
+          "name": "Y",
+          "kind": "value",
+          "description": "Y",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        },
+        {
+          "name": "ON",
+          "kind": "value",
+          "description": "ON",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmMax7219Matrix",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmMax7219Matrix.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MaxMatrix",
+          "version": "1.0.0",
+          "headers": [
+            "MaxMatrix.h"
+          ],
+          "license": "Oscar Kin-Chung Au; see original file notices",
+          "reason": "随包驱动 libraries/MaxMatrix/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "一块或四块级联。坐标从 0 开始，范围外的操作忽略。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmMax7219Matrix.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmMax7219Matrix.h>"
+          },
+          {
+            "section": "statement",
+            "description": "点阵 X 参数1 Y 参数2 亮灭 参数3。",
+            "template": "CkEmMax7219Matrix::pixel({{value:X}}, {{value:Y}}, {{value:ON}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "点阵 X 参数1 Y 参数2 亮灭 参数3。",
+          "message": "点阵 X 参数1 Y 参数2 亮灭 参数3。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun MAX7219 点阵 8×8 / 8×32 示例",
+          "description": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "expected_behavior": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_max7219_matrix_column",
+      "display_name": "点阵列 %1 位图 %2（0–255）",
+      "description": "点阵列 参数1 位图 参数2（0–255）。",
+      "category": "Emakefun MAX7219 点阵 8×8 / 8×32",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MAX7219 点阵 8×8 / 8×32"
+      ],
+      "semantics": {
+        "purpose": "点阵列 参数1 位图 参数2（0–255）。",
+        "behavior": "点阵列 参数1 位图 参数2（0–255）。",
+        "concepts": [
+          "MAX7219 点阵 8×8 / 8×32"
+        ],
+        "side_effects": [
+          "点阵列 参数1 位图 参数2（0–255）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "X",
+          "kind": "value",
+          "description": "X",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "BITS",
+          "kind": "value",
+          "description": "BITS",
+          "check": "Number",
+          "required": true,
+          "default": 60
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmMax7219Matrix",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmMax7219Matrix.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MaxMatrix",
+          "version": "1.0.0",
+          "headers": [
+            "MaxMatrix.h"
+          ],
+          "license": "Oscar Kin-Chung Au; see original file notices",
+          "reason": "随包驱动 libraries/MaxMatrix/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "一块或四块级联。坐标从 0 开始，范围外的操作忽略。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmMax7219Matrix.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmMax7219Matrix.h>"
+          },
+          {
+            "section": "statement",
+            "description": "点阵列 参数1 位图 参数2（0–255）。",
+            "template": "CkEmMax7219Matrix::column({{value:X}}, {{value:BITS}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "点阵列 参数1 位图 参数2（0–255）。",
+          "message": "点阵列 参数1 位图 参数2（0–255）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun MAX7219 点阵 8×8 / 8×32 示例",
+          "description": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "expected_behavior": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_max7219_matrix_light",
+      "display_name": "点阵亮度 %1（0–15）",
+      "description": "点阵亮度 参数1（0–15）。",
+      "category": "Emakefun MAX7219 点阵 8×8 / 8×32",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MAX7219 点阵 8×8 / 8×32"
+      ],
+      "semantics": {
+        "purpose": "点阵亮度 参数1（0–15）。",
+        "behavior": "点阵亮度 参数1（0–15）。",
+        "concepts": [
+          "MAX7219 点阵 8×8 / 8×32"
+        ],
+        "side_effects": [
+          "点阵亮度 参数1（0–15）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "N",
+          "kind": "value",
+          "description": "N",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmMax7219Matrix",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmMax7219Matrix.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MaxMatrix",
+          "version": "1.0.0",
+          "headers": [
+            "MaxMatrix.h"
+          ],
+          "license": "Oscar Kin-Chung Au; see original file notices",
+          "reason": "随包驱动 libraries/MaxMatrix/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "一块或四块级联。坐标从 0 开始，范围外的操作忽略。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmMax7219Matrix.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmMax7219Matrix.h>"
+          },
+          {
+            "section": "statement",
+            "description": "点阵亮度 参数1（0–15）。",
+            "template": "CkEmMax7219Matrix::light({{value:N}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "点阵亮度 参数1（0–15）。",
+          "message": "点阵亮度 参数1（0–15）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun MAX7219 点阵 8×8 / 8×32 示例",
+          "description": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "expected_behavior": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_max7219_matrix_clear",
+      "display_name": "MAX7219 清屏",
+      "description": "MAX7219 清屏。",
+      "category": "Emakefun MAX7219 点阵 8×8 / 8×32",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MAX7219 点阵 8×8 / 8×32"
+      ],
+      "semantics": {
+        "purpose": "MAX7219 清屏。",
+        "behavior": "MAX7219 清屏。",
+        "concepts": [
+          "MAX7219 点阵 8×8 / 8×32"
+        ],
+        "side_effects": [
+          "MAX7219 清屏。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmMax7219Matrix",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmMax7219Matrix.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "MaxMatrix",
+          "version": "1.0.0",
+          "headers": [
+            "MaxMatrix.h"
+          ],
+          "license": "Oscar Kin-Chung Au; see original file notices",
+          "reason": "随包驱动 libraries/MaxMatrix/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "一块或四块级联。坐标从 0 开始，范围外的操作忽略。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmMax7219Matrix.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmMax7219Matrix.h>"
+          },
+          {
+            "section": "statement",
+            "description": "MAX7219 清屏。",
+            "template": "CkEmMax7219Matrix::clear();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "MAX7219 清屏。",
+          "message": "MAX7219 清屏。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun MAX7219 点阵 8×8 / 8×32 示例",
+          "description": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "expected_behavior": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

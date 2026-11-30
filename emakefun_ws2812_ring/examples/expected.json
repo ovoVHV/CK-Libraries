@@ -1,0 +1,10 @@
+{
+  "board": "arduino:avr:uno",
+  "positive": "demo.ck",
+  "negative": "invalid-pins.ck",
+  "blockId": "emakefun_ws2812_ring-invalid-pin",
+  "input": "PIN",
+  "invalid": -1,
+  "repair": 6,
+  "errorCode": "CK_WS2812_RING_PINS"
+}

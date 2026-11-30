@@ -1,0 +1,90 @@
+[
+  {
+    "type": "emakefun_tm1637_clock_begin",
+    "message0": "初始化 TM1637 CLK %1 DIO %2",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "初始化 TM1637 CLK。四位 CLK/DIO 数码管，可显示整数、时分冒号，亮度 0–7。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CLK",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DIO",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_tm1637_clock_number",
+    "message0": "TM1637 显示整数 %1",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "TM1637 显示整数 参数1。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "N",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_tm1637_clock_time",
+    "message0": "TM1637 时 %1 分 %2",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "TM1637 时 参数1 分 参数2。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "H",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "M",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_tm1637_clock_light",
+    "message0": "TM1637 亮度 %1（下次刷新生效）",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "TM1637 亮度 参数1（下次刷新生效）。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "N",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_tm1637_clock_clear",
+    "message0": "TM1637 清屏",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "TM1637 清屏。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "kind": "category",
+  "name": "Emakefun US-03 单线 / US-04 双线超声波",
+  "colour": "#15748B",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_us03_begin",
+      "inputs": {
+        "SIG": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_us03_dual",
+      "inputs": {
+        "TRIG": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 5
+            }
+          }
+        },
+        "ECHO": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 6
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_us03_cm"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_us03_compensated",
+      "inputs": {
+        "T": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 25
+            }
+          }
+        },
+        "RH": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 50
+            }
+          }
+        }
+      }
+    }
+  ]
+}

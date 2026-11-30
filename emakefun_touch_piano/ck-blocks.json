@@ -1,0 +1,458 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_touch_piano",
+  "display_name": "Emakefun 八键触摸钢琴 V2",
+  "description": "两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "八键触摸钢琴 V2"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmTouchPiano",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmTouchPiano.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EmPiano",
+      "version": "1.0.0",
+      "headers": [
+        "em_piano.h"
+      ],
+      "license": "GPL-3.0-only",
+      "reason": "随包驱动 libraries/EmPiano/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_touch_piano_begin",
+      "display_name": "初始化触摸钢琴 CLK %1 数据 %2",
+      "description": "初始化触摸钢琴 CLK。两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+      "category": "Emakefun 八键触摸钢琴 V2",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "八键触摸钢琴 V2"
+      ],
+      "semantics": {
+        "purpose": "初始化触摸钢琴 CLK。两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+        "behavior": "初始化触摸钢琴 CLK。两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+        "concepts": [
+          "八键触摸钢琴 V2"
+        ],
+        "side_effects": [
+          "初始化触摸钢琴 CLK。两线八键触摸输入。读取键号 1–8，无单键时返回 0。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CLK",
+          "kind": "value",
+          "description": "CLK",
+          "check": "Number",
+          "required": true,
+          "default": 7
+        },
+        {
+          "name": "DIO",
+          "kind": "value",
+          "description": "DIO",
+          "check": "Number",
+          "required": true,
+          "default": 14
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmTouchPiano",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmTouchPiano.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmPiano",
+          "version": "1.0.0",
+          "headers": [
+            "em_piano.h"
+          ],
+          "license": "GPL-3.0-only",
+          "reason": "随包驱动 libraries/EmPiano/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "clk",
+            "description": "CLK",
+            "source": {
+              "kind": "input",
+              "name": "CLK"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "dio",
+            "description": "DIO",
+            "source": {
+              "kind": "input",
+              "name": "DIO"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input",
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "clk",
+              "resource": {
+                "kind": "input",
+                "name": "CLK",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "dio",
+              "resource": {
+                "kind": "input",
+                "name": "DIO",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "两线八键触摸输入。读取键号 1–8，无单键时返回 0。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmTouchPiano.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmTouchPiano.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化触摸钢琴 CLK。两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+            "template": "static_assert(({{value:CLK}} >= 0 && {{value:CLK}} < NUM_DIGITAL_PINS) && ({{value:DIO}} >= 0 && {{value:DIO}} < NUM_DIGITAL_PINS) && ({{value:DIO}} != {{value:CLK}}), \"CK_TOUCH_PIANO_PINS: invalid or duplicate pin\");\nCkEmTouchPiano::begin({{value:CLK}}, {{value:DIO}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化触摸钢琴 CLK。两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+          "message": "初始化触摸钢琴 CLK。两线八键触摸输入。读取键号 1–8，无单键时返回 0。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 八键触摸钢琴 V2 示例",
+          "description": "两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+          "expected_behavior": "两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_TOUCH_PIANO_PINS",
+          "severity": "error",
+          "message": "接线引脚须为当前板卡范围内、不重复的数字常量。",
+          "cause": "引脚越界、重复或使用了变量。",
+          "recovery": "按板卡引脚图选择不同的有效引脚常量。"
+        }
+      ]
+    },
+    {
+      "type": "emakefun_touch_piano_key",
+      "display_name": "钢琴当前单键号",
+      "description": "钢琴当前单键号。",
+      "category": "Emakefun 八键触摸钢琴 V2",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "八键触摸钢琴 V2"
+      ],
+      "semantics": {
+        "purpose": "钢琴当前单键号。",
+        "behavior": "钢琴当前单键号。",
+        "concepts": [
+          "八键触摸钢琴 V2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "钢琴当前单键号。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmTouchPiano",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmTouchPiano.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmPiano",
+          "version": "1.0.0",
+          "headers": [
+            "em_piano.h"
+          ],
+          "license": "GPL-3.0-only",
+          "reason": "随包驱动 libraries/EmPiano/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "两线八键触摸输入。读取键号 1–8，无单键时返回 0。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmTouchPiano.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmTouchPiano.h>"
+          },
+          {
+            "section": "expression",
+            "description": "钢琴当前单键号。",
+            "template": "CkEmTouchPiano::key()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "钢琴当前单键号。",
+          "message": "钢琴当前单键号。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 八键触摸钢琴 V2 示例",
+          "description": "两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+          "expected_behavior": "两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_touch_piano_raw",
+      "display_name": "钢琴原始 16 位键码",
+      "description": "钢琴原始 16 位键码。",
+      "category": "Emakefun 八键触摸钢琴 V2",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "八键触摸钢琴 V2"
+      ],
+      "semantics": {
+        "purpose": "钢琴原始 16 位键码。",
+        "behavior": "钢琴原始 16 位键码。",
+        "concepts": [
+          "八键触摸钢琴 V2"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "钢琴原始 16 位键码。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmTouchPiano",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmTouchPiano.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmPiano",
+          "version": "1.0.0",
+          "headers": [
+            "em_piano.h"
+          ],
+          "license": "GPL-3.0-only",
+          "reason": "随包驱动 libraries/EmPiano/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "两线八键触摸输入。读取键号 1–8，无单键时返回 0。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmTouchPiano.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmTouchPiano.h>"
+          },
+          {
+            "section": "expression",
+            "description": "钢琴原始 16 位键码。",
+            "template": "CkEmTouchPiano::raw()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "钢琴原始 16 位键码。",
+          "message": "钢琴原始 16 位键码。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 八键触摸钢琴 V2 示例",
+          "description": "两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+          "expected_behavior": "两线八键触摸输入。读取键号 1–8，无单键时返回 0。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

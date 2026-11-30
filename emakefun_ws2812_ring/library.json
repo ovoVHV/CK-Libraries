@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_ws2812_ring",
+  "name": "Emakefun WS2812B 可寻址灯环",
+  "version": "1.0.0",
+  "description": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+  "sentence": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Display",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/displayers/ws2812b/ws2812b_zh-cn",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmWs2812Ring.h"
+  ],
+  "vendor_category": "显示器",
+  "vendor_category_en": "Displays",
+  "vendor_category_order": 4
+}

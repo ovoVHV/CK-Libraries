@@ -1,0 +1,4 @@
+Upstream: https://downloads.arduino.cc/libraries/github.com/emakefun-arduino-library/AQ01-1.0.2.zip
+Archive SHA-256: e403fb6fdc626d32c829af21ff0be5455e0f2d2f9eebdfd29ba89b89b2e319b0
+Third-party notices: MIT
+使用原驱动寄存器和单位，增加三个读数全部有效才提交的接口；断线不触发 abort。

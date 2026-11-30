@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_sa8302_stepper",
+  "name": "Emakefun SA8302 半步步进电机",
+  "version": "1.0.0",
+  "description": "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+  "sentence": "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Device Control",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/actuators/SA8302/SA8302",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmSa8302Stepper.h"
+  ],
+  "vendor_category": "执行器",
+  "vendor_category_en": "Actuators",
+  "vendor_category_order": 3
+}

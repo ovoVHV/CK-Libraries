@@ -1,0 +1,10 @@
+{
+  "format": "ck-project",
+  "schema_version": 1,
+  "migration_version": 1,
+  "name": "Emakefun MAX7219 点阵 8×8 / 8×32 演示",
+  "options": "{}",
+  "board": "arduino:avr:uno",
+  "board_package_id": "arduino:avr:uno",
+  "xml": "{\"blocks\":{\"languageVersion\":0,\"blocks\":[{\"type\":\"controls_setup_custom\",\"id\":\"emakefun_max7219_matrix-setup\",\"inputs\":{\"DO\":{\"block\":{\"type\":\"serial_setup\",\"inputs\":{\"BAUD\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":115200}}}},\"next\":{\"block\":{\"type\":\"emakefun_max7219_matrix_begin\",\"inputs\":{\"DIN\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":8}}},\"CS\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":9}}},\"CLK\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":10}}},\"COUNT\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":4}}}}}}}}},\"x\":36,\"y\":38},{\"type\":\"controls_loop_custom\",\"id\":\"emakefun_max7219_matrix-loop\",\"inputs\":{\"DO\":{\"block\":{\"type\":\"emakefun_max7219_matrix_pixel\",\"inputs\":{\"X\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":3}}},\"Y\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":3}}},\"ON\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}}},\"next\":{\"block\":{\"type\":\"emakefun_max7219_matrix_column\",\"inputs\":{\"X\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1}}},\"BITS\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":60}}}},\"next\":{\"block\":{\"type\":\"controls_delay\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1000}}}}}}}}}}},\"x\":420,\"y\":38}]}}"
+}

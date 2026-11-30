@@ -1,0 +1,724 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_swift_lcd",
+  "display_name": "Emakefun SWIFT-LCD-13 / 20 彩屏",
+  "description": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "SWIFT-LCD-13 / 20 彩屏"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmSwiftLcd",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmSwiftLcd.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "AdafruitST7789",
+      "version": "1.11.0",
+      "headers": [
+        "Adafruit_ST7789.h"
+      ],
+      "license": "See README.txt and driver file notices",
+      "reason": "随包驱动 libraries/AdafruitST7789/；详见 UPSTREAM_NOTICE.txt。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "AdafruitGFX",
+      "version": "1.12.4",
+      "headers": [
+        "Adafruit_GFX.h"
+      ],
+      "license": "BSD-3-Clause",
+      "reason": "随包驱动 libraries/AdafruitGFX/；详见 UPSTREAM_NOTICE.txt。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "AdafruitBusIO",
+      "version": "1.17.4",
+      "headers": [
+        "Adafruit_I2CDevice.h"
+      ],
+      "license": "MIT",
+      "reason": "随包驱动 libraries/AdafruitBusIO/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_swift_lcd_begin",
+      "display_name": "初始化 SWIFT-LCD 型号 %1（13 或 20） CS %2 DC %3",
+      "description": "初始化 SWIFT-LCD 型号。默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+      "category": "Emakefun SWIFT-LCD-13 / 20 彩屏",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SWIFT-LCD-13 / 20 彩屏"
+      ],
+      "semantics": {
+        "purpose": "初始化 SWIFT-LCD 型号。默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+        "behavior": "初始化 SWIFT-LCD 型号。默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+        "concepts": [
+          "SWIFT-LCD-13 / 20 彩屏"
+        ],
+        "side_effects": [
+          "初始化 SWIFT-LCD 型号。默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "MODEL",
+          "kind": "value",
+          "description": "MODEL",
+          "check": "Number",
+          "required": true,
+          "default": 13
+        },
+        {
+          "name": "CS",
+          "kind": "value",
+          "description": "CS",
+          "check": "Number",
+          "required": true,
+          "default": 10
+        },
+        {
+          "name": "DC",
+          "kind": "value",
+          "description": "DC",
+          "check": "Number",
+          "required": true,
+          "default": 9
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmSwiftLcd",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmSwiftLcd.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitST7789",
+          "version": "1.11.0",
+          "headers": [
+            "Adafruit_ST7789.h"
+          ],
+          "license": "See README.txt and driver file notices",
+          "reason": "随包驱动 libraries/AdafruitST7789/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitGFX",
+          "version": "1.12.4",
+          "headers": [
+            "Adafruit_GFX.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "随包驱动 libraries/AdafruitGFX/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitBusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AdafruitBusIO/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "spi",
+            "id": "spi",
+            "source": { "kind": "board-default" },
+            "access": "write",
+            "sharing": "shared",
+            "description": "使用板卡默认硬件 SPI 的 SCK、MOSI；CS、DC 由接线积木单独声明。"
+          },
+          {
+            "kind": "gpio",
+            "id": "cs",
+            "description": "CS",
+            "source": {
+              "kind": "input",
+              "name": "CS"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "dc",
+            "description": "DC",
+            "source": {
+              "kind": "input",
+              "name": "DC"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "cs",
+              "resource": {
+                "kind": "input",
+                "name": "CS",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "dc",
+              "resource": {
+                "kind": "input",
+                "name": "DC",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmSwiftLcd.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmSwiftLcd.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 SWIFT-LCD 型号。默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+            "template": "static_assert(({{value:CS}} >= 0 && {{value:CS}} < NUM_DIGITAL_PINS) && ({{value:DC}} >= 0 && {{value:DC}} < NUM_DIGITAL_PINS) && ({{value:DC}} != {{value:CS}}), \"CK_SWIFT_LCD_PINS: invalid or duplicate pin\");\nCkEmSwiftLcd::begin({{value:MODEL}}, {{value:CS}}, {{value:DC}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 SWIFT-LCD 型号。默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+          "message": "初始化 SWIFT-LCD 型号。默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SWIFT-LCD-13 / 20 彩屏 示例",
+          "description": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+          "expected_behavior": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_SWIFT_LCD_PINS",
+          "severity": "error",
+          "message": "接线引脚须为当前板卡范围内、不重复的数字常量。",
+          "cause": "引脚越界、重复或使用了变量。",
+          "recovery": "按板卡引脚图选择不同的有效引脚常量。"
+        }
+      ]
+    },
+    {
+      "type": "emakefun_swift_lcd_fill",
+      "display_name": "SWIFT-LCD 全屏颜色 %1",
+      "description": "SWIFT-LCD 全屏颜色 参数1。",
+      "category": "Emakefun SWIFT-LCD-13 / 20 彩屏",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SWIFT-LCD-13 / 20 彩屏"
+      ],
+      "semantics": {
+        "purpose": "SWIFT-LCD 全屏颜色 参数1。",
+        "behavior": "SWIFT-LCD 全屏颜色 参数1。",
+        "concepts": [
+          "SWIFT-LCD-13 / 20 彩屏"
+        ],
+        "side_effects": [
+          "SWIFT-LCD 全屏颜色 参数1。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "COLOR",
+          "kind": "value",
+          "description": "COLOR",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmSwiftLcd",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmSwiftLcd.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitST7789",
+          "version": "1.11.0",
+          "headers": [
+            "Adafruit_ST7789.h"
+          ],
+          "license": "See README.txt and driver file notices",
+          "reason": "随包驱动 libraries/AdafruitST7789/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitGFX",
+          "version": "1.12.4",
+          "headers": [
+            "Adafruit_GFX.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "随包驱动 libraries/AdafruitGFX/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitBusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AdafruitBusIO/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmSwiftLcd.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmSwiftLcd.h>"
+          },
+          {
+            "section": "statement",
+            "description": "SWIFT-LCD 全屏颜色 参数1。",
+            "template": "CkEmSwiftLcd::fill({{value:COLOR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "SWIFT-LCD 全屏颜色 参数1。",
+          "message": "SWIFT-LCD 全屏颜色 参数1。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SWIFT-LCD-13 / 20 彩屏 示例",
+          "description": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+          "expected_behavior": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_swift_lcd_write",
+      "display_name": "SWIFT-LCD X %1 Y %2 文字 %3",
+      "description": "SWIFT-LCD X 参数1 Y 参数2 文字 参数3。",
+      "category": "Emakefun SWIFT-LCD-13 / 20 彩屏",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SWIFT-LCD-13 / 20 彩屏"
+      ],
+      "semantics": {
+        "purpose": "SWIFT-LCD X 参数1 Y 参数2 文字 参数3。",
+        "behavior": "SWIFT-LCD X 参数1 Y 参数2 文字 参数3。",
+        "concepts": [
+          "SWIFT-LCD-13 / 20 彩屏"
+        ],
+        "side_effects": [
+          "SWIFT-LCD X 参数1 Y 参数2 文字 参数3。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "X",
+          "kind": "value",
+          "description": "X",
+          "check": "Number",
+          "required": true,
+          "default": 10
+        },
+        {
+          "name": "Y",
+          "kind": "value",
+          "description": "Y",
+          "check": "Number",
+          "required": true,
+          "default": 10
+        },
+        {
+          "name": "MSG",
+          "kind": "value",
+          "description": "MSG",
+          "check": "String",
+          "required": true,
+          "default": "Hello CK"
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmSwiftLcd",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmSwiftLcd.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitST7789",
+          "version": "1.11.0",
+          "headers": [
+            "Adafruit_ST7789.h"
+          ],
+          "license": "See README.txt and driver file notices",
+          "reason": "随包驱动 libraries/AdafruitST7789/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitGFX",
+          "version": "1.12.4",
+          "headers": [
+            "Adafruit_GFX.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "随包驱动 libraries/AdafruitGFX/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitBusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AdafruitBusIO/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmSwiftLcd.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmSwiftLcd.h>"
+          },
+          {
+            "section": "statement",
+            "description": "SWIFT-LCD X 参数1 Y 参数2 文字 参数3。",
+            "template": "CkEmSwiftLcd::write({{value:X}}, {{value:Y}}, {{value:MSG}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "SWIFT-LCD X 参数1 Y 参数2 文字 参数3。",
+          "message": "SWIFT-LCD X 参数1 Y 参数2 文字 参数3。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SWIFT-LCD-13 / 20 彩屏 示例",
+          "description": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+          "expected_behavior": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_swift_lcd_rotation",
+      "display_name": "SWIFT-LCD 旋转方向 %1（0–3）",
+      "description": "SWIFT-LCD 旋转方向 参数1（0–3）。",
+      "category": "Emakefun SWIFT-LCD-13 / 20 彩屏",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SWIFT-LCD-13 / 20 彩屏"
+      ],
+      "semantics": {
+        "purpose": "SWIFT-LCD 旋转方向 参数1（0–3）。",
+        "behavior": "SWIFT-LCD 旋转方向 参数1（0–3）。",
+        "concepts": [
+          "SWIFT-LCD-13 / 20 彩屏"
+        ],
+        "side_effects": [
+          "SWIFT-LCD 旋转方向 参数1（0–3）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "N",
+          "kind": "value",
+          "description": "N",
+          "check": "Number",
+          "required": true,
+          "default": 2
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmSwiftLcd",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmSwiftLcd.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitST7789",
+          "version": "1.11.0",
+          "headers": [
+            "Adafruit_ST7789.h"
+          ],
+          "license": "See README.txt and driver file notices",
+          "reason": "随包驱动 libraries/AdafruitST7789/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitGFX",
+          "version": "1.12.4",
+          "headers": [
+            "Adafruit_GFX.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "随包驱动 libraries/AdafruitGFX/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitBusIO",
+          "version": "1.17.4",
+          "headers": [
+            "Adafruit_I2CDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/AdafruitBusIO/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmSwiftLcd.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmSwiftLcd.h>"
+          },
+          {
+            "section": "statement",
+            "description": "SWIFT-LCD 旋转方向 参数1（0–3）。",
+            "template": "CkEmSwiftLcd::rotation({{value:N}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "SWIFT-LCD 旋转方向 参数1（0–3）。",
+          "message": "SWIFT-LCD 旋转方向 参数1（0–3）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SWIFT-LCD-13 / 20 彩屏 示例",
+          "description": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+          "expected_behavior": "默认硬件 SPI 总线，CS/DC 可选。13 型 240×240，20 型 240×320。颜色使用 RGB565。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

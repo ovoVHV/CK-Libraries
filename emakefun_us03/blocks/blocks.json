@@ -1,0 +1,71 @@
+[
+  {
+    "type": "emakefun_us03_begin",
+    "message0": "初始化 US-03 单线 SIG %1",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "初始化 US-03 单线 SIG。US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "SIG",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_us03_dual",
+    "message0": "初始化 US-04 Trig %1 Echo %2",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "初始化 US-04 Trig 参数1 Echo 参数2。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "TRIG",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ECHO",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_us03_cm",
+    "message0": "超声波距离（cm）",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "超声波距离（cm）。",
+    "helpUrl": "",
+    "output": "Number"
+  },
+  {
+    "type": "emakefun_us03_compensated",
+    "message0": "温湿度补偿距离（cm） 温度 °C %1 湿度 %% %2",
+    "inputsInline": true,
+    "colour": "#15748B",
+    "tooltip": "温湿度补偿距离（cm） 温度 °C 参数1 湿度 参数参数 参数2。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "T",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "RH",
+        "check": "Number"
+      }
+    ],
+    "output": "Number"
+  }
+]

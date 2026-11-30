@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_max7219_matrix",
+  "name": "Emakefun MAX7219 点阵 8×8 / 8×32",
+  "version": "1.0.0",
+  "description": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+  "sentence": "一块或四块级联。坐标从 0 开始，范围外的操作忽略。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Display",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/displayers/8x32_dot_matrix/8x32_dot_matrix",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmMax7219Matrix.h"
+  ],
+  "vendor_category": "显示器",
+  "vendor_category_en": "Displays",
+  "vendor_category_order": 4
+}

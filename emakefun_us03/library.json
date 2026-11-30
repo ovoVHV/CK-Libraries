@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_us03",
+  "name": "Emakefun US-03 单线 / US-04 双线超声波",
+  "version": "1.0.0",
+  "description": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+  "sentence": "US-03 的 SIG 在同一线上发射和接收；US-04 的 Trig、Echo 分开。两种初始化方式任选一种。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Sensors",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/sensors/us04_us03/us04_us03",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmUs03.h"
+  ],
+  "vendor_category": "传感器",
+  "vendor_category_en": "Sensors",
+  "vendor_category_order": 2
+}

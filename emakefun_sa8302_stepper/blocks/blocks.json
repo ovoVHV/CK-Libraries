@@ -1,0 +1,68 @@
+[
+  {
+    "type": "emakefun_sa8302_stepper_begin",
+    "message0": "初始化 SA8302 A %1 B %2 C %3 D %4",
+    "inputsInline": true,
+    "colour": "#92582B",
+    "tooltip": "初始化 SA8302 A。使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "INA",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "INB",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "INC",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "IND",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_sa8302_stepper_speed",
+    "message0": "SA8302 电机轴转速 %1 RPM（减速前）",
+    "inputsInline": true,
+    "colour": "#92582B",
+    "tooltip": "SA8302 电机轴转速 参数1 RPM（减速前）。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "RPM",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_sa8302_stepper_step",
+    "message0": "SA8302 移动半步数 %1",
+    "inputsInline": true,
+    "colour": "#92582B",
+    "tooltip": "SA8302 移动半步数 参数1。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "N",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  }
+]

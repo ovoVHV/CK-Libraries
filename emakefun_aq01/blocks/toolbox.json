@@ -1,0 +1,31 @@
+{
+  "kind": "category",
+  "name": "Emakefun AQ01 空气质量",
+  "colour": "#15748B",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_aq01_begin"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_aq01_sample"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_aq01_valid"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_aq01_tvoc"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_aq01_hcho"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_aq01_co2"
+    }
+  ]
+}

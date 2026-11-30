@@ -1,0 +1,59 @@
+{
+  "kind": "category",
+  "name": "Emakefun I²C LCD1602 字符屏",
+  "colour": "#80518C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_lcd1602_begin"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_lcd1602_write",
+      "inputs": {
+        "COL": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "ROW": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "MSG": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "Hello CK"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_lcd1602_light",
+      "inputs": {
+        "ON": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_lcd1602_clear"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_ws2812_ring_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmWs2812Ring.h": "#include <CkEmWs2812Ring.h>"
+      },
+      "template": "static_assert(({{value:PIN}} >= 0 && {{value:PIN}} < NUM_DIGITAL_PINS), \"CK_WS2812_RING_PINS: invalid or duplicate pin\");\nCkEmWs2812Ring::begin({{value:PIN}}, {{value:COUNT}});\n"
+    },
+    {
+      "type": "emakefun_ws2812_ring_pixel",
+      "kind": "statement",
+      "includes": {
+        "CkEmWs2812Ring.h": "#include <CkEmWs2812Ring.h>"
+      },
+      "template": "CkEmWs2812Ring::pixel({{value:N}}, {{value:R}}, {{value:G}}, {{value:B}});\n"
+    },
+    {
+      "type": "emakefun_ws2812_ring_show",
+      "kind": "statement",
+      "includes": {
+        "CkEmWs2812Ring.h": "#include <CkEmWs2812Ring.h>"
+      },
+      "template": "CkEmWs2812Ring::show();\n"
+    },
+    {
+      "type": "emakefun_ws2812_ring_light",
+      "kind": "statement",
+      "includes": {
+        "CkEmWs2812Ring.h": "#include <CkEmWs2812Ring.h>"
+      },
+      "template": "CkEmWs2812Ring::light({{value:N}});\n"
+    },
+    {
+      "type": "emakefun_ws2812_ring_clear",
+      "kind": "statement",
+      "includes": {
+        "CkEmWs2812Ring.h": "#include <CkEmWs2812Ring.h>"
+      },
+      "template": "CkEmWs2812Ring::clear();\n"
+    }
+  ]
+}

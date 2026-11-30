@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "id": "emakefun_digit_tm1650",
-  "display_name": "Emakefun 四位数码管 V1",
+  "display_name": "Emakefun VK16K33 四位数码管（旧版兼容）",
   "description": "Emakefun I2C 四位数码管 V1（默认地址 0x70），支持数字/小数显示、冒号、亮度与清屏。",
   "defaultLocale": "zh-CN",
   "keywords": [
-    "Emakefun 四位数码管 V1",
+    "Emakefun VK16K33 四位数码管（旧版兼容）",
     "emakefun_digit_tm1650",
     "Emakefun",
     "数码管",
@@ -53,12 +53,12 @@
   "blocks": [
     {
       "type": "emakefun_digit_tm1650_begin",
-      "display_name": "初始化四位数码管 V1 I2C地址 %1",
-      "description": "初始化 Emakefun 四位数码管 V1（默认 0x70 = 112）。",
-      "category": "Emakefun 四位数码管 V1",
+      "display_name": "初始化 VK16K33（兼容） I2C地址 %1",
+      "description": "初始化 Emakefun VK16K33 四位数码管（旧版兼容）（默认 0x70 = 112）。",
+      "category": "Emakefun VK16K33 四位数码管（旧版兼容）",
       "kind": "statement",
       "keywords": [
-        "Emakefun 四位数码管 V1",
+        "Emakefun VK16K33 四位数码管（旧版兼容）",
         "emakefun_digit_tm1650",
         "Emakefun",
         "数码管",
@@ -67,14 +67,14 @@
         "TM1650"
       ],
       "semantics": {
-        "purpose": "初始化 Emakefun 四位数码管 V1（默认 0x70 = 112）。",
-        "behavior": "初始化 Emakefun 四位数码管 V1（默认 0x70 = 112）。",
+        "purpose": "初始化 Emakefun VK16K33 四位数码管（旧版兼容）（默认 0x70 = 112）。",
+        "behavior": "初始化 Emakefun VK16K33 四位数码管（旧版兼容）（默认 0x70 = 112）。",
         "concepts": [
-          "Emakefun 四位数码管 V1",
+          "Emakefun VK16K33 四位数码管（旧版兼容）",
           "Emakefun"
         ],
         "side_effects": [
-          "初始化 Emakefun 四位数码管 V1（默认 0x70 = 112）。"
+          "初始化 Emakefun VK16K33 四位数码管（旧版兼容）（默认 0x70 = 112）。"
         ]
       },
       "fields": [],
@@ -175,7 +175,7 @@
           },
           {
             "section": "statement",
-            "description": "初始化 Emakefun 四位数码管 V1（默认 0x70 = 112）。",
+            "description": "初始化 Emakefun VK16K33 四位数码管（旧版兼容）（默认 0x70 = 112）。",
             "template": "EmakefunDigitV1Adapter::begin({{value:ADDR}});\n"
           }
         ]
@@ -191,9 +191,9 @@
       "examples": [
         {
           "id": "demo",
-          "title": "Emakefun 四位数码管 V1 随包示例",
-          "description": "初始化 Emakefun 四位数码管 V1（默认 0x70 = 112）。",
-          "expected_behavior": "演示 Emakefun 四位数码管 V1 的初始化与基本读写/控制。",
+          "title": "Emakefun VK16K33 四位数码管（旧版兼容） 随包示例",
+          "description": "初始化 Emakefun VK16K33 四位数码管（旧版兼容）（默认 0x70 = 112）。",
+          "expected_behavior": "演示 Emakefun VK16K33 四位数码管（旧版兼容） 的初始化与基本读写/控制。",
           "project": "examples/demo.ck",
           "boards": [
             "arduino:avr:uno",
@@ -207,10 +207,10 @@
       "type": "emakefun_digit_tm1650_show_num",
       "display_name": "数码管 V1 显示数值 %1 小数位数 %2",
       "description": "在四位数码管上显示数字。",
-      "category": "Emakefun 四位数码管 V1",
+      "category": "Emakefun VK16K33 四位数码管（旧版兼容）",
       "kind": "statement",
       "keywords": [
-        "Emakefun 四位数码管 V1",
+        "Emakefun VK16K33 四位数码管（旧版兼容）",
         "emakefun_digit_tm1650",
         "Emakefun",
         "数码管",
@@ -222,7 +222,7 @@
         "purpose": "在四位数码管上显示数字。",
         "behavior": "在四位数码管上显示数字。",
         "concepts": [
-          "Emakefun 四位数码管 V1",
+          "Emakefun VK16K33 四位数码管（旧版兼容）",
           "Emakefun"
         ],
         "side_effects": [
@@ -351,9 +351,9 @@
       "examples": [
         {
           "id": "demo",
-          "title": "Emakefun 四位数码管 V1 随包示例",
+          "title": "Emakefun VK16K33 四位数码管（旧版兼容） 随包示例",
           "description": "在四位数码管上显示数字。",
-          "expected_behavior": "演示 Emakefun 四位数码管 V1 的初始化与基本读写/控制。",
+          "expected_behavior": "演示 Emakefun VK16K33 四位数码管（旧版兼容） 的初始化与基本读写/控制。",
           "project": "examples/demo.ck",
           "boards": [
             "arduino:avr:uno",
@@ -367,10 +367,10 @@
       "type": "emakefun_digit_tm1650_colon",
       "display_name": "数码管 V1 冒号 %1",
       "description": "设置时钟冒号亮灭。",
-      "category": "Emakefun 四位数码管 V1",
+      "category": "Emakefun VK16K33 四位数码管（旧版兼容）",
       "kind": "statement",
       "keywords": [
-        "Emakefun 四位数码管 V1",
+        "Emakefun VK16K33 四位数码管（旧版兼容）",
         "emakefun_digit_tm1650",
         "Emakefun",
         "数码管",
@@ -382,7 +382,7 @@
         "purpose": "设置时钟冒号亮灭。",
         "behavior": "设置时钟冒号亮灭。",
         "concepts": [
-          "Emakefun 四位数码管 V1",
+          "Emakefun VK16K33 四位数码管（旧版兼容）",
           "Emakefun"
         ],
         "side_effects": [
@@ -512,9 +512,9 @@
       "examples": [
         {
           "id": "demo",
-          "title": "Emakefun 四位数码管 V1 随包示例",
+          "title": "Emakefun VK16K33 四位数码管（旧版兼容） 随包示例",
           "description": "设置时钟冒号亮灭。",
-          "expected_behavior": "演示 Emakefun 四位数码管 V1 的初始化与基本读写/控制。",
+          "expected_behavior": "演示 Emakefun VK16K33 四位数码管（旧版兼容） 的初始化与基本读写/控制。",
           "project": "examples/demo.ck",
           "boards": [
             "arduino:avr:uno",
@@ -528,10 +528,10 @@
       "type": "emakefun_digit_tm1650_brightness",
       "display_name": "数码管 V1 亮度 %1 (0-15)",
       "description": "调节亮度等级 0-15。",
-      "category": "Emakefun 四位数码管 V1",
+      "category": "Emakefun VK16K33 四位数码管（旧版兼容）",
       "kind": "statement",
       "keywords": [
-        "Emakefun 四位数码管 V1",
+        "Emakefun VK16K33 四位数码管（旧版兼容）",
         "emakefun_digit_tm1650",
         "Emakefun",
         "数码管",
@@ -543,7 +543,7 @@
         "purpose": "调节亮度等级 0-15。",
         "behavior": "调节亮度等级 0-15。",
         "concepts": [
-          "Emakefun 四位数码管 V1",
+          "Emakefun VK16K33 四位数码管（旧版兼容）",
           "Emakefun"
         ],
         "side_effects": [
@@ -664,9 +664,9 @@
       "examples": [
         {
           "id": "demo",
-          "title": "Emakefun 四位数码管 V1 随包示例",
+          "title": "Emakefun VK16K33 四位数码管（旧版兼容） 随包示例",
           "description": "调节亮度等级 0-15。",
-          "expected_behavior": "演示 Emakefun 四位数码管 V1 的初始化与基本读写/控制。",
+          "expected_behavior": "演示 Emakefun VK16K33 四位数码管（旧版兼容） 的初始化与基本读写/控制。",
           "project": "examples/demo.ck",
           "boards": [
             "arduino:avr:uno",
@@ -680,10 +680,10 @@
       "type": "emakefun_digit_tm1650_clear",
       "display_name": "数码管 V1 清屏",
       "description": "清空数码管显示。",
-      "category": "Emakefun 四位数码管 V1",
+      "category": "Emakefun VK16K33 四位数码管（旧版兼容）",
       "kind": "statement",
       "keywords": [
-        "Emakefun 四位数码管 V1",
+        "Emakefun VK16K33 四位数码管（旧版兼容）",
         "emakefun_digit_tm1650",
         "Emakefun",
         "数码管",
@@ -695,7 +695,7 @@
         "purpose": "清空数码管显示。",
         "behavior": "清空数码管显示。",
         "concepts": [
-          "Emakefun 四位数码管 V1",
+          "Emakefun VK16K33 四位数码管（旧版兼容）",
           "Emakefun"
         ],
         "side_effects": [
@@ -807,9 +807,9 @@
       "examples": [
         {
           "id": "demo",
-          "title": "Emakefun 四位数码管 V1 随包示例",
+          "title": "Emakefun VK16K33 四位数码管（旧版兼容） 随包示例",
           "description": "清空数码管显示。",
-          "expected_behavior": "演示 Emakefun 四位数码管 V1 的初始化与基本读写/控制。",
+          "expected_behavior": "演示 Emakefun VK16K33 四位数码管（旧版兼容） 的初始化与基本读写/控制。",
           "project": "examples/demo.ck",
           "boards": [
             "arduino:avr:uno",

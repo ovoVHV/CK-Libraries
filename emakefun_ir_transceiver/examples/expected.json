@@ -1,0 +1,10 @@
+{
+  "board": "arduino:avr:uno",
+  "positive": "demo.ck",
+  "negative": "invalid-pins.ck",
+  "blockId": "emakefun_ir_transceiver-invalid-pin",
+  "input": "RX",
+  "invalid": -1,
+  "repair": 3,
+  "errorCode": "CK_IR_TRANSCEIVER_PINS"
+}

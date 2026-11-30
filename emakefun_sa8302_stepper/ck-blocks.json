@@ -1,0 +1,537 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_sa8302_stepper",
+  "display_name": "Emakefun SA8302 半步步进电机",
+  "description": "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "SA8302 半步步进电机"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmSa8302Stepper",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmSa8302Stepper.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EmStepper28",
+      "version": "1.0.0",
+      "headers": [
+        "28BYJ48_Stepper.h"
+      ],
+      "license": "LGPL-2.1-or-later",
+      "reason": "随包驱动 libraries/EmStepper28/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_sa8302_stepper_begin",
+      "display_name": "初始化 SA8302 A %1 B %2 C %3 D %4",
+      "description": "初始化 SA8302 A。使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+      "category": "Emakefun SA8302 半步步进电机",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SA8302 半步步进电机"
+      ],
+      "semantics": {
+        "purpose": "初始化 SA8302 A。使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+        "behavior": "初始化 SA8302 A。使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+        "concepts": [
+          "SA8302 半步步进电机"
+        ],
+        "side_effects": [
+          "初始化 SA8302 A。使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "INA",
+          "kind": "value",
+          "description": "INA",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        },
+        {
+          "name": "INB",
+          "kind": "value",
+          "description": "INB",
+          "check": "Number",
+          "required": true,
+          "default": 6
+        },
+        {
+          "name": "INC",
+          "kind": "value",
+          "description": "INC",
+          "check": "Number",
+          "required": true,
+          "default": 9
+        },
+        {
+          "name": "IND",
+          "kind": "value",
+          "description": "IND",
+          "check": "Number",
+          "required": true,
+          "default": 10
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmSa8302Stepper",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmSa8302Stepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmStepper28",
+          "version": "1.0.0",
+          "headers": [
+            "28BYJ48_Stepper.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "随包驱动 libraries/EmStepper28/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "ina",
+            "description": "INA",
+            "source": {
+              "kind": "input",
+              "name": "INA"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "inb",
+            "description": "INB",
+            "source": {
+              "kind": "input",
+              "name": "INB"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "inc",
+            "description": "INC",
+            "source": {
+              "kind": "input",
+              "name": "INC"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "ind",
+            "description": "IND",
+            "source": {
+              "kind": "input",
+              "name": "IND"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "ina",
+              "resource": {
+                "kind": "input",
+                "name": "INA",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "inb",
+              "resource": {
+                "kind": "input",
+                "name": "INB",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "inc",
+              "resource": {
+                "kind": "input",
+                "name": "INC",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "ind",
+              "resource": {
+                "kind": "input",
+                "name": "IND",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmSa8302Stepper.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmSa8302Stepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 SA8302 A。使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+            "template": "static_assert(({{value:INA}} >= 0 && {{value:INA}} < NUM_DIGITAL_PINS) && ({{value:INB}} >= 0 && {{value:INB}} < NUM_DIGITAL_PINS) && ({{value:INB}} != {{value:INA}}) && ({{value:INC}} >= 0 && {{value:INC}} < NUM_DIGITAL_PINS) && ({{value:INC}} != {{value:INA}}) && ({{value:INC}} != {{value:INB}}) && ({{value:IND}} >= 0 && {{value:IND}} < NUM_DIGITAL_PINS) && ({{value:IND}} != {{value:INA}}) && ({{value:IND}} != {{value:INB}}) && ({{value:IND}} != {{value:INC}}), \"CK_SA8302_STEPPER_PINS: invalid or duplicate pin\");\nCkEmSa8302Stepper::begin({{value:INA}}, {{value:INB}}, {{value:INC}}, {{value:IND}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 SA8302 A。使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+          "message": "初始化 SA8302 A。使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SA8302 半步步进电机 示例",
+          "description": "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+          "expected_behavior": "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_SA8302_STEPPER_PINS",
+          "severity": "error",
+          "message": "接线引脚须为当前板卡范围内、不重复的数字常量。",
+          "cause": "引脚越界、重复或使用了变量。",
+          "recovery": "按板卡引脚图选择不同的有效引脚常量。"
+        }
+      ]
+    },
+    {
+      "type": "emakefun_sa8302_stepper_speed",
+      "display_name": "SA8302 电机轴转速 %1 RPM（减速前）",
+      "description": "SA8302 电机轴转速 参数1 RPM（减速前）。",
+      "category": "Emakefun SA8302 半步步进电机",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SA8302 半步步进电机"
+      ],
+      "semantics": {
+        "purpose": "SA8302 电机轴转速 参数1 RPM（减速前）。",
+        "behavior": "SA8302 电机轴转速 参数1 RPM（减速前）。",
+        "concepts": [
+          "SA8302 半步步进电机"
+        ],
+        "side_effects": [
+          "SA8302 电机轴转速 参数1 RPM（减速前）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "RPM",
+          "kind": "value",
+          "description": "RPM",
+          "check": "Number",
+          "required": true,
+          "default": 200
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmSa8302Stepper",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmSa8302Stepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmStepper28",
+          "version": "1.0.0",
+          "headers": [
+            "28BYJ48_Stepper.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "随包驱动 libraries/EmStepper28/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmSa8302Stepper.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmSa8302Stepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "SA8302 电机轴转速 参数1 RPM（减速前）。",
+            "template": "CkEmSa8302Stepper::speed({{value:RPM}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "SA8302 电机轴转速 参数1 RPM（减速前）。",
+          "message": "SA8302 电机轴转速 参数1 RPM（减速前）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SA8302 半步步进电机 示例",
+          "description": "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+          "expected_behavior": "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_sa8302_stepper_step",
+      "display_name": "SA8302 移动半步数 %1",
+      "description": "SA8302 移动半步数 参数1。",
+      "category": "Emakefun SA8302 半步步进电机",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "SA8302 半步步进电机"
+      ],
+      "semantics": {
+        "purpose": "SA8302 移动半步数 参数1。",
+        "behavior": "SA8302 移动半步数 参数1。",
+        "concepts": [
+          "SA8302 半步步进电机"
+        ],
+        "side_effects": [
+          "SA8302 移动半步数 参数1。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "N",
+          "kind": "value",
+          "description": "N",
+          "check": "Number",
+          "required": true,
+          "default": 64
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmSa8302Stepper",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmSa8302Stepper.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmStepper28",
+          "version": "1.0.0",
+          "headers": [
+            "28BYJ48_Stepper.h"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "reason": "随包驱动 libraries/EmStepper28/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmSa8302Stepper.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmSa8302Stepper.h>"
+          },
+          {
+            "section": "statement",
+            "description": "SA8302 移动半步数 参数1。",
+            "template": "CkEmSa8302Stepper::step({{value:N}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "SA8302 移动半步数 参数1。",
+          "message": "SA8302 移动半步数 参数1。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun SA8302 半步步进电机 示例",
+          "description": "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+          "expected_behavior": "使用厂商 28BYJ-48 半步驱动；64 步电机、64:1 减速箱约 4096 半步/输出轴圈。正负步数控制方向。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

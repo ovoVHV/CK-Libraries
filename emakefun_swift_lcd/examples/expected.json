@@ -1,0 +1,10 @@
+{
+  "board": "arduino:avr:uno",
+  "positive": "demo.ck",
+  "negative": "invalid-pins.ck",
+  "blockId": "emakefun_swift_lcd-invalid-pin",
+  "input": "DC",
+  "invalid": 10,
+  "repair": 9,
+  "errorCode": "CK_SWIFT_LCD_PINS"
+}

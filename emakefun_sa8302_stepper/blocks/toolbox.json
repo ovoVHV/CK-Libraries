@@ -1,0 +1,73 @@
+{
+  "kind": "category",
+  "name": "Emakefun SA8302 半步步进电机",
+  "colour": "#92582B",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_sa8302_stepper_begin",
+      "inputs": {
+        "INA": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 5
+            }
+          }
+        },
+        "INB": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 6
+            }
+          }
+        },
+        "INC": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 9
+            }
+          }
+        },
+        "IND": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_sa8302_stepper_speed",
+      "inputs": {
+        "RPM": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 200
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_sa8302_stepper_step",
+      "inputs": {
+        "N": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 64
+            }
+          }
+        }
+      }
+    }
+  ]
+}

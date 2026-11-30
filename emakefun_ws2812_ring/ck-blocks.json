@@ -1,0 +1,693 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_ws2812_ring",
+  "display_name": "Emakefun WS2812B 可寻址灯环",
+  "description": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "WS2812B 可寻址灯环"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmWs2812Ring",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmWs2812Ring.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "AdafruitNeoPixel",
+      "version": "1.15.2",
+      "headers": [
+        "Adafruit_NeoPixel.h"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "reason": "随包驱动 libraries/AdafruitNeoPixel/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_ws2812_ring_begin",
+      "display_name": "初始化 WS2812B 引脚 %1 灯数 %2",
+      "description": "初始化 WS2812B 引脚。单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+      "category": "Emakefun WS2812B 可寻址灯环",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "WS2812B 可寻址灯环"
+      ],
+      "semantics": {
+        "purpose": "初始化 WS2812B 引脚。单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+        "behavior": "初始化 WS2812B 引脚。单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+        "concepts": [
+          "WS2812B 可寻址灯环"
+        ],
+        "side_effects": [
+          "初始化 WS2812B 引脚。单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "PIN",
+          "kind": "value",
+          "description": "PIN",
+          "check": "Number",
+          "required": true,
+          "default": 6
+        },
+        {
+          "name": "COUNT",
+          "kind": "value",
+          "description": "COUNT",
+          "check": "Number",
+          "required": true,
+          "default": 12
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmWs2812Ring",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmWs2812Ring.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitNeoPixel",
+          "version": "1.15.2",
+          "headers": [
+            "Adafruit_NeoPixel.h"
+          ],
+          "license": "LGPL-3.0-or-later",
+          "reason": "随包驱动 libraries/AdafruitNeoPixel/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "pin",
+            "description": "PIN",
+            "source": {
+              "kind": "input",
+              "name": "PIN"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "pin",
+              "resource": {
+                "kind": "input",
+                "name": "PIN",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmWs2812Ring.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmWs2812Ring.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 WS2812B 引脚。单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+            "template": "static_assert(({{value:PIN}} >= 0 && {{value:PIN}} < NUM_DIGITAL_PINS), \"CK_WS2812_RING_PINS: invalid or duplicate pin\");\nCkEmWs2812Ring::begin({{value:PIN}}, {{value:COUNT}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 WS2812B 引脚。单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "message": "初始化 WS2812B 引脚。单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun WS2812B 可寻址灯环 示例",
+          "description": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "expected_behavior": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_WS2812_RING_PINS",
+          "severity": "error",
+          "message": "接线引脚须为当前板卡范围内、不重复的数字常量。",
+          "cause": "引脚越界、重复或使用了变量。",
+          "recovery": "按板卡引脚图选择不同的有效引脚常量。"
+        }
+      ]
+    },
+    {
+      "type": "emakefun_ws2812_ring_pixel",
+      "display_name": "WS2812B 灯号 %1 红 %2 绿 %3 蓝 %4",
+      "description": "WS2812B 灯号 参数1 红 参数2 绿 参数3 蓝 参数4。",
+      "category": "Emakefun WS2812B 可寻址灯环",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "WS2812B 可寻址灯环"
+      ],
+      "semantics": {
+        "purpose": "WS2812B 灯号 参数1 红 参数2 绿 参数3 蓝 参数4。",
+        "behavior": "WS2812B 灯号 参数1 红 参数2 绿 参数3 蓝 参数4。",
+        "concepts": [
+          "WS2812B 可寻址灯环"
+        ],
+        "side_effects": [
+          "WS2812B 灯号 参数1 红 参数2 绿 参数3 蓝 参数4。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "N",
+          "kind": "value",
+          "description": "N",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "R",
+          "kind": "value",
+          "description": "R",
+          "check": "Number",
+          "required": true,
+          "default": 64
+        },
+        {
+          "name": "G",
+          "kind": "value",
+          "description": "G",
+          "check": "Number",
+          "required": true,
+          "default": 12
+        },
+        {
+          "name": "B",
+          "kind": "value",
+          "description": "B",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmWs2812Ring",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmWs2812Ring.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitNeoPixel",
+          "version": "1.15.2",
+          "headers": [
+            "Adafruit_NeoPixel.h"
+          ],
+          "license": "LGPL-3.0-or-later",
+          "reason": "随包驱动 libraries/AdafruitNeoPixel/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmWs2812Ring.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmWs2812Ring.h>"
+          },
+          {
+            "section": "statement",
+            "description": "WS2812B 灯号 参数1 红 参数2 绿 参数3 蓝 参数4。",
+            "template": "CkEmWs2812Ring::pixel({{value:N}}, {{value:R}}, {{value:G}}, {{value:B}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "WS2812B 灯号 参数1 红 参数2 绿 参数3 蓝 参数4。",
+          "message": "WS2812B 灯号 参数1 红 参数2 绿 参数3 蓝 参数4。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun WS2812B 可寻址灯环 示例",
+          "description": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "expected_behavior": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ws2812_ring_show",
+      "display_name": "WS2812B 刷新灯环",
+      "description": "WS2812B 刷新灯环。",
+      "category": "Emakefun WS2812B 可寻址灯环",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "WS2812B 可寻址灯环"
+      ],
+      "semantics": {
+        "purpose": "WS2812B 刷新灯环。",
+        "behavior": "WS2812B 刷新灯环。",
+        "concepts": [
+          "WS2812B 可寻址灯环"
+        ],
+        "side_effects": [
+          "WS2812B 刷新灯环。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmWs2812Ring",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmWs2812Ring.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitNeoPixel",
+          "version": "1.15.2",
+          "headers": [
+            "Adafruit_NeoPixel.h"
+          ],
+          "license": "LGPL-3.0-or-later",
+          "reason": "随包驱动 libraries/AdafruitNeoPixel/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmWs2812Ring.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmWs2812Ring.h>"
+          },
+          {
+            "section": "statement",
+            "description": "WS2812B 刷新灯环。",
+            "template": "CkEmWs2812Ring::show();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "WS2812B 刷新灯环。",
+          "message": "WS2812B 刷新灯环。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun WS2812B 可寻址灯环 示例",
+          "description": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "expected_behavior": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ws2812_ring_light",
+      "display_name": "WS2812B 亮度 %1（0–255）",
+      "description": "WS2812B 亮度 参数1（0–255）。",
+      "category": "Emakefun WS2812B 可寻址灯环",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "WS2812B 可寻址灯环"
+      ],
+      "semantics": {
+        "purpose": "WS2812B 亮度 参数1（0–255）。",
+        "behavior": "WS2812B 亮度 参数1（0–255）。",
+        "concepts": [
+          "WS2812B 可寻址灯环"
+        ],
+        "side_effects": [
+          "WS2812B 亮度 参数1（0–255）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "N",
+          "kind": "value",
+          "description": "N",
+          "check": "Number",
+          "required": true,
+          "default": 32
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmWs2812Ring",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmWs2812Ring.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitNeoPixel",
+          "version": "1.15.2",
+          "headers": [
+            "Adafruit_NeoPixel.h"
+          ],
+          "license": "LGPL-3.0-or-later",
+          "reason": "随包驱动 libraries/AdafruitNeoPixel/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmWs2812Ring.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmWs2812Ring.h>"
+          },
+          {
+            "section": "statement",
+            "description": "WS2812B 亮度 参数1（0–255）。",
+            "template": "CkEmWs2812Ring::light({{value:N}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "WS2812B 亮度 参数1（0–255）。",
+          "message": "WS2812B 亮度 参数1（0–255）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun WS2812B 可寻址灯环 示例",
+          "description": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "expected_behavior": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ws2812_ring_clear",
+      "display_name": "WS2812B 清除并刷新",
+      "description": "WS2812B 清除并刷新。",
+      "category": "Emakefun WS2812B 可寻址灯环",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "WS2812B 可寻址灯环"
+      ],
+      "semantics": {
+        "purpose": "WS2812B 清除并刷新。",
+        "behavior": "WS2812B 清除并刷新。",
+        "concepts": [
+          "WS2812B 可寻址灯环"
+        ],
+        "side_effects": [
+          "WS2812B 清除并刷新。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmWs2812Ring",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmWs2812Ring.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "AdafruitNeoPixel",
+          "version": "1.15.2",
+          "headers": [
+            "Adafruit_NeoPixel.h"
+          ],
+          "license": "LGPL-3.0-or-later",
+          "reason": "随包驱动 libraries/AdafruitNeoPixel/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmWs2812Ring.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmWs2812Ring.h>"
+          },
+          {
+            "section": "statement",
+            "description": "WS2812B 清除并刷新。",
+            "template": "CkEmWs2812Ring::clear();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "WS2812B 清除并刷新。",
+          "message": "WS2812B 清除并刷新。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun WS2812B 可寻址灯环 示例",
+          "description": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "expected_behavior": "单线 GRB、800 kHz。设置像素后用刷新积木发送。默认 12 颗，索引从 0 开始。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

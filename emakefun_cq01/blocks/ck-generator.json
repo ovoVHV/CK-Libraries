@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_cq01_begin",
+      "kind": "statement",
+      "includes": {
+        "CkEmCq01.h": "#include <CkEmCq01.h>"
+      },
+      "template": "CkEmCq01::begin();\n"
+    },
+    {
+      "type": "emakefun_cq01_sample",
+      "kind": "statement",
+      "includes": {
+        "CkEmCq01.h": "#include <CkEmCq01.h>"
+      },
+      "template": "CkEmCq01::sample();\n"
+    },
+    {
+      "type": "emakefun_cq01_ready",
+      "kind": "expression",
+      "includes": {
+        "CkEmCq01.h": "#include <CkEmCq01.h>"
+      },
+      "template": "CkEmCq01::ready()"
+    },
+    {
+      "type": "emakefun_cq01_co2",
+      "kind": "expression",
+      "includes": {
+        "CkEmCq01.h": "#include <CkEmCq01.h>"
+      },
+      "template": "CkEmCq01::co2()"
+    }
+  ]
+}

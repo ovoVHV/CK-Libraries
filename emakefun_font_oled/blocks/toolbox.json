@@ -1,0 +1,45 @@
+{
+  "kind": "category",
+  "name": "Emakefun SH1106 中文字库 OLED",
+  "colour": "#80518C",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_font_oled_begin"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_font_oled_write",
+      "inputs": {
+        "X": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "Y": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "MSG": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "你好 CK"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_font_oled_clear"
+    }
+  ]
+}

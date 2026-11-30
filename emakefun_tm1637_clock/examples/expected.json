@@ -1,0 +1,10 @@
+{
+  "board": "arduino:avr:uno",
+  "positive": "demo.ck",
+  "negative": "invalid-pins.ck",
+  "blockId": "emakefun_tm1637_clock-invalid-pin",
+  "input": "DIO",
+  "invalid": 4,
+  "repair": 5,
+  "errorCode": "CK_TM1637_CLOCK_PINS"
+}

@@ -1,0 +1,551 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_lcd1602",
+  "display_name": "Emakefun I²C LCD1602 字符屏",
+  "description": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "I²C LCD1602 字符屏"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmLcd1602",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmLcd1602.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EmLiquidCrystal",
+      "version": "1.0.0",
+      "headers": [
+        "LiquidCrystal_I2C.h"
+      ],
+      "license": "Vendor example; see original file notices",
+      "reason": "随包驱动 libraries/EmLiquidCrystal/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_lcd1602_begin",
+      "display_name": "初始化 I²C LCD1602",
+      "description": "初始化 I²C LCD1602。PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+      "category": "Emakefun I²C LCD1602 字符屏",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "I²C LCD1602 字符屏"
+      ],
+      "semantics": {
+        "purpose": "初始化 I²C LCD1602。PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+        "behavior": "初始化 I²C LCD1602。PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+        "concepts": [
+          "I²C LCD1602 字符屏"
+        ],
+        "side_effects": [
+          "初始化 I²C LCD1602。PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmLcd1602",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmLcd1602.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmLiquidCrystal",
+          "version": "1.0.0",
+          "headers": [
+            "LiquidCrystal_I2C.h"
+          ],
+          "license": "Vendor example; see original file notices",
+          "reason": "随包驱动 libraries/EmLiquidCrystal/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "板卡默认 Wire 总线。"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-39",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 39,
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmLcd1602.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmLcd1602.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 I²C LCD1602。PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+            "template": "CkEmLcd1602::begin();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 I²C LCD1602。PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+          "message": "初始化 I²C LCD1602。PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I²C LCD1602 字符屏 示例",
+          "description": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+          "expected_behavior": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_lcd1602_write",
+      "display_name": "LCD1602 列 %1 行 %2 显示 %3",
+      "description": "LCD1602 列 参数1 行 参数2 显示 参数3。",
+      "category": "Emakefun I²C LCD1602 字符屏",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "I²C LCD1602 字符屏"
+      ],
+      "semantics": {
+        "purpose": "LCD1602 列 参数1 行 参数2 显示 参数3。",
+        "behavior": "LCD1602 列 参数1 行 参数2 显示 参数3。",
+        "concepts": [
+          "I²C LCD1602 字符屏"
+        ],
+        "side_effects": [
+          "LCD1602 列 参数1 行 参数2 显示 参数3。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "COL",
+          "kind": "value",
+          "description": "COL",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "ROW",
+          "kind": "value",
+          "description": "ROW",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "MSG",
+          "kind": "value",
+          "description": "MSG",
+          "check": "String",
+          "required": true,
+          "default": "Hello CK"
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmLcd1602",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmLcd1602.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmLiquidCrystal",
+          "version": "1.0.0",
+          "headers": [
+            "LiquidCrystal_I2C.h"
+          ],
+          "license": "Vendor example; see original file notices",
+          "reason": "随包驱动 libraries/EmLiquidCrystal/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmLcd1602.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmLcd1602.h>"
+          },
+          {
+            "section": "statement",
+            "description": "LCD1602 列 参数1 行 参数2 显示 参数3。",
+            "template": "CkEmLcd1602::write({{value:COL}}, {{value:ROW}}, {{value:MSG}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "LCD1602 列 参数1 行 参数2 显示 参数3。",
+          "message": "LCD1602 列 参数1 行 参数2 显示 参数3。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I²C LCD1602 字符屏 示例",
+          "description": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+          "expected_behavior": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_lcd1602_light",
+      "display_name": "LCD1602 背光开关 %1",
+      "description": "LCD1602 背光开关 参数1。",
+      "category": "Emakefun I²C LCD1602 字符屏",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "I²C LCD1602 字符屏"
+      ],
+      "semantics": {
+        "purpose": "LCD1602 背光开关 参数1。",
+        "behavior": "LCD1602 背光开关 参数1。",
+        "concepts": [
+          "I²C LCD1602 字符屏"
+        ],
+        "side_effects": [
+          "LCD1602 背光开关 参数1。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ON",
+          "kind": "value",
+          "description": "ON",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmLcd1602",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmLcd1602.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmLiquidCrystal",
+          "version": "1.0.0",
+          "headers": [
+            "LiquidCrystal_I2C.h"
+          ],
+          "license": "Vendor example; see original file notices",
+          "reason": "随包驱动 libraries/EmLiquidCrystal/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmLcd1602.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmLcd1602.h>"
+          },
+          {
+            "section": "statement",
+            "description": "LCD1602 背光开关 参数1。",
+            "template": "CkEmLcd1602::light({{value:ON}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "LCD1602 背光开关 参数1。",
+          "message": "LCD1602 背光开关 参数1。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I²C LCD1602 字符屏 示例",
+          "description": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+          "expected_behavior": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_lcd1602_clear",
+      "display_name": "LCD1602 清屏",
+      "description": "LCD1602 清屏。",
+      "category": "Emakefun I²C LCD1602 字符屏",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "I²C LCD1602 字符屏"
+      ],
+      "semantics": {
+        "purpose": "LCD1602 清屏。",
+        "behavior": "LCD1602 清屏。",
+        "concepts": [
+          "I²C LCD1602 字符屏"
+        ],
+        "side_effects": [
+          "LCD1602 清屏。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmLcd1602",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmLcd1602.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmLiquidCrystal",
+          "version": "1.0.0",
+          "headers": [
+            "LiquidCrystal_I2C.h"
+          ],
+          "license": "Vendor example; see original file notices",
+          "reason": "随包驱动 libraries/EmLiquidCrystal/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmLcd1602.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmLcd1602.h>"
+          },
+          {
+            "section": "statement",
+            "description": "LCD1602 清屏。",
+            "template": "CkEmLcd1602::clear();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "LCD1602 清屏。",
+          "message": "LCD1602 清屏。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I²C LCD1602 字符屏 示例",
+          "description": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+          "expected_behavior": "PCF8574、地址 0x27。显示两行各 16 个字符，行列从 0 开始。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

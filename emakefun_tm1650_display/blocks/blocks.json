@@ -1,0 +1,78 @@
+[
+  {
+    "type": "emakefun_tm1650_display_begin",
+    "message0": "初始化 TM1650 四位显示",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "初始化 TM1650 四位显示。适用于 TM1650 控制器，使用控制地址 0x24–27 和显示地址 0x34–37。不是 0x70 的 VK16K33。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_tm1650_display_number",
+    "message0": "TM1650 显示整数 %1",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "TM1650 显示整数 参数1。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "N",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_tm1650_display_dot",
+    "message0": "TM1650 点亮小数点 位 %1（0–3） 开关 %2",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "TM1650 点亮小数点 位 参数1（0–3） 开关 参数2。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "POS",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "ON",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_tm1650_display_light",
+    "message0": "TM1650 亮度 %1（0–7）",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "TM1650 亮度 参数1（0–7）。",
+    "helpUrl": "",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "N",
+        "check": "Number"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "emakefun_tm1650_display_clear",
+    "message0": "TM1650 清屏",
+    "inputsInline": true,
+    "colour": "#80518C",
+    "tooltip": "TM1650 清屏。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  }
+]

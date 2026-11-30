@@ -1,0 +1,4 @@
+Upstream: https://emakefun.github.io/emakefun-docsify/zh-cn/ph2.0_sensors/actuators/SA8302/SA8302_for_arduino.zip
+Archive SHA-256: 70c181e53ae36c72ef4126302b82aebad93c14bd1fd75003a57bee0f52d006bf
+Third-party notices: LGPL-2.1-or-later
+Original driver sources; build packaging only.

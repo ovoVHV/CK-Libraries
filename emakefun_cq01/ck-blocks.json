@@ -1,0 +1,569 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_cq01",
+  "display_name": "Emakefun CQ01 二氧化碳",
+  "description": "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "CQ01 二氧化碳"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmCq01",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmCq01.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "CQ01",
+      "version": "1.0.1",
+      "headers": [
+        "cq01.h"
+      ],
+      "license": "MIT",
+      "reason": "随包驱动 libraries/CQ01/；详见 UPSTREAM_NOTICE.txt。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EasyI2c",
+      "version": "1.1.0",
+      "headers": [
+        "easy_i2c.h"
+      ],
+      "license": "MIT",
+      "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_cq01_begin",
+      "display_name": "初始化 CQ01 二氧化碳传感器",
+      "description": "初始化 CQ01 二氧化碳传感器。通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+      "category": "Emakefun CQ01 二氧化碳",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "CQ01 二氧化碳"
+      ],
+      "semantics": {
+        "purpose": "初始化 CQ01 二氧化碳传感器。通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+        "behavior": "初始化 CQ01 二氧化碳传感器。通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+        "concepts": [
+          "CQ01 二氧化碳"
+        ],
+        "side_effects": [
+          "初始化 CQ01 二氧化碳传感器。通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmCq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmCq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "CQ01",
+          "version": "1.0.1",
+          "headers": [
+            "cq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/CQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "板卡默认 Wire 总线。"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-66",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 66,
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmCq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmCq01.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 CQ01 二氧化碳传感器。通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+            "template": "CkEmCq01::begin();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化 CQ01 二氧化碳传感器。通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+          "message": "初始化 CQ01 二氧化碳传感器。通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun CQ01 二氧化碳 示例",
+          "description": "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+          "expected_behavior": "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_cq01_sample",
+      "display_name": "CQ01 更新 CO₂ 浓度",
+      "description": "CQ01 更新 CO₂ 浓度。",
+      "category": "Emakefun CQ01 二氧化碳",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "CQ01 二氧化碳"
+      ],
+      "semantics": {
+        "purpose": "CQ01 更新 CO₂ 浓度。",
+        "behavior": "CQ01 更新 CO₂ 浓度。",
+        "concepts": [
+          "CQ01 二氧化碳"
+        ],
+        "side_effects": [
+          "CQ01 更新 CO₂ 浓度。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmCq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmCq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "CQ01",
+          "version": "1.0.1",
+          "headers": [
+            "cq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/CQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmCq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmCq01.h>"
+          },
+          {
+            "section": "statement",
+            "description": "CQ01 更新 CO₂ 浓度。",
+            "template": "CkEmCq01::sample();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "CQ01 更新 CO₂ 浓度。",
+          "message": "CQ01 更新 CO₂ 浓度。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun CQ01 二氧化碳 示例",
+          "description": "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+          "expected_behavior": "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_cq01_ready",
+      "display_name": "CQ01 最近读数有效？",
+      "description": "CQ01 最近读数有效？。",
+      "category": "Emakefun CQ01 二氧化碳",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "CQ01 二氧化碳"
+      ],
+      "semantics": {
+        "purpose": "CQ01 最近读数有效？。",
+        "behavior": "CQ01 最近读数有效？。",
+        "concepts": [
+          "CQ01 二氧化碳"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "CQ01 最近读数有效？。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmCq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmCq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "CQ01",
+          "version": "1.0.1",
+          "headers": [
+            "cq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/CQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmCq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmCq01.h>"
+          },
+          {
+            "section": "expression",
+            "description": "CQ01 最近读数有效？。",
+            "template": "CkEmCq01::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "CQ01 最近读数有效？。",
+          "message": "CQ01 最近读数有效？。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun CQ01 二氧化碳 示例",
+          "description": "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+          "expected_behavior": "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_cq01_co2",
+      "display_name": "CQ01 二氧化碳（ppm）",
+      "description": "CQ01 二氧化碳（ppm）。",
+      "category": "Emakefun CQ01 二氧化碳",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "CQ01 二氧化碳"
+      ],
+      "semantics": {
+        "purpose": "CQ01 二氧化碳（ppm）。",
+        "behavior": "CQ01 二氧化碳（ppm）。",
+        "concepts": [
+          "CQ01 二氧化碳"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "CQ01 二氧化碳（ppm）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmCq01",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmCq01.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "CQ01",
+          "version": "1.0.1",
+          "headers": [
+            "cq01.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/CQ01/；详见 UPSTREAM_NOTICE.txt。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EasyI2c",
+          "version": "1.1.0",
+          "headers": [
+            "easy_i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/EasyI2c/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmCq01.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmCq01.h>"
+          },
+          {
+            "section": "expression",
+            "description": "CQ01 二氧化碳（ppm）。",
+            "template": "CkEmCq01::co2()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "CQ01 二氧化碳（ppm）。",
+          "message": "CQ01 二氧化碳（ppm）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun CQ01 二氧化碳 示例",
+          "description": "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+          "expected_behavior": "通过 I²C 读取 CO₂（ppm），断线后读数无效。CQ01 与 AQ01 默认地址均为 0x42；请勿直接接在同一总线上。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

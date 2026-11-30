@@ -1,0 +1,935 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_ir_transceiver",
+  "display_name": "Emakefun 红外遥控收发",
+  "description": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "红外遥控收发"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "CkEmIrTransceiver",
+      "version": "1.0.0",
+      "headers": [
+        "CkEmIrTransceiver.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包 CK 积木适配层。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "IRremote",
+      "version": "4.5.0",
+      "headers": [
+        "IRremote.hpp"
+      ],
+      "license": "MIT",
+      "reason": "随包驱动 libraries/IRremote/；详见 UPSTREAM_NOTICE.txt。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_ir_transceiver_begin",
+      "display_name": "初始化红外接收 引脚 %1",
+      "description": "初始化红外接收 引脚。接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+      "category": "Emakefun 红外遥控收发",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "红外遥控收发"
+      ],
+      "semantics": {
+        "purpose": "初始化红外接收 引脚。接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+        "behavior": "初始化红外接收 引脚。接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+        "concepts": [
+          "红外遥控收发"
+        ],
+        "side_effects": [
+          "初始化红外接收 引脚。接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "RX",
+          "kind": "value",
+          "description": "RX",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmIrTransceiver",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmIrTransceiver.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "IRremote",
+          "version": "4.5.0",
+          "headers": [
+            "IRremote.hpp"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/IRremote/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "rx",
+            "description": "RX",
+            "source": {
+              "kind": "input",
+              "name": "RX"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "rx",
+              "resource": {
+                "kind": "input",
+                "name": "RX",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmIrTransceiver.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmIrTransceiver.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化红外接收 引脚。接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+            "template": "static_assert(({{value:RX}} >= 0 && {{value:RX}} < NUM_DIGITAL_PINS), \"CK_IR_TRANSCEIVER_PINS: invalid or duplicate pin\");\nCkEmIrTransceiver::begin({{value:RX}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化红外接收 引脚。接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "message": "初始化红外接收 引脚。接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 红外遥控收发 示例",
+          "description": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "expected_behavior": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_IR_TRANSCEIVER_PINS",
+          "severity": "error",
+          "message": "接线引脚须为当前板卡范围内、不重复的数字常量。",
+          "cause": "引脚越界、重复或使用了变量。",
+          "recovery": "按板卡引脚图选择不同的有效引脚常量。"
+        }
+      ]
+    },
+    {
+      "type": "emakefun_ir_transceiver_poll",
+      "display_name": "红外 收到新帧？",
+      "description": "红外 收到新帧？。",
+      "category": "Emakefun 红外遥控收发",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "红外遥控收发"
+      ],
+      "semantics": {
+        "purpose": "红外 收到新帧？。",
+        "behavior": "红外 收到新帧？。",
+        "concepts": [
+          "红外遥控收发"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "红外 收到新帧？。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmIrTransceiver",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmIrTransceiver.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "IRremote",
+          "version": "4.5.0",
+          "headers": [
+            "IRremote.hpp"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/IRremote/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmIrTransceiver.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmIrTransceiver.h>"
+          },
+          {
+            "section": "expression",
+            "description": "红外 收到新帧？。",
+            "template": "CkEmIrTransceiver::poll()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "红外 收到新帧？。",
+          "message": "红外 收到新帧？。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 红外遥控收发 示例",
+          "description": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "expected_behavior": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ir_transceiver_address",
+      "display_name": "红外 最近地址",
+      "description": "红外 最近地址。",
+      "category": "Emakefun 红外遥控收发",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "红外遥控收发"
+      ],
+      "semantics": {
+        "purpose": "红外 最近地址。",
+        "behavior": "红外 最近地址。",
+        "concepts": [
+          "红外遥控收发"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "红外 最近地址。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmIrTransceiver",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmIrTransceiver.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "IRremote",
+          "version": "4.5.0",
+          "headers": [
+            "IRremote.hpp"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/IRremote/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmIrTransceiver.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmIrTransceiver.h>"
+          },
+          {
+            "section": "expression",
+            "description": "红外 最近地址。",
+            "template": "CkEmIrTransceiver::address()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "红外 最近地址。",
+          "message": "红外 最近地址。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 红外遥控收发 示例",
+          "description": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "expected_behavior": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ir_transceiver_command",
+      "display_name": "红外 最近命令",
+      "description": "红外 最近命令。",
+      "category": "Emakefun 红外遥控收发",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "红外遥控收发"
+      ],
+      "semantics": {
+        "purpose": "红外 最近命令。",
+        "behavior": "红外 最近命令。",
+        "concepts": [
+          "红外遥控收发"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "红外 最近命令。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmIrTransceiver",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmIrTransceiver.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "IRremote",
+          "version": "4.5.0",
+          "headers": [
+            "IRremote.hpp"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/IRremote/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmIrTransceiver.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmIrTransceiver.h>"
+          },
+          {
+            "section": "expression",
+            "description": "红外 最近命令。",
+            "template": "CkEmIrTransceiver::command()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "红外 最近命令。",
+          "message": "红外 最近命令。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 红外遥控收发 示例",
+          "description": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "expected_behavior": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ir_transceiver_repeat",
+      "display_name": "红外 最近帧是重复帧？",
+      "description": "红外 最近帧是重复帧？。",
+      "category": "Emakefun 红外遥控收发",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "红外遥控收发"
+      ],
+      "semantics": {
+        "purpose": "红外 最近帧是重复帧？。",
+        "behavior": "红外 最近帧是重复帧？。",
+        "concepts": [
+          "红外遥控收发"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "红外 最近帧是重复帧？。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmIrTransceiver",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmIrTransceiver.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "IRremote",
+          "version": "4.5.0",
+          "headers": [
+            "IRremote.hpp"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/IRremote/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CkEmIrTransceiver.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmIrTransceiver.h>"
+          },
+          {
+            "section": "expression",
+            "description": "红外 最近帧是重复帧？。",
+            "template": "CkEmIrTransceiver::repeat()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "红外 最近帧是重复帧？。",
+          "message": "红外 最近帧是重复帧？。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 红外遥控收发 示例",
+          "description": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "expected_behavior": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ir_transceiver_sender",
+      "display_name": "初始化红外发射 引脚 %1",
+      "description": "初始化红外发射 引脚 参数1。",
+      "category": "Emakefun 红外遥控收发",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "红外遥控收发"
+      ],
+      "semantics": {
+        "purpose": "初始化红外发射 引脚 参数1。",
+        "behavior": "初始化红外发射 引脚 参数1。",
+        "concepts": [
+          "红外遥控收发"
+        ],
+        "side_effects": [
+          "初始化红外发射 引脚 参数1。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "TX",
+          "kind": "value",
+          "description": "TX",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmIrTransceiver",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmIrTransceiver.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "IRremote",
+          "version": "4.5.0",
+          "headers": [
+            "IRremote.hpp"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/IRremote/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "tx",
+            "description": "TX",
+            "source": {
+              "kind": "input",
+              "name": "TX"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "tx",
+              "resource": {
+                "kind": "input",
+                "name": "TX",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmIrTransceiver.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmIrTransceiver.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化红外发射 引脚 参数1。",
+            "template": "static_assert(({{value:TX}} >= 0 && {{value:TX}} < NUM_DIGITAL_PINS), \"CK_IR_TRANSCEIVER_PINS: invalid or duplicate pin\");\nCkEmIrTransceiver::sender({{value:TX}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "初始化红外发射 引脚 参数1。",
+          "message": "初始化红外发射 引脚 参数1。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 红外遥控收发 示例",
+          "description": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "expected_behavior": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_IR_TRANSCEIVER_PINS",
+          "severity": "error",
+          "message": "接线引脚须为当前板卡范围内、不重复的数字常量。",
+          "cause": "引脚越界、重复或使用了变量。",
+          "recovery": "按板卡引脚图选择不同的有效引脚常量。"
+        }
+      ]
+    },
+    {
+      "type": "emakefun_ir_transceiver_send",
+      "display_name": "发送 NEC 地址 %1 命令 %2 重复 %3",
+      "description": "发送 NEC 地址 参数1 命令 参数2 重复 参数3。",
+      "category": "Emakefun 红外遥控收发",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "红外遥控收发"
+      ],
+      "semantics": {
+        "purpose": "发送 NEC 地址 参数1 命令 参数2 重复 参数3。",
+        "behavior": "发送 NEC 地址 参数1 命令 参数2 重复 参数3。",
+        "concepts": [
+          "红外遥控收发"
+        ],
+        "side_effects": [
+          "发送 NEC 地址 参数1 命令 参数2 重复 参数3。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "ADDR",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "CMD",
+          "kind": "value",
+          "description": "CMD",
+          "check": "Number",
+          "required": true,
+          "default": 69
+        },
+        {
+          "name": "COUNT",
+          "kind": "value",
+          "description": "COUNT",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CkEmIrTransceiver",
+          "version": "1.0.0",
+          "headers": [
+            "CkEmIrTransceiver.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包 CK 积木适配层。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "IRremote",
+          "version": "4.5.0",
+          "headers": [
+            "IRremote.hpp"
+          ],
+          "license": "MIT",
+          "reason": "随包驱动 libraries/IRremote/；详见 UPSTREAM_NOTICE.txt。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "esp32:esp32:esp32c3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CkEmIrTransceiver.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入适配层",
+            "template": "#include <CkEmIrTransceiver.h>"
+          },
+          {
+            "section": "statement",
+            "description": "发送 NEC 地址 参数1 命令 参数2 重复 参数3。",
+            "template": "CkEmIrTransceiver::send({{value:ADDR}}, {{value:CMD}}, {{value:COUNT}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "发送 NEC 地址 参数1 命令 参数2 重复 参数3。",
+          "message": "发送 NEC 地址 参数1 命令 参数2 重复 参数3。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 红外遥控收发 示例",
+          "description": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "expected_behavior": "接收端支持解码、地址、命令和重复帧，发射端支持 NEC。只接一个模块时只使用对应的初始化积木。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_font_oled",
+  "name": "Emakefun SH1106 中文字库 OLED",
+  "version": "1.0.0",
+  "description": "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+  "sentence": "原厂 0.96/1.3 寸 SH1106，屏地址 0x3C、字库 0x51；不适用于没有中文字库 MCU 的普通 OLED。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Display",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/displayers/oled/oled_zh-cn",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmFontOled.h"
+  ],
+  "vendor_category": "显示器",
+  "vendor_category_en": "Displays",
+  "vendor_category_order": 4
+}

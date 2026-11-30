@@ -1,0 +1,4 @@
+Upstream: https://emakefun.github.io/emakefun-docsify/zh-cn/ph2.0_sensors/displayers/lcd1602/Serial_LCD1602_Display.zip
+Archive SHA-256: 73cab59651610863551692fab34e3541f1196f6d62014f2270b993d97108f8d6
+Third-party notices: Vendor example; see original file notices
+Original driver sources; build packaging only.

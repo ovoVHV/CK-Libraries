@@ -1,0 +1,24 @@
+{
+  "id": "emakefun_aq01",
+  "name": "Emakefun AQ01 空气质量",
+  "version": "1.0.0",
+  "description": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+  "sentence": "每次采样三个读数，断线返回无效。CO₂、甲醛为换算值；使用前预热。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Sensors",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/sensors/aq01/aq01",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CkEmAq01.h"
+  ],
+  "vendor_category": "传感器",
+  "vendor_category_en": "Sensors",
+  "vendor_category_order": 2
+}
