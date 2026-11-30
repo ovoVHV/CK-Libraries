@@ -33,6 +33,14 @@
         "EmakefunBmp280Adapter.h": "#include <EmakefunBmp280Adapter.h>"
       },
       "template": "EmakefunBmp280Adapter::readAltitude({{value:SLP}})"
+    },
+    {
+      "type": "emakefun_bmp280_ready",
+      "kind": "expression",
+      "includes": {
+        "EmakefunBmp280Adapter.h": "#include <EmakefunBmp280Adapter.h>"
+      },
+      "template": "EmakefunBmp280Adapter::ready()"
     }
   ]
 }

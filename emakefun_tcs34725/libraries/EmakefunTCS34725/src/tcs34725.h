@@ -74,6 +74,7 @@ typedef enum {
 class TCS34725 {
 public:
   TCS34725();
+  bool ready() const { return _tcs34725Initialised && ioOk; }
 
   boolean begin(tcs34725IntegrationTime_t = TCS34725_INTEGRATIONTIME_50MS,
                 tcs34725Gain_t = TCS34725_GAIN_4X);
@@ -112,5 +113,5 @@ private:
   void disable(void);
   float _powf(const float x, const float y);
 
-  byte *gammatable;
+  bool ioOk = false;
 };

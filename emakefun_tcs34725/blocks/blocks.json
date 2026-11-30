@@ -62,5 +62,14 @@
     "colour": "#0EA5E9",
     "tooltip": "计算环境色温（开尔文 K）。",
     "helpUrl": ""
+  },
+  {
+    "type": "emakefun_tcs34725_ready",
+    "message0": "TCS34725 最近一次通信正常？",
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#0EA5E9",
+    "tooltip": "暗场可以为零，通信失败时读数为零且本状态为假。",
+    "helpUrl": ""
   }
 ]

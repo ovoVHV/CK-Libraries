@@ -49,5 +49,14 @@
     "colour": "#0EA5E9",
     "tooltip": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
     "helpUrl": ""
+  },
+  {
+    "type": "emakefun_bmp280_ready",
+    "message0": "BMP280 最近一次通信正常？",
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#0EA5E9",
+    "tooltip": "初始化或最近一次读取成功；无效测量返回 NaN。",
+    "helpUrl": ""
   }
 ]

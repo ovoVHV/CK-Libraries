@@ -106,11 +106,38 @@
         }
       ],
       "hardware": {
-        "resources": [],
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "使用主控默认 Wire 总线。"
+          }
+        ],
         "claims": {
           "version": 1,
           "coverage": "partial",
-          "templates": []
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "value": 41,
+                "valueType": "integer"
+              }
+            }
+          ]
         },
         "boards": [
           "arduino:avr:uno",
@@ -859,6 +886,123 @@
           "id": "demo",
           "title": "Emakefun TCS34725 颜色识别 随包示例",
           "description": "计算环境色温（开尔文 K）。",
+          "expected_behavior": "演示 Emakefun TCS34725 颜色识别 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_tcs34725_ready",
+      "display_name": "TCS34725 最近一次通信正常？",
+      "description": "暗场可以为零，通信失败时读数为零且本状态为假。",
+      "category": "Emakefun TCS34725 颜色识别",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "TCS34725",
+        "颜色",
+        "RGB",
+        "色温",
+        "照度",
+        "emakefun_tcs34725"
+      ],
+      "semantics": {
+        "purpose": "暗场可以为零，通信失败时读数为零且本状态为假。",
+        "behavior": "暗场可以为零，通信失败时读数为零且本状态为假。",
+        "concepts": [
+          "Emakefun TCS34725 颜色识别",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "暗场可以为零，通信失败时读数为零且本状态为假。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunTcs34725Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunTcs34725Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunTcs34725Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunTCS34725",
+          "version": "1.0.0",
+          "headers": [
+            "tcs34725.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 Emakefun TCS34725 驱动内置于 libraries/EmakefunTCS34725/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun TCS34725 I2C 颜色识别传感器（固定地址 0x29），读取 R/G/B 色彩分量、环境透明光通量、照度与色温。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunTcs34725Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunTcs34725Adapter.h",
+            "template": "#include <EmakefunTcs34725Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "暗场可以为零，通信失败时读数为零且本状态为假。",
+            "template": "EmakefunTcs34725Adapter::inst().ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "暗场可以为零，通信失败时读数为零且本状态为假。",
+          "message": "暗场可以为零，通信失败时读数为零且本状态为假。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun TCS34725 颜色识别 随包示例",
+          "description": "暗场可以为零，通信失败时读数为零且本状态为假。",
           "expected_behavior": "演示 Emakefun TCS34725 颜色识别 的初始化与基本读写/控制。",
           "project": "examples/demo.ck",
           "boards": [

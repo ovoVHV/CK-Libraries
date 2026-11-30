@@ -234,6 +234,7 @@ public:
    * @param eSdo Pin sdo status
    */
   DFRobot_BMP280_IIC(TwoWire *pWire, eSdo_t eSdo);
+  void setAddress(uint8_t address) { _addr = address; }
 
 protected:
   void    writeReg(uint8_t reg, uint8_t *pBuf, uint16_t len);

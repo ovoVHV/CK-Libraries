@@ -1,11 +1,7 @@
 #include "BMP280.h"
 
 const DFRobot_BMP280::sRegs_t PROGMEM   _sRegs = DFRobot_BMP280::sRegs_t();
-#ifdef __AVR__
-typedef uint16_t    platformBitWidth_t;
-#else
-typedef uint32_t    platformBitWidth_t;
-#endif
+typedef uintptr_t platformBitWidth_t;
 
 const platformBitWidth_t    _regsAddr = (platformBitWidth_t) &_sRegs;
 
@@ -36,12 +32,19 @@ DFRobot_BMP280::eStatus_t DFRobot_BMP280::begin()
   uint8_t   temp = getReg(regOffset(&_sRegs.chip_id));
   if((temp == BMP280_REG_CHIP_ID_DEFAULT) && (lastOperateStatus == eStatusOK)) {
     reset();
+    if(lastOperateStatus != eStatusOK) return lastOperateStatus;
     delay(200);
     getCalibrate();
+    if(lastOperateStatus != eStatusOK) return lastOperateStatus;
+    if(!_sCalib.p1) return lastOperateStatus = eStatusErr;
     setCtrlMeasSamplingPress(eSampling_X8);
+    if(lastOperateStatus != eStatusOK) return lastOperateStatus;
     setCtrlMeasSamplingTemp(eSampling_X8);
+    if(lastOperateStatus != eStatusOK) return lastOperateStatus;
     setConfigFilter(eConfigFilter_off);
+    if(lastOperateStatus != eStatusOK) return lastOperateStatus;
     setConfigTStandby(eConfigTStandby_125);
+    if(lastOperateStatus != eStatusOK) return lastOperateStatus;
     setCtrlMeasMode(eCtrlMeasMode_normal);    // set control measurement mode to make these settings effective
   } else
     lastOperateStatus = eStatusErrDeviceNotDetected;
@@ -66,6 +69,7 @@ float DFRobot_BMP280::getTemperature()
 uint32_t DFRobot_BMP280::getPressure()
 {
   getTemperature();   // update _t_fine
+  if(lastOperateStatus != eStatusOK) return 0;
   int32_t   raw = getPressureRaw();
   int64_t   rslt = 0;
   int64_t   v1, v2;
@@ -76,8 +80,10 @@ uint32_t DFRobot_BMP280::getPressure()
     v2 = v2 + (((int64_t) _sCalib.p4) << 35);
     v1 = ((v1 * v1 * (int64_t) _sCalib.p3) >> 8) + ((v1 * (int64_t) _sCalib.p2) << 12);
     v1 = (((((int64_t) 1) << 47) + v1)) * ((int64_t) _sCalib.p1) >> 33;
-    if(v1 == 0)
+    if(v1 == 0) {
+      lastOperateStatus = eStatusErr;
       return 0;
+    }
     rslt = 1048576 - raw;
     rslt = (((rslt << 31) - v2) * 3125) / v1;
     v1 = (((int64_t) _sCalib.p9) * (rslt >> 13) * (rslt >> 13)) >> 25;
@@ -90,7 +96,8 @@ uint32_t DFRobot_BMP280::getPressure()
 
 float DFRobot_BMP280::calAltitude(float seaLevelPressure, uint32_t pressure)
 {
-  return 44330 * (1.0f - pow(pressure / 100 / seaLevelPressure, 0.1903));
+  if (!pressure || !(seaLevelPressure > 0) || !isfinite(seaLevelPressure)) return NAN;
+  return 44330 * (1.0f - pow(pressure / 100.0f / seaLevelPressure, 0.1903));
 }
 
 void DFRobot_BMP280::reset()
@@ -142,21 +149,21 @@ void DFRobot_BMP280::getCalibrate()
 
 int32_t DFRobot_BMP280::getTemperatureRaw()
 {
-  sRegTemp_t    sReg;
+  sRegTemp_t    sReg = {};
   readReg(regOffset(&_sRegs.temp), (uint8_t*) &sReg, sizeof(sReg));
   return (((uint32_t) sReg.msb << 12) | ((uint32_t) sReg.lsb << 4) | ((uint32_t) sReg.xlsb));
 }
 
 int32_t DFRobot_BMP280::getPressureRaw()
 {
-  sRegPress_t   sReg;
+  sRegPress_t   sReg = {};
   readReg(regOffset(&_sRegs.press), (uint8_t*) &sReg, sizeof(sReg));
   return (((uint32_t) sReg.msb << 12) | ((uint32_t) sReg.lsb << 4) | ((uint32_t) sReg.xlsb));
 }
 
 uint8_t DFRobot_BMP280::getReg(uint8_t reg)
 {
-  uint8_t   temp;
+  uint8_t   temp = 0;
   readReg(reg, (uint8_t*) &temp, sizeof(temp));
   return temp;
 }
@@ -165,8 +172,9 @@ void DFRobot_BMP280::writeRegBits(uint8_t reg, uint8_t field, uint8_t val)
 {
   __DBG_CODE(Serial.print("reg: "); Serial.print(reg, HEX); Serial.print(" flied: "); Serial.print(field, HEX); Serial.print(" val: "); Serial.print(val, HEX));
 
-  uint8_t   temp;
+  uint8_t   temp = 0;
   readReg(reg, (uint8_t*) &temp, sizeof(temp));
+  if(lastOperateStatus != eStatusOK) return;
   temp &= ~field;
   temp |= val;
   writeReg(reg, (uint8_t*) &temp, sizeof(temp));
@@ -190,9 +198,12 @@ void DFRobot_BMP280_IIC::readReg(uint8_t reg, uint8_t *pBuf, uint16_t len)
   if(_pWire->endTransmission() != 0)
     return;
 
-  _pWire->requestFrom(_addr, len);
-  for(uint8_t i = 0; i < len; i ++)
-    pBuf[i] = _pWire->read();
+  if (_pWire->requestFrom(_addr, (uint8_t)len) != len) return;
+  for(uint16_t i = 0; i < len; i ++) {
+    int value = _pWire->read();
+    if (value < 0) return;
+    pBuf[i] = (uint8_t)value;
+  }
   lastOperateStatus = eStatusOK;
 }
 

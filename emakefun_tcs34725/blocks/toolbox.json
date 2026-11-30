@@ -30,6 +30,10 @@
     {
       "kind": "block",
       "type": "emakefun_tcs34725_cct"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_tcs34725_ready"
     }
   ]
 }

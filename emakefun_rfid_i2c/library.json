@@ -1,7 +1,7 @@
 {
   "id": "emakefun_rfid_i2c",
   "name": "Emakefun RFID-I2C 模块",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun RC522 I2C 非接触式 RFID 读卡模块（默认地址 0x28），支持检卡与读取卡片十六进制 UID。",
   "sentence": "Emakefun RC522 I2C 非接触式 RFID 读卡模块（默认地址 0x28），支持检卡与读取卡片十六进制 UID。",
   "author": "CKYAN",

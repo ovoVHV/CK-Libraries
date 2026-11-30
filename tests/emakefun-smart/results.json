@@ -1,4 +1,64 @@
 {
+  "emakefun_bmp280": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 5,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_bmp280.txt",
+        "compilerOutput": "Sketch uses 10480 bytes (32%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 471 bytes (22%) of dynamic memory, leaving 1577 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 362943 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22528 bytes (6%) of dynamic memory, leaving 305152 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 352030 bytes (26%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 14068 bytes (4%) of dynamic memory, leaving 313612 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "08e1f0f857ac83bd5f7c660cbe66e3fe9e48b381fb662fbaa36f00737597e16e",
+    "allBlocksSha256": "2a5d5550ffb29a187cfeead3122cefc746f15fe972e8ad869326fda612da2b2f"
+  },
+  "emakefun_tcs34725": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 8,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_tcs34725.txt",
+        "compilerOutput": "Sketch uses 8870 bytes (27%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 418 bytes (20%) of dynamic memory, leaving 1630 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 362943 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22528 bytes (6%) of dynamic memory, leaving 305152 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 352030 bytes (26%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 14068 bytes (4%) of dynamic memory, leaving 313612 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "3d0d231b9cc4084d94b3f2b33cc43b5547f74f84bf17e5574ddcbe14841b8e72",
+    "allBlocksSha256": "99dac63b38c7d7e53d9c22dc5416c3e18260e06d50c5088a57439a045eec843c"
+  },
   "emakefun_color_nlcs11": {
     "install": {
       "board": "arduino:avr:uno",
@@ -502,6 +562,36 @@
     },
     "demoSha256": "82fd3b8417f82d2593e5fa88862bef8bdbcd68c333cf5ef263119202f31afef7",
     "allBlocksSha256": "4575679f7902d93cdbdcd8fc025e9c6d0311e2bd92f5ce79c2570dcf3c44d600"
+  },
+  "emakefun_rfid_i2c": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 3,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_rfid_i2c.txt",
+        "compilerOutput": "In file included from ${CK_LIBRARIES}\\emakefun_rfid_i2c\\libraries\\Emakefun_RFID\\src\\Emakefun_RFID.h:82:0,\n                 from ${CK_LIBRARIES}\\emakefun_rfid_i2c\\libraries\\Emakefun_RFID\\src\\Emakefun_RFID.cpp:10:\n${LOCALAPPDATA}\\CK64ArchiveQA\\toolbar\\assets\\packages\\arduino\\hardware\\avr\\1.8.6\\libraries\\Wire\\src/Wire.h: In member function 'byte MFRC522::PCD_ReadRegister(byte)':\n${LOCALAPPDATA}\\CK64ArchiveQA\\toolbar\\assets\\packages\\arduino\\hardware\\avr\\1.8.6\\libraries\\Wire\\src/Wire.h:68:13: note: candidate 1: uint8_t TwoWire::requestFrom(int, int)\n     uint8_t requestFrom(int, int);\n             ^~~~~~~~~~~\n${LOCALAPPDATA}\\CK64ArchiveQA\\toolbar\\assets\\packages\\arduino\\hardware\\avr\\1.8.6\\libraries\\Wire\\src/Wire.h:65:13: note: candidate 2: uint8_t TwoWire::requestFrom(uint8_t, uint8_t)\n     uint8_t requestFrom(uint8_t, uint8_t);\n             ^~~~~~~~~~~\nSketch uses 7624 bytes (23%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 433 bytes (21%) of dynamic memory, leaving 1615 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 368051 bytes (28%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22240 bytes (6%) of dynamic memory, leaving 305440 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 355366 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13812 bytes (4%) of dynamic memory, leaving 313868 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "14775641c4389e03519866f325f0b6b45e94ad7bb35ef8fbdb309d652f6f3a1f",
+    "allBlocksSha256": "9a014547522affd9d78739a618d26ef719783da9e5653dbf707b230cf425155c"
   },
   "emakefun_nfc_pn532": {
     "install": {

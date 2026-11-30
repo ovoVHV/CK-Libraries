@@ -960,7 +960,7 @@
     {
       "id": "emakefun_bmp280",
       "name": "Emakefun BMP280 大气压传感器",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "CKYAN",
       "description": "Emakefun BMP280 I2C 数字气压与温度传感器（默认地址 0x76），读取温度、气压（Pa）及相对海拔（m）。",
       "subdir": "emakefun_bmp280",
@@ -1510,7 +1510,7 @@
     {
       "id": "emakefun_rfid_i2c",
       "name": "Emakefun RFID-I2C 模块",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "CKYAN",
       "description": "Emakefun RC522 I2C 非接触式 RFID 读卡模块（默认地址 0x28），支持检卡与读取卡片十六进制 UID。",
       "subdir": "emakefun_rfid_i2c",
@@ -1570,7 +1570,7 @@
     {
       "id": "emakefun_tcs34725",
       "name": "Emakefun TCS34725 颜色识别",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "CKYAN",
       "description": "Emakefun TCS34725 I2C 颜色识别传感器（固定地址 0x29），读取 R/G/B 色彩分量、环境透明光通量、照度与色温。",
       "subdir": "emakefun_tcs34725",

@@ -57,6 +57,14 @@
         "EmakefunTcs34725Adapter.h": "#include <EmakefunTcs34725Adapter.h>"
       },
       "template": "EmakefunTcs34725Adapter::readColorTemp()"
+    },
+    {
+      "type": "emakefun_tcs34725_ready",
+      "kind": "expression",
+      "includes": {
+        "EmakefunTcs34725Adapter.h": "#include <EmakefunTcs34725Adapter.h>"
+      },
+      "template": "EmakefunTcs34725Adapter::inst().ready()"
     }
   ]
 }

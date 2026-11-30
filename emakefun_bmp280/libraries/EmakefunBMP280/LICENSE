@@ -1,1 +1,1 @@
-MIT License
+Vendor example BMP280.h / BMP280.cpp contains no explicit grant. DFRobot_BMP280 source headers identify MIT, while the DFRobot repository LICENSE is LGPL-2.1. The applicable grant for this vendor derivative is unverified; see COPYING.upstream-LGPL-2.1 and the validation report. Do not treat the CK adapter license as a grant for these sources.

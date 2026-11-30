@@ -19,7 +19,7 @@ void TCS34725::writeReg(uint8_t reg, uint32_t value) {
   Wire.send(TCS34725_COMMAND_BIT | reg);
   Wire.send(value & 0xFF);
 #endif
-  Wire.endTransmission();
+  if (Wire.endTransmission() != 0) ioOk = false;
 }
 
 uint8_t TCS34725::readReg(uint8_t reg) {
@@ -30,9 +30,9 @@ uint8_t TCS34725::readReg(uint8_t reg) {
 #else
   Wire.send(TCS34725_COMMAND_BIT | reg);
 #endif
-  Wire.endTransmission();
-
-  Wire.requestFrom(TCS34725_ADDRESS, 1);
+  if (Wire.endTransmission() != 0 || Wire.requestFrom(TCS34725_ADDRESS, 1) != 1 || Wire.available() < 1) {
+    ioOk = false; return 0;
+  }
 #if ARDUINO >= 100
   return Wire.read();
 #else
@@ -48,13 +48,13 @@ uint16_t TCS34725::readRegWord(uint8_t reg) {
   Wire.beginTransmission(TCS34725_ADDRESS);
 
 #if ARDUINO >= 100
-  Wire.write(TCS34725_COMMAND_BIT | reg);
+  Wire.write(TCS34725_COMMAND_BIT | 0x20 | reg); // Auto-increment for a two-byte word.
 #else
   Wire.send(TCS34725_COMMAND_BIT | reg);
 #endif
-  Wire.endTransmission();
-
-  Wire.requestFrom(TCS34725_ADDRESS, 2);
+  if (Wire.endTransmission() != 0 || Wire.requestFrom(TCS34725_ADDRESS, 2) != 2 || Wire.available() < 2) {
+    ioOk = false; return 0;
+  }
 #if ARDUINO >= 100
   t = Wire.read();
   x = Wire.read();
@@ -93,6 +93,8 @@ boolean TCS34725::begin(tcs34725IntegrationTime_t it, tcs34725Gain_t gain) {
   _tcs34725Gain = gain;
 
   /* Make sure we're actually connected */
+  _tcs34725Initialised = false;
+  ioOk = true;
   uint8_t x = readReg(TCS34725_ID);
   if ((x != 0x44) && (x != 0x10)) {
     return false;
@@ -106,23 +108,14 @@ boolean TCS34725::begin(tcs34725IntegrationTime_t it, tcs34725Gain_t gain) {
   /* Note: by default, the device is in power down mode on bootup */
   enable();
 
-  gammatable = (byte *)malloc(256 * sizeof(byte));
-  for (int i = 0; i < 256; i++) {
-    float x = i;
-    x /= 255;
-    x = pow(x, 2.5);
-    x *= 255;
-    // Serial.println(i);
-    gammatable[i] = (int)(x + 0.5);
-  }
-
-  return true;
+  _tcs34725Initialised = ioOk;
+  return ready();
 }
 
 void TCS34725::setIntegrationTime(tcs34725IntegrationTime_t it) {
 
   if (!_tcs34725Initialised)
-    begin();
+    if (!begin()) return;
 
   /* Update the timing register */
   writeReg(TCS34725_ATIME, it);
@@ -134,13 +127,22 @@ void TCS34725::setIntegrationTime(tcs34725IntegrationTime_t it) {
 void TCS34725::setGain(tcs34725Gain_t gain) {
 
   if (!_tcs34725Initialised)
-    begin();
+    if (!begin()) return;
 
   /* Update the timing register */
   writeReg(TCS34725_CONTROL, gain);
 
   /* Update value placeholders */
   _tcs34725Gain = gain;
+}
+
+static uint8_t channel(uint16_t value, uint16_t clear) {
+  if (!clear) return 0;
+  if (value >= clear) return 255;
+  return (uint32_t(value) * 256) / clear;
+}
+static uint8_t gammaChannel(uint8_t value) {
+  return uint8_t(255.0f * powf(value / 255.0f, 2.5f) + 0.5f);
 }
 
 uint16_t TCS34725::getRed() {
@@ -153,7 +155,7 @@ uint16_t TCS34725::getRed() {
   fr = r;
   fc = c;
 
-  return (uint16_t)((fr / fc) * 256);
+  return channel(r, c);
 }
 
 uint16_t TCS34725::getGreen() {
@@ -166,7 +168,7 @@ uint16_t TCS34725::getGreen() {
   fg = g;
   fc = c;
 
-  return (uint16_t)((fg / fc) * 256);
+  return channel(g, c);
 }
 
 uint16_t TCS34725::getBlue() {
@@ -179,28 +181,28 @@ uint16_t TCS34725::getBlue() {
   fb = b;
   fc = c;
 
-  return (uint16_t)((fb / fc) * 256);
+  return channel(b, c);
 }
 
 uint16_t TCS34725::getRedToGamma() {
 
   uint16_t r = getRed();
 
-  return (uint16_t)gammatable[r];
+  return gammaChannel(r);
 }
 
 uint16_t TCS34725::getGreenToGamma() {
 
   uint16_t g = getGreen();
 
-  return (uint16_t)gammatable[g];
+  return gammaChannel(g);
 }
 
 uint16_t TCS34725::getBlueToGamma() {
 
   uint16_t b = getBlue();
 
-  return (uint16_t)gammatable[b];
+  return gammaChannel(b);
 }
 
 uint32_t TCS34725::getColor() {
@@ -215,9 +217,7 @@ uint32_t TCS34725::getColor() {
   fb = b;
   fc = c;
 
-  r = (uint16_t)((fr / fc) * 256);
-  g = (uint16_t)((fg / fc) * 256);
-  b = (uint16_t)((fb / fc) * 256);
+  r = channel(r,c); g = channel(g,c); b = channel(b,c);
 
   return ((uint32_t)r << 16) | ((uint32_t)g << 8) | (uint32_t)b;
 }
@@ -234,9 +234,7 @@ uint32_t TCS34725::getColorToGamma() {
   fb = b;
   fc = c;
 
-  r = (uint16_t)gammatable[(int)(((fr / fc) * 256))];
-  g = (uint16_t)gammatable[(int)(((fg / fc) * 256))];
-  b = (uint16_t)gammatable[(int)(((fb / fc) * 256))];
+  r = gammaChannel(channel(r,c)); g = gammaChannel(channel(g,c)); b = gammaChannel(channel(b,c));
 
   return ((uint32_t)r << 16) | ((uint32_t)g << 8) | (uint32_t)b;
 }
@@ -244,28 +242,16 @@ uint32_t TCS34725::getColorToGamma() {
 void TCS34725::getRGBC(uint16_t *r, uint16_t *g, uint16_t *b, uint16_t *c,
                        bool wait) {
 
-  if (!_tcs34725Initialised)
-    begin();
-
-  if (c)
-    *c = readRegWord(TCS34725_CDATAL);
-  else
-    readRegWord(TCS34725_CDATAL);
-
-  if (r)
-    *r = readRegWord(TCS34725_RDATAL);
-  else
-    readRegWord(TCS34725_RDATAL);
-
-  if (g)
-    *g = readRegWord(TCS34725_GDATAL);
-  else
-    readRegWord(TCS34725_GDATAL);
-
-  if (b)
-    *b = readRegWord(TCS34725_BDATAL);
-  else
-    readRegWord(TCS34725_BDATAL);
+  ioOk = _tcs34725Initialised;
+  uint16_t clear = ioOk ? readRegWord(TCS34725_CDATAL) : 0;
+  uint16_t red = r && ioOk ? readRegWord(TCS34725_RDATAL) : 0;
+  uint16_t green = g && ioOk ? readRegWord(TCS34725_GDATAL) : 0;
+  uint16_t blue = b && ioOk ? readRegWord(TCS34725_BDATAL) : 0;
+  if (r) *r = ioOk ? red : 0;
+  if (g) *g = ioOk ? green : 0;
+  if (b) *b = ioOk ? blue : 0;
+  if (c) *c = ioOk ? clear : 0;
+  if (!ioOk) return;
 
   if (wait) {
     /*Set a delay for the integration time */
@@ -292,7 +278,6 @@ void TCS34725::getRGBC(uint16_t *r, uint16_t *g, uint16_t *b, uint16_t *c,
   }
 
   // time = millis();
-  this->lock();
 }
 
 uint16_t TCS34725::calculateColorTemperature(uint16_t r, uint16_t g,
@@ -312,10 +297,12 @@ uint16_t TCS34725::calculateColorTemperature(uint16_t r, uint16_t g,
   Z = (-0.68202F * r) + (0.77073F * g) + (0.56332F * b);
 
   /* 2. Calculate the chromaticity co-ordinates      */
+  if (X + Y + Z == 0) return 0;
   xc = (X) / (X + Y + Z);
   yc = (Y) / (X + Y + Z);
 
   /* 3. Use McCamy's formula to determine the CCT    */
+  if (yc == 0.1858F) return 0;
   n = (xc - 0.3320F) / (0.1858F - yc);
 
   /* Calculate the final CCT */
@@ -323,7 +310,7 @@ uint16_t TCS34725::calculateColorTemperature(uint16_t r, uint16_t g,
         5520.33F;
 
   /* Return the results in degrees Kelvin */
-  return (uint16_t)cct;
+  return !(cct > 0) ? 0 : cct >= 65535 ? 65535 : (uint16_t)cct;
 }
 
 uint16_t TCS34725::calculateLux(uint16_t r, uint16_t g, uint16_t b) {
@@ -334,7 +321,7 @@ uint16_t TCS34725::calculateLux(uint16_t r, uint16_t g, uint16_t b) {
   /* based exclusively on clear since this might be more reliable?      */
   illuminance = (-0.32466F * r) + (1.57837F * g) + (-0.73191F * b);
 
-  return (uint16_t)illuminance;
+  return !(illuminance > 0) ? 0 : illuminance >= 65535 ? 65535 : (uint16_t)illuminance;
 }
 
 void TCS34725::lock() {
