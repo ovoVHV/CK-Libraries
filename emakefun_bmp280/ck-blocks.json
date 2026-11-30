@@ -158,11 +158,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。",
+          "message": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun BMP280 大气压传感器 随包示例",
+          "description": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。",
+          "expected_behavior": "演示 Emakefun BMP280 大气压传感器 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -172,7 +183,7 @@
       "display_name": "BMP280 读取温度 (°C)",
       "description": "读取 BMP280 测量温度（摄氏度）。",
       "category": "Emakefun BMP280 大气压传感器",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "BMP280",
@@ -265,11 +276,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "读取 BMP280 测量温度（摄氏度）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "读取 BMP280 测量温度（摄氏度）。",
+          "message": "读取 BMP280 测量温度（摄氏度）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun BMP280 大气压传感器 随包示例",
+          "description": "读取 BMP280 测量温度（摄氏度）。",
+          "expected_behavior": "演示 Emakefun BMP280 大气压传感器 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -279,7 +301,7 @@
       "display_name": "BMP280 读取气压 (Pa)",
       "description": "读取 BMP280 大气压数值（单位 Pa）。",
       "category": "Emakefun BMP280 大气压传感器",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "BMP280",
@@ -372,11 +394,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "读取 BMP280 大气压数值（单位 Pa）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "读取 BMP280 大气压数值（单位 Pa）。",
+          "message": "读取 BMP280 大气压数值（单位 Pa）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun BMP280 大气压传感器 随包示例",
+          "description": "读取 BMP280 大气压数值（单位 Pa）。",
+          "expected_behavior": "演示 Emakefun BMP280 大气压传感器 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -386,7 +419,7 @@
       "display_name": "BMP280 计算海拔 (海平面气压hPa %1)",
       "description": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
       "category": "Emakefun BMP280 大气压传感器",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "BMP280",
@@ -488,11 +521,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
+          "message": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun BMP280 大气压传感器 随包示例",
+          "description": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
+          "expected_behavior": "演示 Emakefun BMP280 大气压传感器 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

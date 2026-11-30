@@ -156,11 +156,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。",
+          "message": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun QMC5883L 电子罗盘 随包示例",
+          "description": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。",
+          "expected_behavior": "演示 Emakefun QMC5883L 电子罗盘 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -278,11 +289,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "设置所在地磁偏角补偿（度、分）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "设置所在地磁偏角补偿（度、分）。",
+          "message": "设置所在地磁偏角补偿（度、分）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun QMC5883L 电子罗盘 随包示例",
+          "description": "设置所在地磁偏角补偿（度、分）。",
+          "expected_behavior": "演示 Emakefun QMC5883L 电子罗盘 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -383,11 +405,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "从传感器读取最新一帧三轴磁场与方位角。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "从传感器读取最新一帧三轴磁场与方位角。",
+          "message": "从传感器读取最新一帧三轴磁场与方位角。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun QMC5883L 电子罗盘 随包示例",
+          "description": "从传感器读取最新一帧三轴磁场与方位角。",
+          "expected_behavior": "演示 Emakefun QMC5883L 电子罗盘 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -397,7 +430,7 @@
       "display_name": "QMC5883L 方位角 (°)",
       "description": "返回当前方位角（0~359 度）。",
       "category": "Emakefun QMC5883L 电子罗盘",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "QMC5883L",
@@ -489,11 +522,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回当前方位角（0~359 度）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回当前方位角（0~359 度）。",
+          "message": "返回当前方位角（0~359 度）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun QMC5883L 电子罗盘 随包示例",
+          "description": "返回当前方位角（0~359 度）。",
+          "expected_behavior": "演示 Emakefun QMC5883L 电子罗盘 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -503,7 +547,7 @@
       "display_name": "QMC5883L X轴磁场强度",
       "description": "返回 X 轴磁场读数。",
       "category": "Emakefun QMC5883L 电子罗盘",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "QMC5883L",
@@ -595,11 +639,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回 X 轴磁场读数。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回 X 轴磁场读数。",
+          "message": "返回 X 轴磁场读数。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun QMC5883L 电子罗盘 随包示例",
+          "description": "返回 X 轴磁场读数。",
+          "expected_behavior": "演示 Emakefun QMC5883L 电子罗盘 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -609,7 +664,7 @@
       "display_name": "QMC5883L Y轴磁场强度",
       "description": "返回 Y 轴磁场读数。",
       "category": "Emakefun QMC5883L 电子罗盘",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "QMC5883L",
@@ -701,11 +756,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回 Y 轴磁场读数。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回 Y 轴磁场读数。",
+          "message": "返回 Y 轴磁场读数。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun QMC5883L 电子罗盘 随包示例",
+          "description": "返回 Y 轴磁场读数。",
+          "expected_behavior": "演示 Emakefun QMC5883L 电子罗盘 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -715,7 +781,7 @@
       "display_name": "QMC5883L Z轴磁场强度",
       "description": "返回 Z 轴磁场读数。",
       "category": "Emakefun QMC5883L 电子罗盘",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "QMC5883L",
@@ -807,11 +873,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回 Z 轴磁场读数。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回 Z 轴磁场读数。",
+          "message": "返回 Z 轴磁场读数。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun QMC5883L 电子罗盘 随包示例",
+          "description": "返回 Z 轴磁场读数。",
+          "expected_behavior": "演示 Emakefun QMC5883L 电子罗盘 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

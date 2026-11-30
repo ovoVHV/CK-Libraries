@@ -174,11 +174,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 Emakefun ESP32-C2 AT 模块。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 Emakefun ESP32-C2 AT 模块。",
+          "message": "初始化 Emakefun ESP32-C2 AT 模块。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP32-C2 MQTT 模块 随包示例",
+          "description": "初始化 Emakefun ESP32-C2 AT 模块。",
+          "expected_behavior": "演示 Emakefun ESP32-C2 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -297,11 +308,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "连接 WiFi 热点。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "连接 WiFi 热点。",
+          "message": "连接 WiFi 热点。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP32-C2 MQTT 模块 随包示例",
+          "description": "连接 WiFi 热点。",
+          "expected_behavior": "演示 Emakefun ESP32-C2 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -444,11 +466,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "配置用户凭据并连接到 MQTT 服务器。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "配置用户凭据并连接到 MQTT 服务器。",
+          "message": "配置用户凭据并连接到 MQTT 服务器。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP32-C2 MQTT 模块 随包示例",
+          "description": "配置用户凭据并连接到 MQTT 服务器。",
+          "expected_behavior": "演示 Emakefun ESP32-C2 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -559,11 +592,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "订阅指定 MQTT 主题。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "订阅指定 MQTT 主题。",
+          "message": "订阅指定 MQTT 主题。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP32-C2 MQTT 模块 随包示例",
+          "description": "订阅指定 MQTT 主题。",
+          "expected_behavior": "演示 Emakefun ESP32-C2 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -682,11 +726,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "向 MQTT 主题发布消息。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "向 MQTT 主题发布消息。",
+          "message": "向 MQTT 主题发布消息。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP32-C2 MQTT 模块 随包示例",
+          "description": "向 MQTT 主题发布消息。",
+          "expected_behavior": "演示 Emakefun ESP32-C2 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -696,7 +751,7 @@
       "display_name": "ESP32-C2 MQTT 收到新消息?",
       "description": "检查并读取一条 MQTT 订阅消息。",
       "category": "Emakefun ESP32-C2 MQTT 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "ESP32-C2",
@@ -789,11 +844,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "检查并读取一条 MQTT 订阅消息。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "检查并读取一条 MQTT 订阅消息。",
+          "message": "检查并读取一条 MQTT 订阅消息。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP32-C2 MQTT 模块 随包示例",
+          "description": "检查并读取一条 MQTT 订阅消息。",
+          "expected_behavior": "演示 Emakefun ESP32-C2 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -803,7 +869,7 @@
       "display_name": "ESP32-C2 MQTT 最近收到主题",
       "description": "返回最近收到消息的 MQTT 主题。",
       "category": "Emakefun ESP32-C2 MQTT 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "ESP32-C2",
@@ -896,11 +962,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回最近收到消息的 MQTT 主题。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回最近收到消息的 MQTT 主题。",
+          "message": "返回最近收到消息的 MQTT 主题。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP32-C2 MQTT 模块 随包示例",
+          "description": "返回最近收到消息的 MQTT 主题。",
+          "expected_behavior": "演示 Emakefun ESP32-C2 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -910,7 +987,7 @@
       "display_name": "ESP32-C2 MQTT 最近收到消息",
       "description": "返回最近收到的 MQTT 消息内容。",
       "category": "Emakefun ESP32-C2 MQTT 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "ESP32-C2",
@@ -1003,11 +1080,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回最近收到的 MQTT 消息内容。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回最近收到的 MQTT 消息内容。",
+          "message": "返回最近收到的 MQTT 消息内容。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP32-C2 MQTT 模块 随包示例",
+          "description": "返回最近收到的 MQTT 消息内容。",
+          "expected_behavior": "演示 Emakefun ESP32-C2 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

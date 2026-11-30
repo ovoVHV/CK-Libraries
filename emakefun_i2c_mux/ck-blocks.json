@@ -156,11 +156,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。",
+          "message": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I2C 级联扩展器 随包示例",
+          "description": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。",
+          "expected_behavior": "演示 Emakefun I2C 级联扩展器 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -270,11 +281,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "选通指定 I2C 扩展通道（0~7）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "选通指定 I2C 扩展通道（0~7）。",
+          "message": "选通指定 I2C 扩展通道（0~7）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I2C 级联扩展器 随包示例",
+          "description": "选通指定 I2C 扩展通道（0~7）。",
+          "expected_behavior": "演示 Emakefun I2C 级联扩展器 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -375,11 +397,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
+          "message": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I2C 级联扩展器 随包示例",
+          "description": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
+          "expected_behavior": "演示 Emakefun I2C 级联扩展器 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

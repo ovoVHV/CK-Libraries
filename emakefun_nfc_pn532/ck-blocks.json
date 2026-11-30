@@ -184,11 +184,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。",
+          "message": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun NFC-PN532 模块 随包示例",
+          "description": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。",
+          "expected_behavior": "演示 Emakefun NFC-PN532 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -198,7 +209,7 @@
       "display_name": "NFC-PN532 已连接?",
       "description": "检查 PN532 固件版本是否响应正常。",
       "category": "Emakefun NFC-PN532 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "NFC",
@@ -300,11 +311,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "检查 PN532 固件版本是否响应正常。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "检查 PN532 固件版本是否响应正常。",
+          "message": "检查 PN532 固件版本是否响应正常。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun NFC-PN532 模块 随包示例",
+          "description": "检查 PN532 固件版本是否响应正常。",
+          "expected_behavior": "演示 Emakefun NFC-PN532 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -314,7 +336,7 @@
       "display_name": "NFC-PN532 读取卡片 UID (超时 %1 ms)",
       "description": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
       "category": "Emakefun NFC-PN532 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "NFC",
@@ -425,11 +447,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
+          "message": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun NFC-PN532 模块 随包示例",
+          "description": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
+          "expected_behavior": "演示 Emakefun NFC-PN532 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

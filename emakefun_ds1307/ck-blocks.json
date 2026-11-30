@@ -167,11 +167,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 Emakefun DS1307 I2C 实时时钟模块（0x68）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 Emakefun DS1307 I2C 实时时钟模块（0x68）。",
+          "message": "初始化 Emakefun DS1307 I2C 实时时钟模块（0x68）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun DS1307 时钟模块 随包示例",
+          "description": "初始化 Emakefun DS1307 I2C 实时时钟模块（0x68）。",
+          "expected_behavior": "演示 Emakefun DS1307 时钟模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -331,11 +342,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "设置 DS1307 当前年月日时分秒。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "设置 DS1307 当前年月日时分秒。",
+          "message": "设置 DS1307 当前年月日时分秒。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun DS1307 时钟模块 随包示例",
+          "description": "设置 DS1307 当前年月日时分秒。",
+          "expected_behavior": "演示 Emakefun DS1307 时钟模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -345,7 +367,7 @@
       "display_name": "DS1307 正在走时?",
       "description": "检查 DS1307 时钟芯片是否正在正常运行。",
       "category": "Emakefun DS1307 时钟模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "DS1307",
@@ -447,11 +469,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "检查 DS1307 时钟芯片是否正在正常运行。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "检查 DS1307 时钟芯片是否正在正常运行。",
+          "message": "检查 DS1307 时钟芯片是否正在正常运行。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun DS1307 时钟模块 随包示例",
+          "description": "检查 DS1307 时钟芯片是否正在正常运行。",
+          "expected_behavior": "演示 Emakefun DS1307 时钟模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -461,7 +494,7 @@
       "display_name": "DS1307 读取当前 %1",
       "description": "读取 DS1307 当前时间字段（年/月/日/时/分/秒/星期）。",
       "category": "Emakefun DS1307 时钟模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "DS1307",
@@ -601,11 +634,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "读取 DS1307 当前时间字段（年/月/日/时/分/秒/星期）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "读取 DS1307 当前时间字段（年/月/日/时/分/秒/星期）。",
+          "message": "读取 DS1307 当前时间字段（年/月/日/时/分/秒/星期）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun DS1307 时钟模块 随包示例",
+          "description": "读取 DS1307 当前时间字段（年/月/日/时/分/秒/星期）。",
+          "expected_behavior": "演示 Emakefun DS1307 时钟模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

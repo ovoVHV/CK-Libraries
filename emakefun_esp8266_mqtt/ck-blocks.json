@@ -164,11 +164,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 ESP8266 MQTT 串口通信（9600bps）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 ESP8266 MQTT 串口通信（9600bps）。",
+          "message": "初始化 ESP8266 MQTT 串口通信（9600bps）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP8266 MQTT 模块 随包示例",
+          "description": "初始化 ESP8266 MQTT 串口通信（9600bps）。",
+          "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -286,11 +297,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "通过 ESP8266 AT 固件连接目标 WiFi。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "通过 ESP8266 AT 固件连接目标 WiFi。",
+          "message": "通过 ESP8266 AT 固件连接目标 WiFi。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP8266 MQTT 模块 随包示例",
+          "description": "通过 ESP8266 AT 固件连接目标 WiFi。",
+          "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -432,11 +454,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "配置 MQTT 认证并连接到服务器。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "配置 MQTT 认证并连接到服务器。",
+          "message": "配置 MQTT 认证并连接到服务器。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP8266 MQTT 模块 随包示例",
+          "description": "配置 MQTT 认证并连接到服务器。",
+          "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -546,11 +579,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "订阅指定 MQTT 主题消息。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "订阅指定 MQTT 主题消息。",
+          "message": "订阅指定 MQTT 主题消息。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP8266 MQTT 模块 随包示例",
+          "description": "订阅指定 MQTT 主题消息。",
+          "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -668,11 +712,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "向指定 MQTT 主题发送字符串消息。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "向指定 MQTT 主题发送字符串消息。",
+          "message": "向指定 MQTT 主题发送字符串消息。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP8266 MQTT 模块 随包示例",
+          "description": "向指定 MQTT 主题发送字符串消息。",
+          "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -682,7 +737,7 @@
       "display_name": "ESP8266 MQTT 收到新消息?",
       "description": "轮询并检查是否收到新的 MQTT 消息。",
       "category": "Emakefun ESP8266 MQTT 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "ESP8266",
@@ -774,11 +829,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "轮询并检查是否收到新的 MQTT 消息。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "轮询并检查是否收到新的 MQTT 消息。",
+          "message": "轮询并检查是否收到新的 MQTT 消息。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP8266 MQTT 模块 随包示例",
+          "description": "轮询并检查是否收到新的 MQTT 消息。",
+          "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -788,7 +854,7 @@
       "display_name": "ESP8266 MQTT 最近收到主题",
       "description": "返回最近一次收到的 MQTT 主题名。",
       "category": "Emakefun ESP8266 MQTT 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "ESP8266",
@@ -880,11 +946,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回最近一次收到的 MQTT 主题名。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回最近一次收到的 MQTT 主题名。",
+          "message": "返回最近一次收到的 MQTT 主题名。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP8266 MQTT 模块 随包示例",
+          "description": "返回最近一次收到的 MQTT 主题名。",
+          "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -894,7 +971,7 @@
       "display_name": "ESP8266 MQTT 最近收到消息",
       "description": "返回最近一次收到的 MQTT 消息内容。",
       "category": "Emakefun ESP8266 MQTT 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "ESP8266",
@@ -986,11 +1063,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回最近一次收到的 MQTT 消息内容。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回最近一次收到的 MQTT 消息内容。",
+          "message": "返回最近一次收到的 MQTT 消息内容。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP8266 MQTT 模块 随包示例",
+          "description": "返回最近一次收到的 MQTT 消息内容。",
+          "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

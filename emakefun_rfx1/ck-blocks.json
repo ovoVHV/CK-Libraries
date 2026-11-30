@@ -178,11 +178,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。",
+          "message": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFX1 433M 无线接收模块 随包示例",
+          "description": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。",
+          "expected_behavior": "演示 Emakefun RFX1 433M 无线接收模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -328,11 +339,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。",
+          "message": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFX1 433M 无线接收模块 随包示例",
+          "description": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。",
+          "expected_behavior": "演示 Emakefun RFX1 433M 无线接收模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -461,11 +483,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。",
+          "message": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFX1 433M 无线接收模块 随包示例",
+          "description": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。",
+          "expected_behavior": "演示 Emakefun RFX1 433M 无线接收模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -475,7 +508,7 @@
       "display_name": "RFX1 收到滤波有效帧?",
       "description": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
       "category": "Emakefun RFX1 433M 无线接收模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "RFX1",
@@ -578,11 +611,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
+          "message": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFX1 433M 无线接收模块 随包示例",
+          "description": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
+          "expected_behavior": "演示 Emakefun RFX1 433M 无线接收模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -592,7 +636,7 @@
       "display_name": "RFX1 收到原始数据帧?",
       "description": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
       "category": "Emakefun RFX1 433M 无线接收模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "RFX1",
@@ -695,11 +739,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
+          "message": "从 FIFO 弹出一条原始无线帧并判断是否有效。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFX1 433M 无线接收模块 随包示例",
+          "description": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
+          "expected_behavior": "演示 Emakefun RFX1 433M 无线接收模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -709,7 +764,7 @@
       "display_name": "RFX1 最近收到的 24位帧编码",
       "description": "返回最近一次收到的 24 位无线编码数值。",
       "category": "Emakefun RFX1 433M 无线接收模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "RFX1",
@@ -812,11 +867,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回最近一次收到的 24 位无线编码数值。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回最近一次收到的 24 位无线编码数值。",
+          "message": "返回最近一次收到的 24 位无线编码数值。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFX1 433M 无线接收模块 随包示例",
+          "description": "返回最近一次收到的 24 位无线编码数值。",
+          "expected_behavior": "演示 Emakefun RFX1 433M 无线接收模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -946,11 +1012,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "开启或关闭 RFX1 模块板载接收指示灯。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "开启或关闭 RFX1 模块板载接收指示灯。",
+          "message": "开启或关闭 RFX1 模块板载接收指示灯。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFX1 433M 无线接收模块 随包示例",
+          "description": "开启或关闭 RFX1 模块板载接收指示灯。",
+          "expected_behavior": "演示 Emakefun RFX1 433M 无线接收模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

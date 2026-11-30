@@ -158,11 +158,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。",
+          "message": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFID-I2C 模块 随包示例",
+          "description": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。",
+          "expected_behavior": "演示 Emakefun RFID-I2C 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -172,7 +183,7 @@
       "display_name": "RFID-I2C 检测到新卡片?",
       "description": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
       "category": "Emakefun RFID-I2C 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "RFID",
@@ -265,11 +276,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
+          "message": "检测感应区是否出现有效 RFID 卡片并读取序列号。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFID-I2C 模块 随包示例",
+          "description": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
+          "expected_behavior": "演示 Emakefun RFID-I2C 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -279,7 +301,7 @@
       "display_name": "RFID-I2C 读取卡片 UID 字符串",
       "description": "在检测到卡片后返回卡片 UID 十六进制字符串。",
       "category": "Emakefun RFID-I2C 模块",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "RFID",
@@ -372,11 +394,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "在检测到卡片后返回卡片 UID 十六进制字符串。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "在检测到卡片后返回卡片 UID 十六进制字符串。",
+          "message": "在检测到卡片后返回卡片 UID 十六进制字符串。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun RFID-I2C 模块 随包示例",
+          "description": "在检测到卡片后返回卡片 UID 十六进制字符串。",
+          "expected_behavior": "演示 Emakefun RFID-I2C 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

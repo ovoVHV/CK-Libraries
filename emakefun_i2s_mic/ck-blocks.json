@@ -149,11 +149,21 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。",
+          "message": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I2S MEMS 麦克风 随包示例",
+          "description": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。",
+          "expected_behavior": "演示 Emakefun I2S MEMS 麦克风 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -163,7 +173,7 @@
       "display_name": "I2S 麦克风读取平均响度",
       "description": "采样一帧音频并返回平均绝对响度幅值。",
       "category": "Emakefun I2S MEMS 麦克风",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "I2S",
@@ -243,11 +253,21 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "采样一帧音频并返回平均绝对响度幅值。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "采样一帧音频并返回平均绝对响度幅值。",
+          "message": "采样一帧音频并返回平均绝对响度幅值。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I2S MEMS 麦克风 随包示例",
+          "description": "采样一帧音频并返回平均绝对响度幅值。",
+          "expected_behavior": "演示 Emakefun I2S MEMS 麦克风 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -257,7 +277,7 @@
       "display_name": "I2S 麦克风读取瞬时峰值",
       "description": "采样一帧音频并返回最大绝对采样峰值。",
       "category": "Emakefun I2S MEMS 麦克风",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "I2S",
@@ -337,11 +357,21 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "采样一帧音频并返回最大绝对采样峰值。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "采样一帧音频并返回最大绝对采样峰值。",
+          "message": "采样一帧音频并返回最大绝对采样峰值。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I2S MEMS 麦克风 随包示例",
+          "description": "采样一帧音频并返回最大绝对采样峰值。",
+          "expected_behavior": "演示 Emakefun I2S MEMS 麦克风 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []

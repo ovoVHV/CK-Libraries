@@ -152,11 +152,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。",
+          "message": "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 小智 AI 语音助手 随包示例",
+          "description": "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。",
+          "expected_behavior": "演示 Emakefun 小智 AI 语音助手 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -166,7 +177,7 @@
       "display_name": "AI 语音助手收到新指令?",
       "description": "读取一条串口语音指令行并判断是否非空。",
       "category": "Emakefun 小智 AI 语音助手",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "小智",
@@ -248,11 +259,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "读取一条串口语音指令行并判断是否非空。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "读取一条串口语音指令行并判断是否非空。",
+          "message": "读取一条串口语音指令行并判断是否非空。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 小智 AI 语音助手 随包示例",
+          "description": "读取一条串口语音指令行并判断是否非空。",
+          "expected_behavior": "演示 Emakefun 小智 AI 语音助手 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -262,7 +284,7 @@
       "display_name": "AI 语音助手最近指令文本",
       "description": "返回最近一次收到的语音指令文本。",
       "category": "Emakefun 小智 AI 语音助手",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "小智",
@@ -344,11 +366,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "返回最近一次收到的语音指令文本。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "返回最近一次收到的语音指令文本。",
+          "message": "返回最近一次收到的语音指令文本。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 小智 AI 语音助手 随包示例",
+          "description": "返回最近一次收到的语音指令文本。",
+          "expected_behavior": "演示 Emakefun 小智 AI 语音助手 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -358,7 +391,7 @@
       "display_name": "AI 语音指令匹配 %1 ?",
       "description": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。",
       "category": "Emakefun 小智 AI 语音助手",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "小智",
@@ -449,11 +482,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。",
+          "message": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 小智 AI 语音助手 随包示例",
+          "description": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。",
+          "expected_behavior": "演示 Emakefun 小智 AI 语音助手 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
@@ -463,7 +507,7 @@
       "display_name": "AI 语音指令尾部数值参数",
       "description": "提取指令末尾空格后的整数参数（如角度/速度）。",
       "category": "Emakefun 小智 AI 语音助手",
-      "kind": "expression",
+      "kind": "value",
       "keywords": [
         "Emakefun",
         "小智",
@@ -545,11 +589,22 @@
       "constraints": [
         {
           "id": "usage",
-          "description": "提取指令末尾空格后的整数参数（如角度/速度）。",
           "severity": "info",
-          "check": {
-            "kind": "note"
-          }
+          "description": "提取指令末尾空格后的整数参数（如角度/速度）。",
+          "message": "提取指令末尾空格后的整数参数（如角度/速度）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun 小智 AI 语音助手 随包示例",
+          "description": "提取指令末尾空格后的整数参数（如角度/速度）。",
+          "expected_behavior": "演示 Emakefun 小智 AI 语音助手 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
         }
       ],
       "errors": []
