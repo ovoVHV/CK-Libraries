@@ -1,0 +1,487 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_ds1302",
+  "display_name": "Emakefun DS1302 时钟模块",
+  "description": "Emakefun DS1302 实时时钟模块（三线 DAT/CLK/RST 接口），支持时间设定与年/月/日/时/分/秒/星期读取。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "DS1302",
+    "RTC",
+    "时钟",
+    "实时时钟",
+    "时间",
+    "emakefun_ds1302"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunDs1302Adapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunDs1302Adapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunDs1302Adapter/，提供安全封装与跨板卡兼容接口。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunRtcDS1302",
+      "version": "1.0.0",
+      "headers": [
+        "ThreeWire.h",
+        "RtcDS1302.h"
+      ],
+      "license": "LGPL-3.0",
+      "reason": "上游 DS1302 ThreeWire/RtcDS1302 驱动内置于 libraries/EmakefunRtcDS1302/。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_ds1302_begin",
+      "display_name": "初始化 DS1302 时钟 DAT引脚 %1 CLK引脚 %2 RST引脚 %3",
+      "description": "初始化 DS1302 三线实时时钟模块（如 DAT=4, CLK=5, RST=2）。",
+      "category": "Emakefun DS1302 时钟模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "DS1302",
+        "RTC",
+        "时钟",
+        "实时时钟",
+        "时间",
+        "emakefun_ds1302"
+      ],
+      "semantics": {
+        "purpose": "初始化 DS1302 三线实时时钟模块（如 DAT=4, CLK=5, RST=2）。",
+        "behavior": "初始化 DS1302 三线实时时钟模块（如 DAT=4, CLK=5, RST=2）。",
+        "concepts": [
+          "Emakefun DS1302 时钟模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 DS1302 三线实时时钟模块（如 DAT=4, CLK=5, RST=2）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "DAT",
+          "kind": "value",
+          "description": "DAT(IO) 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        },
+        {
+          "name": "CLK",
+          "kind": "value",
+          "description": "CLK(SCLK) 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        },
+        {
+          "name": "RST",
+          "kind": "value",
+          "description": "RST(CE) 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 2
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunDs1302Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunDs1302Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunDs1302Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRtcDS1302",
+          "version": "1.0.0",
+          "headers": [
+            "ThreeWire.h",
+            "RtcDS1302.h"
+          ],
+          "license": "LGPL-3.0",
+          "reason": "上游 DS1302 ThreeWire/RtcDS1302 驱动内置于 libraries/EmakefunRtcDS1302/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun DS1302 实时时钟模块（三线 DAT/CLK/RST 接口），支持时间设定与年/月/日/时/分/秒/星期读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunDs1302Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunDs1302Adapter.h",
+            "template": "#include <EmakefunDs1302Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 DS1302 三线实时时钟模块（如 DAT=4, CLK=5, RST=2）。",
+            "template": "EmakefunDs1302Adapter::begin({{value:DAT}}, {{value:CLK}}, {{value:RST}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 DS1302 三线实时时钟模块（如 DAT=4, CLK=5, RST=2）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ds1302_set",
+      "display_name": "DS1302 设置时间 %1 年 %2 月 %3 日 %4 时 %5 分 %6 秒",
+      "description": "向 DS1302 写入年月日时分秒。",
+      "category": "Emakefun DS1302 时钟模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "DS1302",
+        "RTC",
+        "时钟",
+        "实时时钟",
+        "时间",
+        "emakefun_ds1302"
+      ],
+      "semantics": {
+        "purpose": "向 DS1302 写入年月日时分秒。",
+        "behavior": "向 DS1302 写入年月日时分秒。",
+        "concepts": [
+          "Emakefun DS1302 时钟模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "向 DS1302 写入年月日时分秒。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "YEAR",
+          "kind": "value",
+          "description": "年(如 2026)",
+          "check": "Number",
+          "required": true,
+          "default": 2026
+        },
+        {
+          "name": "MONTH",
+          "kind": "value",
+          "description": "月(1-12)",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "DAY",
+          "kind": "value",
+          "description": "日(1-31)",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "HOUR",
+          "kind": "value",
+          "description": "时(0-23)",
+          "check": "Number",
+          "required": true,
+          "default": 12
+        },
+        {
+          "name": "MIN",
+          "kind": "value",
+          "description": "分(0-59)",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "SEC",
+          "kind": "value",
+          "description": "秒(0-59)",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunDs1302Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunDs1302Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunDs1302Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRtcDS1302",
+          "version": "1.0.0",
+          "headers": [
+            "ThreeWire.h",
+            "RtcDS1302.h"
+          ],
+          "license": "LGPL-3.0",
+          "reason": "上游 DS1302 ThreeWire/RtcDS1302 驱动内置于 libraries/EmakefunRtcDS1302/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun DS1302 实时时钟模块（三线 DAT/CLK/RST 接口），支持时间设定与年/月/日/时/分/秒/星期读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunDs1302Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunDs1302Adapter.h",
+            "template": "#include <EmakefunDs1302Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "向 DS1302 写入年月日时分秒。",
+            "template": "EmakefunDs1302Adapter::setDateTime({{value:YEAR}}, {{value:MONTH}}, {{value:DAY}}, {{value:HOUR}}, {{value:MIN}}, {{value:SEC}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "向 DS1302 写入年月日时分秒。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ds1302_get",
+      "display_name": "DS1302 读取当前 %1",
+      "description": "读取 DS1302 当前时间字段（年/月/日/时/分/秒/星期）。",
+      "category": "Emakefun DS1302 时钟模块",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "DS1302",
+        "RTC",
+        "时钟",
+        "实时时钟",
+        "时间",
+        "emakefun_ds1302"
+      ],
+      "semantics": {
+        "purpose": "读取 DS1302 当前时间字段（年/月/日/时/分/秒/星期）。",
+        "behavior": "读取 DS1302 当前时间字段（年/月/日/时/分/秒/星期）。",
+        "concepts": [
+          "Emakefun DS1302 时钟模块",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [
+        {
+          "name": "FIELD",
+          "kind": "dropdown",
+          "description": "时间字段",
+          "required": true,
+          "default": "3",
+          "options": [
+            {
+              "label": "年",
+              "value": "0"
+            },
+            {
+              "label": "月",
+              "value": "1"
+            },
+            {
+              "label": "日",
+              "value": "2"
+            },
+            {
+              "label": "时",
+              "value": "3"
+            },
+            {
+              "label": "分",
+              "value": "4"
+            },
+            {
+              "label": "秒",
+              "value": "5"
+            },
+            {
+              "label": "星期(0-6)",
+              "value": "6"
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 DS1302 当前时间字段（年/月/日/时/分/秒/星期）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunDs1302Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunDs1302Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunDs1302Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRtcDS1302",
+          "version": "1.0.0",
+          "headers": [
+            "ThreeWire.h",
+            "RtcDS1302.h"
+          ],
+          "license": "LGPL-3.0",
+          "reason": "上游 DS1302 ThreeWire/RtcDS1302 驱动内置于 libraries/EmakefunRtcDS1302/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun DS1302 实时时钟模块（三线 DAT/CLK/RST 接口），支持时间设定与年/月/日/时/分/秒/星期读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunDs1302Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunDs1302Adapter.h",
+            "template": "#include <EmakefunDs1302Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 DS1302 当前时间字段（年/月/日/时/分/秒/星期）。",
+            "template": "EmakefunDs1302Adapter::readField({{field:FIELD}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "读取 DS1302 当前时间字段（年/月/日/时/分/秒/星期）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

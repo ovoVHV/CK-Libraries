@@ -1,0 +1,78 @@
+[
+  {
+    "type": "emakefun_i2s_amp_begin",
+    "message0": "初始化 I2S 功放 (ESP32) BCLK %1 WS %2 DOUT %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "BCLK",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "WS",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DOUT",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "初始化 NS4168 I2S 数字功放模块（ESP32 默认 BCLK=33, WS=32, DOUT=23）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_i2s_amp_gain",
+    "message0": "I2S 功放设置音量比例 %1 %%",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "GAIN",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "设置 I2S 提示音输出幅度百分比（0~100）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_i2s_amp_tone",
+    "message0": "I2S 功放播放音调 频率 %1 Hz 时长 %2 ms",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "FREQ",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DUR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "通过 NS4168 播放指定频率与持续时间的正弦音调。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_i2s_amp_stop",
+    "message0": "I2S 功放静音输出",
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "发送静音帧停止音频输出。",
+    "helpUrl": ""
+  }
+]

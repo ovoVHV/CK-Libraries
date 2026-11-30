@@ -1,0 +1,66 @@
+[
+  {
+    "type": "emakefun_tcs34725_begin",
+    "message0": "初始化 TCS34725 颜色识别传感器",
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "初始化 Emakefun TCS34725 颜色传感器（I2C 0x29）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_tcs34725_r",
+    "message0": "TCS34725 读取红色分量 R (0-255)",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "返回伽马校正后的红色分量（0~255）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_tcs34725_g",
+    "message0": "TCS34725 读取绿色分量 G (0-255)",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "返回伽马校正后的绿色分量（0~255）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_tcs34725_b",
+    "message0": "TCS34725 读取蓝色分量 B (0-255)",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "返回伽马校正后的蓝色分量（0~255）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_tcs34725_clear",
+    "message0": "TCS34725 读取透明通道光强 Clear",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "读取 Clear 通道原始光强数值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_tcs34725_lux",
+    "message0": "TCS34725 计算光照度 (Lux)",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "计算环境光照度（Lux）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_tcs34725_cct",
+    "message0": "TCS34725 计算色温 (K)",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "计算环境色温（开尔文 K）。",
+    "helpUrl": ""
+  }
+]

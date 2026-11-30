@@ -1,0 +1,70 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_esp8266_mqtt_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp8266MqttAdapter::begin({{value:RX}}, {{value:TX}});\n"
+    },
+    {
+      "type": "emakefun_esp8266_mqtt_wifi",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp8266MqttAdapter::connectWifi(String({{value:SSID}}), String({{value:PWD}}));\n"
+    },
+    {
+      "type": "emakefun_esp8266_mqtt_connect",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp8266MqttAdapter::connectMqtt(String({{value:HOST}}), {{value:PORT}}, String({{value:CID}}), String({{value:USER}}), String({{value:PASS}}));\n"
+    },
+    {
+      "type": "emakefun_esp8266_mqtt_sub",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp8266MqttAdapter::subscribe(String({{value:TOPIC}}), 0);\n"
+    },
+    {
+      "type": "emakefun_esp8266_mqtt_pub",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp8266MqttAdapter::publish(String({{value:TOPIC}}), String({{value:MSG}}), 0);\n"
+    },
+    {
+      "type": "emakefun_esp8266_mqtt_recv",
+      "kind": "expression",
+      "includes": {
+        "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp8266MqttAdapter::receive()"
+    },
+    {
+      "type": "emakefun_esp8266_mqtt_topic",
+      "kind": "expression",
+      "includes": {
+        "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp8266MqttAdapter::lastTopic()"
+    },
+    {
+      "type": "emakefun_esp8266_mqtt_msg",
+      "kind": "expression",
+      "includes": {
+        "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp8266MqttAdapter::lastMessage()"
+    }
+  ]
+}

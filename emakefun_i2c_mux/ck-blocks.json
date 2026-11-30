@@ -1,0 +1,388 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_i2c_mux",
+  "display_name": "Emakefun I2C 级联扩展器",
+  "description": "Emakefun TCA9548A 8 通道 I2C 多路复用扩展器（默认地址 0x74，可选 0x74-0x77），解决同地址 I2C 设备冲突。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "I2C",
+    "TCA9548A",
+    "级联",
+    "扩展器",
+    "多路复用",
+    "emakefun_i2c_mux"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunI2cMuxAdapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunI2cMuxAdapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunI2cMuxAdapter/，提供安全封装与跨板卡兼容接口。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "DFRobot_I2C_Multiplexer",
+      "version": "1.0.0",
+      "headers": [
+        "DFRobot_I2C_Multiplexer.h"
+      ],
+      "license": "MIT",
+      "reason": "上游 DFRobot_I2C_Multiplexer 驱动内置于 libraries/DFRobot_I2C_Multiplexer/。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_i2c_mux_begin",
+      "display_name": "初始化 I2C 级联扩展器 I2C地址 %1",
+      "description": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。",
+      "category": "Emakefun I2C 级联扩展器",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "I2C",
+        "TCA9548A",
+        "级联",
+        "扩展器",
+        "多路复用",
+        "emakefun_i2c_mux"
+      ],
+      "semantics": {
+        "purpose": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。",
+        "behavior": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。",
+        "concepts": [
+          "Emakefun I2C 级联扩展器",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "I2C 地址（默认 116）",
+          "check": "Number",
+          "required": true,
+          "default": 116
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunI2cMuxAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunI2cMuxAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunI2cMuxAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DFRobot_I2C_Multiplexer",
+          "version": "1.0.0",
+          "headers": [
+            "DFRobot_I2C_Multiplexer.h"
+          ],
+          "license": "MIT",
+          "reason": "上游 DFRobot_I2C_Multiplexer 驱动内置于 libraries/DFRobot_I2C_Multiplexer/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun TCA9548A 8 通道 I2C 多路复用扩展器（默认地址 0x74，可选 0x74-0x77），解决同地址 I2C 设备冲突。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunI2cMuxAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunI2cMuxAdapter.h",
+            "template": "#include <EmakefunI2cMuxAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。",
+            "template": "EmakefunI2cMuxAdapter::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_i2c_mux_select",
+      "display_name": "I2C 扩展器切换到通道 %1 (0-7)",
+      "description": "选通指定 I2C 扩展通道（0~7）。",
+      "category": "Emakefun I2C 级联扩展器",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "I2C",
+        "TCA9548A",
+        "级联",
+        "扩展器",
+        "多路复用",
+        "emakefun_i2c_mux"
+      ],
+      "semantics": {
+        "purpose": "选通指定 I2C 扩展通道（0~7）。",
+        "behavior": "选通指定 I2C 扩展通道（0~7）。",
+        "concepts": [
+          "Emakefun I2C 级联扩展器",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "选通指定 I2C 扩展通道（0~7）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "PORT",
+          "kind": "value",
+          "description": "通道号(0-7)",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunI2cMuxAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunI2cMuxAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunI2cMuxAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DFRobot_I2C_Multiplexer",
+          "version": "1.0.0",
+          "headers": [
+            "DFRobot_I2C_Multiplexer.h"
+          ],
+          "license": "MIT",
+          "reason": "上游 DFRobot_I2C_Multiplexer 驱动内置于 libraries/DFRobot_I2C_Multiplexer/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun TCA9548A 8 通道 I2C 多路复用扩展器（默认地址 0x74，可选 0x74-0x77），解决同地址 I2C 设备冲突。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunI2cMuxAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunI2cMuxAdapter.h",
+            "template": "#include <EmakefunI2cMuxAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "选通指定 I2C 扩展通道（0~7）。",
+            "template": "EmakefunI2cMuxAdapter::selectPort({{value:PORT}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "选通指定 I2C 扩展通道（0~7）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_i2c_mux_disable",
+      "display_name": "I2C 扩展器关闭所有通道",
+      "description": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
+      "category": "Emakefun I2C 级联扩展器",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "I2C",
+        "TCA9548A",
+        "级联",
+        "扩展器",
+        "多路复用",
+        "emakefun_i2c_mux"
+      ],
+      "semantics": {
+        "purpose": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
+        "behavior": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
+        "concepts": [
+          "Emakefun I2C 级联扩展器",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunI2cMuxAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunI2cMuxAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunI2cMuxAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DFRobot_I2C_Multiplexer",
+          "version": "1.0.0",
+          "headers": [
+            "DFRobot_I2C_Multiplexer.h"
+          ],
+          "license": "MIT",
+          "reason": "上游 DFRobot_I2C_Multiplexer 驱动内置于 libraries/DFRobot_I2C_Multiplexer/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun TCA9548A 8 通道 I2C 多路复用扩展器（默认地址 0x74，可选 0x74-0x77），解决同地址 I2C 设备冲突。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunI2cMuxAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunI2cMuxAdapter.h",
+            "template": "#include <EmakefunI2cMuxAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
+            "template": "EmakefunI2cMuxAdapter::disableAll();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

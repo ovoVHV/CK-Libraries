@@ -1,0 +1,806 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_mp3",
+  "display_name": "Emakefun MP3 播放模块",
+  "description": "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "MP3",
+    "GD5800",
+    "音频",
+    "播放",
+    "音乐",
+    "emakefun_mp3"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunMp3Adapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunMp3Adapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunMp3Adapter/，提供安全封装与跨板卡兼容接口。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "GD5800_Serial",
+      "version": "1.0.0",
+      "headers": [
+        "GD5800_Serial.h"
+      ],
+      "license": "MIT",
+      "reason": "GD5800_Serial 驱动内置于 libraries/GD5800_Serial/。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_mp3_begin",
+      "display_name": "初始化 MP3 播放模块 RX引脚 %1 TX引脚 %2",
+      "description": "初始化 GD5800 MP3 模块（9600 波特率；模块 TX 接主控 RX）。",
+      "category": "Emakefun MP3 播放模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MP3",
+        "GD5800",
+        "音频",
+        "播放",
+        "音乐",
+        "emakefun_mp3"
+      ],
+      "semantics": {
+        "purpose": "初始化 GD5800 MP3 模块（9600 波特率；模块 TX 接主控 RX）。",
+        "behavior": "初始化 GD5800 MP3 模块（9600 波特率；模块 TX 接主控 RX）。",
+        "concepts": [
+          "Emakefun MP3 播放模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 GD5800 MP3 模块（9600 波特率；模块 TX 接主控 RX）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "RX",
+          "kind": "value",
+          "description": "RX 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 4
+        },
+        {
+          "name": "TX",
+          "kind": "value",
+          "description": "TX 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 5
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunMp3Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunMp3Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunMp3Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "GD5800_Serial",
+          "version": "1.0.0",
+          "headers": [
+            "GD5800_Serial.h"
+          ],
+          "license": "MIT",
+          "reason": "GD5800_Serial 驱动内置于 libraries/GD5800_Serial/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunMp3Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunMp3Adapter.h",
+            "template": "#include <EmakefunMp3Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 GD5800 MP3 模块（9600 波特率；模块 TX 接主控 RX）。",
+            "template": "EmakefunMp3Adapter::begin({{value:RX}}, {{value:TX}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 GD5800 MP3 模块（9600 波特率；模块 TX 接主控 RX）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_mp3_ctrl",
+      "display_name": "MP3 模块执行 %1",
+      "description": "控制 MP3 播放、暂停、下一曲或上一曲。",
+      "category": "Emakefun MP3 播放模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MP3",
+        "GD5800",
+        "音频",
+        "播放",
+        "音乐",
+        "emakefun_mp3"
+      ],
+      "semantics": {
+        "purpose": "控制 MP3 播放、暂停、下一曲或上一曲。",
+        "behavior": "控制 MP3 播放、暂停、下一曲或上一曲。",
+        "concepts": [
+          "Emakefun MP3 播放模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "控制 MP3 播放、暂停、下一曲或上一曲。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "ACTION",
+          "kind": "dropdown",
+          "description": "播放动作",
+          "required": true,
+          "default": "play",
+          "options": [
+            {
+              "label": "播放",
+              "value": "play"
+            },
+            {
+              "label": "暂停",
+              "value": "pause"
+            },
+            {
+              "label": "下一曲",
+              "value": "next"
+            },
+            {
+              "label": "上一曲",
+              "value": "prev"
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunMp3Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunMp3Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunMp3Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "GD5800_Serial",
+          "version": "1.0.0",
+          "headers": [
+            "GD5800_Serial.h"
+          ],
+          "license": "MIT",
+          "reason": "GD5800_Serial 驱动内置于 libraries/GD5800_Serial/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunMp3Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunMp3Adapter.h",
+            "template": "#include <EmakefunMp3Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "控制 MP3 播放、暂停、下一曲或上一曲。",
+            "template": "EmakefunMp3Adapter::{{field:ACTION}}();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "控制 MP3 播放、暂停、下一曲或上一曲。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_mp3_play_track",
+      "display_name": "MP3 播放第 %1 首曲目",
+      "description": "按编号（从 1 开始）直接点播 TF 卡中的曲目。",
+      "category": "Emakefun MP3 播放模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MP3",
+        "GD5800",
+        "音频",
+        "播放",
+        "音乐",
+        "emakefun_mp3"
+      ],
+      "semantics": {
+        "purpose": "按编号（从 1 开始）直接点播 TF 卡中的曲目。",
+        "behavior": "按编号（从 1 开始）直接点播 TF 卡中的曲目。",
+        "concepts": [
+          "Emakefun MP3 播放模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "按编号（从 1 开始）直接点播 TF 卡中的曲目。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "TRACK",
+          "kind": "value",
+          "description": "曲目编号",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunMp3Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunMp3Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunMp3Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "GD5800_Serial",
+          "version": "1.0.0",
+          "headers": [
+            "GD5800_Serial.h"
+          ],
+          "license": "MIT",
+          "reason": "GD5800_Serial 驱动内置于 libraries/GD5800_Serial/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunMp3Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunMp3Adapter.h",
+            "template": "#include <EmakefunMp3Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "按编号（从 1 开始）直接点播 TF 卡中的曲目。",
+            "template": "EmakefunMp3Adapter::playTrack({{value:TRACK}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "按编号（从 1 开始）直接点播 TF 卡中的曲目。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_mp3_volume",
+      "display_name": "MP3 设置音量 (0-30) %1",
+      "description": "设置 MP3 输出音量（0~30）。",
+      "category": "Emakefun MP3 播放模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MP3",
+        "GD5800",
+        "音频",
+        "播放",
+        "音乐",
+        "emakefun_mp3"
+      ],
+      "semantics": {
+        "purpose": "设置 MP3 输出音量（0~30）。",
+        "behavior": "设置 MP3 输出音量（0~30）。",
+        "concepts": [
+          "Emakefun MP3 播放模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "设置 MP3 输出音量（0~30）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "VOL",
+          "kind": "value",
+          "description": "音量(0-30)",
+          "check": "Number",
+          "required": true,
+          "default": 20
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunMp3Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunMp3Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunMp3Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "GD5800_Serial",
+          "version": "1.0.0",
+          "headers": [
+            "GD5800_Serial.h"
+          ],
+          "license": "MIT",
+          "reason": "GD5800_Serial 驱动内置于 libraries/GD5800_Serial/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunMp3Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunMp3Adapter.h",
+            "template": "#include <EmakefunMp3Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "设置 MP3 输出音量（0~30）。",
+            "template": "EmakefunMp3Adapter::setVolume({{value:VOL}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "设置 MP3 输出音量（0~30）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_mp3_loop",
+      "display_name": "MP3 设置循环模式 %1",
+      "description": "设置全盘循环、单曲循环、文件夹循环或单次播放。",
+      "category": "Emakefun MP3 播放模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MP3",
+        "GD5800",
+        "音频",
+        "播放",
+        "音乐",
+        "emakefun_mp3"
+      ],
+      "semantics": {
+        "purpose": "设置全盘循环、单曲循环、文件夹循环或单次播放。",
+        "behavior": "设置全盘循环、单曲循环、文件夹循环或单次播放。",
+        "concepts": [
+          "Emakefun MP3 播放模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "设置全盘循环、单曲循环、文件夹循环或单次播放。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "MODE",
+          "kind": "dropdown",
+          "description": "循环模式",
+          "required": true,
+          "default": "MP3_LOOP_ALL",
+          "options": [
+            {
+              "label": "全部循环",
+              "value": "MP3_LOOP_ALL"
+            },
+            {
+              "label": "文件夹循环",
+              "value": "MP3_LOOP_FOLDER"
+            },
+            {
+              "label": "单曲循环",
+              "value": "MP3_LOOP_ONE"
+            },
+            {
+              "label": "单次停止",
+              "value": "MP3_LOOP_RAM"
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunMp3Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunMp3Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunMp3Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "GD5800_Serial",
+          "version": "1.0.0",
+          "headers": [
+            "GD5800_Serial.h"
+          ],
+          "license": "MIT",
+          "reason": "GD5800_Serial 驱动内置于 libraries/GD5800_Serial/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunMp3Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunMp3Adapter.h",
+            "template": "#include <EmakefunMp3Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "设置全盘循环、单曲循环、文件夹循环或单次播放。",
+            "template": "EmakefunMp3Adapter::setLoop({{field:MODE}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "设置全盘循环、单曲循环、文件夹循环或单次播放。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_mp3_eq",
+      "display_name": "MP3 设置均衡器音效 %1",
+      "description": "设置 GD5800 均衡器风格。",
+      "category": "Emakefun MP3 播放模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "MP3",
+        "GD5800",
+        "音频",
+        "播放",
+        "音乐",
+        "emakefun_mp3"
+      ],
+      "semantics": {
+        "purpose": "设置 GD5800 均衡器风格。",
+        "behavior": "设置 GD5800 均衡器风格。",
+        "concepts": [
+          "Emakefun MP3 播放模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "设置 GD5800 均衡器风格。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "EQ",
+          "kind": "dropdown",
+          "description": "均衡器模式",
+          "required": true,
+          "default": "MP3_EQ_NORMAL",
+          "options": [
+            {
+              "label": "普通",
+              "value": "MP3_EQ_NORMAL"
+            },
+            {
+              "label": "流行",
+              "value": "MP3_EQ_POP"
+            },
+            {
+              "label": "摇滚",
+              "value": "MP3_EQ_ROCK"
+            },
+            {
+              "label": "爵士",
+              "value": "MP3_EQ_JAZZ"
+            },
+            {
+              "label": "古典",
+              "value": "MP3_EQ_CLASSIC"
+            },
+            {
+              "label": "重低音",
+              "value": "MP3_EQ_BASS"
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunMp3Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunMp3Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunMp3Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "GD5800_Serial",
+          "version": "1.0.0",
+          "headers": [
+            "GD5800_Serial.h"
+          ],
+          "license": "MIT",
+          "reason": "GD5800_Serial 驱动内置于 libraries/GD5800_Serial/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunMp3Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunMp3Adapter.h",
+            "template": "#include <EmakefunMp3Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "设置 GD5800 均衡器风格。",
+            "template": "EmakefunMp3Adapter::setEq({{field:EQ}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "设置 GD5800 均衡器风格。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

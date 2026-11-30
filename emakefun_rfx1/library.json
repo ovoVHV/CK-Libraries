@@ -1,0 +1,21 @@
+{
+  "id": "emakefun_rfx1",
+  "name": "Emakefun RFX1 433M 无线接收模块",
+  "version": "1.0.0",
+  "description": "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。",
+  "sentence": "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Communication",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/rfx1/rfx1",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "EmakefunRfx1Adapter.h"
+  ]
+}

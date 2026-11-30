@@ -1,0 +1,37 @@
+[
+  {
+    "type": "emakefun_rfid_i2c_begin",
+    "message0": "初始化 RFID-I2C 读卡模块 I2C地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_rfid_i2c_present",
+    "message0": "RFID-I2C 检测到新卡片?",
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#0EA5E9",
+    "tooltip": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_rfid_i2c_uid",
+    "message0": "RFID-I2C 读取卡片 UID 字符串",
+    "inputsInline": true,
+    "output": "String",
+    "colour": "#0EA5E9",
+    "tooltip": "在检测到卡片后返回卡片 UID 十六进制字符串。",
+    "helpUrl": ""
+  }
+]

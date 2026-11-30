@@ -1,0 +1,820 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_qmc5883l",
+  "display_name": "Emakefun QMC5883L 电子罗盘",
+  "description": "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "QMC5883L",
+    "罗盘",
+    "指南针",
+    "方位角",
+    "磁场",
+    "emakefun_qmc5883l"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunQmc5883lAdapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunQmc5883lAdapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunQmc5883lAdapter/，提供安全封装与跨板卡兼容接口。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "QMC5883LCompass",
+      "version": "1.2.3",
+      "headers": [
+        "QMC5883LCompass.h"
+      ],
+      "license": "GPL-3.0",
+      "reason": "上游 QMC5883LCompass 驱动内置于 libraries/QMC5883LCompass/。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_qmc5883l_begin",
+      "display_name": "初始化 QMC5883L 电子罗盘 I2C地址 %1",
+      "description": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。",
+      "category": "Emakefun QMC5883L 电子罗盘",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "QMC5883L",
+        "罗盘",
+        "指南针",
+        "方位角",
+        "磁场",
+        "emakefun_qmc5883l"
+      ],
+      "semantics": {
+        "purpose": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。",
+        "behavior": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。",
+        "concepts": [
+          "Emakefun QMC5883L 电子罗盘",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "I2C 地址（默认 13）",
+          "check": "Number",
+          "required": true,
+          "default": 13
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunQmc5883lAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunQmc5883lAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunQmc5883lAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QMC5883LCompass",
+          "version": "1.2.3",
+          "headers": [
+            "QMC5883LCompass.h"
+          ],
+          "license": "GPL-3.0",
+          "reason": "上游 QMC5883LCompass 驱动内置于 libraries/QMC5883LCompass/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunQmc5883lAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunQmc5883lAdapter.h",
+            "template": "#include <EmakefunQmc5883lAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。",
+            "template": "EmakefunQmc5883lAdapter::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_qmc5883l_decl",
+      "display_name": "QMC5883L 设置磁偏角 %1 度 %2 分",
+      "description": "设置所在地磁偏角补偿（度、分）。",
+      "category": "Emakefun QMC5883L 电子罗盘",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "QMC5883L",
+        "罗盘",
+        "指南针",
+        "方位角",
+        "磁场",
+        "emakefun_qmc5883l"
+      ],
+      "semantics": {
+        "purpose": "设置所在地磁偏角补偿（度、分）。",
+        "behavior": "设置所在地磁偏角补偿（度、分）。",
+        "concepts": [
+          "Emakefun QMC5883L 电子罗盘",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "设置所在地磁偏角补偿（度、分）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "DEG",
+          "kind": "value",
+          "description": "磁偏角度数",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "MIN",
+          "kind": "value",
+          "description": "磁偏角分数",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunQmc5883lAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunQmc5883lAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunQmc5883lAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QMC5883LCompass",
+          "version": "1.2.3",
+          "headers": [
+            "QMC5883LCompass.h"
+          ],
+          "license": "GPL-3.0",
+          "reason": "上游 QMC5883LCompass 驱动内置于 libraries/QMC5883LCompass/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunQmc5883lAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunQmc5883lAdapter.h",
+            "template": "#include <EmakefunQmc5883lAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "设置所在地磁偏角补偿（度、分）。",
+            "template": "EmakefunQmc5883lAdapter::setDeclination({{value:DEG}}, {{value:MIN}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "设置所在地磁偏角补偿（度、分）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_qmc5883l_update",
+      "display_name": "QMC5883L 刷新磁场数据",
+      "description": "从传感器读取最新一帧三轴磁场与方位角。",
+      "category": "Emakefun QMC5883L 电子罗盘",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "QMC5883L",
+        "罗盘",
+        "指南针",
+        "方位角",
+        "磁场",
+        "emakefun_qmc5883l"
+      ],
+      "semantics": {
+        "purpose": "从传感器读取最新一帧三轴磁场与方位角。",
+        "behavior": "从传感器读取最新一帧三轴磁场与方位角。",
+        "concepts": [
+          "Emakefun QMC5883L 电子罗盘",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "从传感器读取最新一帧三轴磁场与方位角。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunQmc5883lAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunQmc5883lAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunQmc5883lAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QMC5883LCompass",
+          "version": "1.2.3",
+          "headers": [
+            "QMC5883LCompass.h"
+          ],
+          "license": "GPL-3.0",
+          "reason": "上游 QMC5883LCompass 驱动内置于 libraries/QMC5883LCompass/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunQmc5883lAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunQmc5883lAdapter.h",
+            "template": "#include <EmakefunQmc5883lAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "从传感器读取最新一帧三轴磁场与方位角。",
+            "template": "EmakefunQmc5883lAdapter::update();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "从传感器读取最新一帧三轴磁场与方位角。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_qmc5883l_azimuth",
+      "display_name": "QMC5883L 方位角 (°)",
+      "description": "返回当前方位角（0~359 度）。",
+      "category": "Emakefun QMC5883L 电子罗盘",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "QMC5883L",
+        "罗盘",
+        "指南针",
+        "方位角",
+        "磁场",
+        "emakefun_qmc5883l"
+      ],
+      "semantics": {
+        "purpose": "返回当前方位角（0~359 度）。",
+        "behavior": "返回当前方位角（0~359 度）。",
+        "concepts": [
+          "Emakefun QMC5883L 电子罗盘",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "返回当前方位角（0~359 度）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunQmc5883lAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunQmc5883lAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunQmc5883lAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QMC5883LCompass",
+          "version": "1.2.3",
+          "headers": [
+            "QMC5883LCompass.h"
+          ],
+          "license": "GPL-3.0",
+          "reason": "上游 QMC5883LCompass 驱动内置于 libraries/QMC5883LCompass/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunQmc5883lAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunQmc5883lAdapter.h",
+            "template": "#include <EmakefunQmc5883lAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "返回当前方位角（0~359 度）。",
+            "template": "EmakefunQmc5883lAdapter::readAzimuth()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "返回当前方位角（0~359 度）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_qmc5883l_x",
+      "display_name": "QMC5883L X轴磁场强度",
+      "description": "返回 X 轴磁场读数。",
+      "category": "Emakefun QMC5883L 电子罗盘",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "QMC5883L",
+        "罗盘",
+        "指南针",
+        "方位角",
+        "磁场",
+        "emakefun_qmc5883l"
+      ],
+      "semantics": {
+        "purpose": "返回 X 轴磁场读数。",
+        "behavior": "返回 X 轴磁场读数。",
+        "concepts": [
+          "Emakefun QMC5883L 电子罗盘",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "返回 X 轴磁场读数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunQmc5883lAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunQmc5883lAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunQmc5883lAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QMC5883LCompass",
+          "version": "1.2.3",
+          "headers": [
+            "QMC5883LCompass.h"
+          ],
+          "license": "GPL-3.0",
+          "reason": "上游 QMC5883LCompass 驱动内置于 libraries/QMC5883LCompass/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunQmc5883lAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunQmc5883lAdapter.h",
+            "template": "#include <EmakefunQmc5883lAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "返回 X 轴磁场读数。",
+            "template": "EmakefunQmc5883lAdapter::readX()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "返回 X 轴磁场读数。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_qmc5883l_y",
+      "display_name": "QMC5883L Y轴磁场强度",
+      "description": "返回 Y 轴磁场读数。",
+      "category": "Emakefun QMC5883L 电子罗盘",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "QMC5883L",
+        "罗盘",
+        "指南针",
+        "方位角",
+        "磁场",
+        "emakefun_qmc5883l"
+      ],
+      "semantics": {
+        "purpose": "返回 Y 轴磁场读数。",
+        "behavior": "返回 Y 轴磁场读数。",
+        "concepts": [
+          "Emakefun QMC5883L 电子罗盘",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "返回 Y 轴磁场读数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunQmc5883lAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunQmc5883lAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunQmc5883lAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QMC5883LCompass",
+          "version": "1.2.3",
+          "headers": [
+            "QMC5883LCompass.h"
+          ],
+          "license": "GPL-3.0",
+          "reason": "上游 QMC5883LCompass 驱动内置于 libraries/QMC5883LCompass/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunQmc5883lAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunQmc5883lAdapter.h",
+            "template": "#include <EmakefunQmc5883lAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "返回 Y 轴磁场读数。",
+            "template": "EmakefunQmc5883lAdapter::readY()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "返回 Y 轴磁场读数。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_qmc5883l_z",
+      "display_name": "QMC5883L Z轴磁场强度",
+      "description": "返回 Z 轴磁场读数。",
+      "category": "Emakefun QMC5883L 电子罗盘",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "QMC5883L",
+        "罗盘",
+        "指南针",
+        "方位角",
+        "磁场",
+        "emakefun_qmc5883l"
+      ],
+      "semantics": {
+        "purpose": "返回 Z 轴磁场读数。",
+        "behavior": "返回 Z 轴磁场读数。",
+        "concepts": [
+          "Emakefun QMC5883L 电子罗盘",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "返回 Z 轴磁场读数。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunQmc5883lAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunQmc5883lAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunQmc5883lAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "QMC5883LCompass",
+          "version": "1.2.3",
+          "headers": [
+            "QMC5883LCompass.h"
+          ],
+          "license": "GPL-3.0",
+          "reason": "上游 QMC5883LCompass 驱动内置于 libraries/QMC5883LCompass/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunQmc5883lAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunQmc5883lAdapter.h",
+            "template": "#include <EmakefunQmc5883lAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "返回 Z 轴磁场读数。",
+            "template": "EmakefunQmc5883lAdapter::readZ()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "返回 Z 轴磁场读数。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "type": "emakefun_i2c_mux_begin",
+    "message0": "初始化 I2C 级联扩展器 I2C地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "初始化 I2C 8通道扩展器（默认 0x74 = 116，范围 116~119）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_i2c_mux_select",
+    "message0": "I2C 扩展器切换到通道 %1 (0-7)",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "PORT",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "选通指定 I2C 扩展通道（0~7）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_i2c_mux_disable",
+    "message0": "I2C 扩展器关闭所有通道",
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
+    "helpUrl": ""
+  }
+]

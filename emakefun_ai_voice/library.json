@@ -1,0 +1,21 @@
+{
+  "id": "emakefun_ai_voice",
+  "name": "Emakefun 小智 AI 语音助手",
+  "version": "1.0.0",
+  "description": "Emakefun 小智 AI 语音助手串口指令模块，接收 AI-Vox3 下发的语音控制指令（如开灯、关灯、舵机角度与电机调速）并解析数值参数。",
+  "sentence": "Emakefun 小智 AI 语音助手串口指令模块，接收 AI-Vox3 下发的语音控制指令（如开灯、关灯、舵机角度与电机调速）并解析数值参数。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Communication",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/ai_voice_assistant/ai_voice_assistant",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "EmakefunAiVoiceAdapter.h"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "category",
+  "name": "Emakefun DS1307 时钟模块",
+  "colour": "#0EA5E9",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_ds1307_begin"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ds1307_set",
+      "inputs": {
+        "YEAR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 2026
+            }
+          }
+        },
+        "MONTH": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "DAY": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1
+            }
+          }
+        },
+        "HOUR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 12
+            }
+          }
+        },
+        "MIN": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        },
+        "SEC": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ds1307_running"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ds1307_get"
+    }
+  ]
+}

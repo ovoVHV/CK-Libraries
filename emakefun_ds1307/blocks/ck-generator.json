@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_ds1307_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunDs1307Adapter.h": "#include <EmakefunDs1307Adapter.h>"
+      },
+      "template": "EmakefunDs1307Adapter::begin();\n"
+    },
+    {
+      "type": "emakefun_ds1307_set",
+      "kind": "statement",
+      "includes": {
+        "EmakefunDs1307Adapter.h": "#include <EmakefunDs1307Adapter.h>"
+      },
+      "template": "EmakefunDs1307Adapter::setDateTime({{value:YEAR}}, {{value:MONTH}}, {{value:DAY}}, {{value:HOUR}}, {{value:MIN}}, {{value:SEC}});\n"
+    },
+    {
+      "type": "emakefun_ds1307_running",
+      "kind": "expression",
+      "includes": {
+        "EmakefunDs1307Adapter.h": "#include <EmakefunDs1307Adapter.h>"
+      },
+      "template": "EmakefunDs1307Adapter::isRunning()"
+    },
+    {
+      "type": "emakefun_ds1307_get",
+      "kind": "expression",
+      "includes": {
+        "EmakefunDs1307Adapter.h": "#include <EmakefunDs1307Adapter.h>"
+      },
+      "template": "EmakefunDs1307Adapter::readField({{field:FIELD}})"
+    }
+  ]
+}

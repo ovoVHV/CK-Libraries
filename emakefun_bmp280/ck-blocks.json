@@ -1,0 +1,501 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_bmp280",
+  "display_name": "Emakefun BMP280 大气压传感器",
+  "description": "Emakefun BMP280 I2C 数字气压与温度传感器（默认地址 0x76），读取温度、气压（Pa）及相对海拔（m）。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "BMP280",
+    "大气压",
+    "气压",
+    "温度",
+    "海拔",
+    "传感器",
+    "emakefun_bmp280"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunBmp280Adapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunBmp280Adapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunBmp280Adapter/，提供安全封装与跨板卡兼容接口。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunBMP280",
+      "version": "1.0.0",
+      "headers": [
+        "BMP280.h"
+      ],
+      "license": "MIT",
+      "reason": "内置于 libraries/EmakefunBMP280/ 的 BMP280 驱动。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_bmp280_begin",
+      "display_name": "初始化 BMP280 大气压传感器 I2C地址 %1",
+      "description": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。",
+      "category": "Emakefun BMP280 大气压传感器",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "BMP280",
+        "大气压",
+        "气压",
+        "温度",
+        "海拔",
+        "传感器",
+        "emakefun_bmp280"
+      ],
+      "semantics": {
+        "purpose": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。",
+        "behavior": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。",
+        "concepts": [
+          "Emakefun BMP280 大气压传感器",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "I2C 地址（默认 118）",
+          "check": "Number",
+          "required": true,
+          "default": 118
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunBmp280Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunBmp280Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunBmp280Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunBMP280",
+          "version": "1.0.0",
+          "headers": [
+            "BMP280.h"
+          ],
+          "license": "MIT",
+          "reason": "内置于 libraries/EmakefunBMP280/ 的 BMP280 驱动。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun BMP280 I2C 数字气压与温度传感器（默认地址 0x76），读取温度、气压（Pa）及相对海拔（m）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunBmp280Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunBmp280Adapter.h",
+            "template": "#include <EmakefunBmp280Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。",
+            "template": "EmakefunBmp280Adapter::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_bmp280_temp",
+      "display_name": "BMP280 读取温度 (°C)",
+      "description": "读取 BMP280 测量温度（摄氏度）。",
+      "category": "Emakefun BMP280 大气压传感器",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "BMP280",
+        "大气压",
+        "气压",
+        "温度",
+        "海拔",
+        "传感器",
+        "emakefun_bmp280"
+      ],
+      "semantics": {
+        "purpose": "读取 BMP280 测量温度（摄氏度）。",
+        "behavior": "读取 BMP280 测量温度（摄氏度）。",
+        "concepts": [
+          "Emakefun BMP280 大气压传感器",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 BMP280 测量温度（摄氏度）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunBmp280Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunBmp280Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunBmp280Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunBMP280",
+          "version": "1.0.0",
+          "headers": [
+            "BMP280.h"
+          ],
+          "license": "MIT",
+          "reason": "内置于 libraries/EmakefunBMP280/ 的 BMP280 驱动。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun BMP280 I2C 数字气压与温度传感器（默认地址 0x76），读取温度、气压（Pa）及相对海拔（m）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunBmp280Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunBmp280Adapter.h",
+            "template": "#include <EmakefunBmp280Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 BMP280 测量温度（摄氏度）。",
+            "template": "EmakefunBmp280Adapter::readTemperature()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "读取 BMP280 测量温度（摄氏度）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_bmp280_press",
+      "display_name": "BMP280 读取气压 (Pa)",
+      "description": "读取 BMP280 大气压数值（单位 Pa）。",
+      "category": "Emakefun BMP280 大气压传感器",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "BMP280",
+        "大气压",
+        "气压",
+        "温度",
+        "海拔",
+        "传感器",
+        "emakefun_bmp280"
+      ],
+      "semantics": {
+        "purpose": "读取 BMP280 大气压数值（单位 Pa）。",
+        "behavior": "读取 BMP280 大气压数值（单位 Pa）。",
+        "concepts": [
+          "Emakefun BMP280 大气压传感器",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "读取 BMP280 大气压数值（单位 Pa）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunBmp280Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunBmp280Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunBmp280Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunBMP280",
+          "version": "1.0.0",
+          "headers": [
+            "BMP280.h"
+          ],
+          "license": "MIT",
+          "reason": "内置于 libraries/EmakefunBMP280/ 的 BMP280 驱动。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun BMP280 I2C 数字气压与温度传感器（默认地址 0x76），读取温度、气压（Pa）及相对海拔（m）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunBmp280Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunBmp280Adapter.h",
+            "template": "#include <EmakefunBmp280Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取 BMP280 大气压数值（单位 Pa）。",
+            "template": "EmakefunBmp280Adapter::readPressure()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "读取 BMP280 大气压数值（单位 Pa）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_bmp280_alt",
+      "display_name": "BMP280 计算海拔 (海平面气压hPa %1)",
+      "description": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
+      "category": "Emakefun BMP280 大气压传感器",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "BMP280",
+        "大气压",
+        "气压",
+        "温度",
+        "海拔",
+        "传感器",
+        "emakefun_bmp280"
+      ],
+      "semantics": {
+        "purpose": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
+        "behavior": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
+        "concepts": [
+          "Emakefun BMP280 大气压传感器",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "SLP",
+          "kind": "value",
+          "description": "海平面参考气压(hPa)",
+          "check": "Number",
+          "required": true,
+          "default": 1013.25
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunBmp280Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunBmp280Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunBmp280Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunBMP280",
+          "version": "1.0.0",
+          "headers": [
+            "BMP280.h"
+          ],
+          "license": "MIT",
+          "reason": "内置于 libraries/EmakefunBMP280/ 的 BMP280 驱动。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun BMP280 I2C 数字气压与温度传感器（默认地址 0x76），读取温度、气压（Pa）及相对海拔（m）。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunBmp280Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunBmp280Adapter.h",
+            "template": "#include <EmakefunBmp280Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
+            "template": "EmakefunBmp280Adapter::readAltitude({{value:SLP}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

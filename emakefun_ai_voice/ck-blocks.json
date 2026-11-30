@@ -1,0 +1,558 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_ai_voice",
+  "display_name": "Emakefun 小智 AI 语音助手",
+  "description": "Emakefun 小智 AI 语音助手串口指令模块，接收 AI-Vox3 下发的语音控制指令（如开灯、关灯、舵机角度与电机调速）并解析数值参数。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "小智",
+    "AI",
+    "语音助手",
+    "AI-Vox3",
+    "串口",
+    "emakefun_ai_voice"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunAiVoiceAdapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunAiVoiceAdapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunAiVoiceAdapter/，提供安全封装与跨板卡兼容接口。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_ai_voice_begin",
+      "display_name": "初始化 AI 语音助手 RX %1 TX %2 波特率 %3",
+      "description": "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。",
+      "category": "Emakefun 小智 AI 语音助手",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "小智",
+        "AI",
+        "语音助手",
+        "AI-Vox3",
+        "串口",
+        "emakefun_ai_voice"
+      ],
+      "semantics": {
+        "purpose": "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。",
+        "behavior": "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。",
+        "concepts": [
+          "Emakefun 小智 AI 语音助手",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "RX",
+          "kind": "value",
+          "description": "RX 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 12
+        },
+        {
+          "name": "TX",
+          "kind": "value",
+          "description": "TX 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 13
+        },
+        {
+          "name": "BAUD",
+          "kind": "value",
+          "description": "波特率",
+          "check": "Number",
+          "required": true,
+          "default": 9600
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunAiVoiceAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunAiVoiceAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunAiVoiceAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun 小智 AI 语音助手串口指令模块，接收 AI-Vox3 下发的语音控制指令（如开灯、关灯、舵机角度与电机调速）并解析数值参数。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunAiVoiceAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunAiVoiceAdapter.h",
+            "template": "#include <EmakefunAiVoiceAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。",
+            "template": "EmakefunAiVoiceAdapter::begin({{value:RX}}, {{value:TX}}, {{value:BAUD}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化小智 AI 语音助手串口监听（默认 RX=12, TX=13, 9600bps）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ai_voice_poll",
+      "display_name": "AI 语音助手收到新指令?",
+      "description": "读取一条串口语音指令行并判断是否非空。",
+      "category": "Emakefun 小智 AI 语音助手",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "小智",
+        "AI",
+        "语音助手",
+        "AI-Vox3",
+        "串口",
+        "emakefun_ai_voice"
+      ],
+      "semantics": {
+        "purpose": "读取一条串口语音指令行并判断是否非空。",
+        "behavior": "读取一条串口语音指令行并判断是否非空。",
+        "concepts": [
+          "Emakefun 小智 AI 语音助手",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "读取一条串口语音指令行并判断是否非空。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunAiVoiceAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunAiVoiceAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunAiVoiceAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun 小智 AI 语音助手串口指令模块，接收 AI-Vox3 下发的语音控制指令（如开灯、关灯、舵机角度与电机调速）并解析数值参数。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunAiVoiceAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunAiVoiceAdapter.h",
+            "template": "#include <EmakefunAiVoiceAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取一条串口语音指令行并判断是否非空。",
+            "template": "EmakefunAiVoiceAdapter::poll()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "读取一条串口语音指令行并判断是否非空。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ai_voice_cmd",
+      "display_name": "AI 语音助手最近指令文本",
+      "description": "返回最近一次收到的语音指令文本。",
+      "category": "Emakefun 小智 AI 语音助手",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "小智",
+        "AI",
+        "语音助手",
+        "AI-Vox3",
+        "串口",
+        "emakefun_ai_voice"
+      ],
+      "semantics": {
+        "purpose": "返回最近一次收到的语音指令文本。",
+        "behavior": "返回最近一次收到的语音指令文本。",
+        "concepts": [
+          "Emakefun 小智 AI 语音助手",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "String"
+        ],
+        "description": "返回最近一次收到的语音指令文本。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunAiVoiceAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunAiVoiceAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunAiVoiceAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun 小智 AI 语音助手串口指令模块，接收 AI-Vox3 下发的语音控制指令（如开灯、关灯、舵机角度与电机调速）并解析数值参数。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunAiVoiceAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunAiVoiceAdapter.h",
+            "template": "#include <EmakefunAiVoiceAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "返回最近一次收到的语音指令文本。",
+            "template": "EmakefunAiVoiceAdapter::lastCommand()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "返回最近一次收到的语音指令文本。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ai_voice_match",
+      "display_name": "AI 语音指令匹配 %1 ?",
+      "description": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。",
+      "category": "Emakefun 小智 AI 语音助手",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "小智",
+        "AI",
+        "语音助手",
+        "AI-Vox3",
+        "串口",
+        "emakefun_ai_voice"
+      ],
+      "semantics": {
+        "purpose": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。",
+        "behavior": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。",
+        "concepts": [
+          "Emakefun 小智 AI 语音助手",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CMD",
+          "kind": "value",
+          "description": "指令关键字",
+          "check": "String",
+          "required": true,
+          "default": "turn on led"
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunAiVoiceAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunAiVoiceAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunAiVoiceAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun 小智 AI 语音助手串口指令模块，接收 AI-Vox3 下发的语音控制指令（如开灯、关灯、舵机角度与电机调速）并解析数值参数。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunAiVoiceAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunAiVoiceAdapter.h",
+            "template": "#include <EmakefunAiVoiceAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。",
+            "template": "EmakefunAiVoiceAdapter::matches(String({{value:CMD}}))"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "判断最近指令是否包含指定关键字或前缀（如 servo set angle）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_ai_voice_num",
+      "display_name": "AI 语音指令尾部数值参数",
+      "description": "提取指令末尾空格后的整数参数（如角度/速度）。",
+      "category": "Emakefun 小智 AI 语音助手",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "小智",
+        "AI",
+        "语音助手",
+        "AI-Vox3",
+        "串口",
+        "emakefun_ai_voice"
+      ],
+      "semantics": {
+        "purpose": "提取指令末尾空格后的整数参数（如角度/速度）。",
+        "behavior": "提取指令末尾空格后的整数参数（如角度/速度）。",
+        "concepts": [
+          "Emakefun 小智 AI 语音助手",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "提取指令末尾空格后的整数参数（如角度/速度）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunAiVoiceAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunAiVoiceAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunAiVoiceAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun 小智 AI 语音助手串口指令模块，接收 AI-Vox3 下发的语音控制指令（如开灯、关灯、舵机角度与电机调速）并解析数值参数。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunAiVoiceAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunAiVoiceAdapter.h",
+            "template": "#include <EmakefunAiVoiceAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "提取指令末尾空格后的整数参数（如角度/速度）。",
+            "template": "EmakefunAiVoiceAdapter::parseTrailingNumber()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "提取指令末尾空格后的整数参数（如角度/速度）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

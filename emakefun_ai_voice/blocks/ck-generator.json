@@ -1,0 +1,46 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_ai_voice_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunAiVoiceAdapter.h": "#include <EmakefunAiVoiceAdapter.h>"
+      },
+      "template": "EmakefunAiVoiceAdapter::begin({{value:RX}}, {{value:TX}}, {{value:BAUD}});\n"
+    },
+    {
+      "type": "emakefun_ai_voice_poll",
+      "kind": "expression",
+      "includes": {
+        "EmakefunAiVoiceAdapter.h": "#include <EmakefunAiVoiceAdapter.h>"
+      },
+      "template": "EmakefunAiVoiceAdapter::poll()"
+    },
+    {
+      "type": "emakefun_ai_voice_cmd",
+      "kind": "expression",
+      "includes": {
+        "EmakefunAiVoiceAdapter.h": "#include <EmakefunAiVoiceAdapter.h>"
+      },
+      "template": "EmakefunAiVoiceAdapter::lastCommand()"
+    },
+    {
+      "type": "emakefun_ai_voice_match",
+      "kind": "expression",
+      "includes": {
+        "EmakefunAiVoiceAdapter.h": "#include <EmakefunAiVoiceAdapter.h>"
+      },
+      "template": "EmakefunAiVoiceAdapter::matches(String({{value:CMD}}))"
+    },
+    {
+      "type": "emakefun_ai_voice_num",
+      "kind": "expression",
+      "includes": {
+        "EmakefunAiVoiceAdapter.h": "#include <EmakefunAiVoiceAdapter.h>"
+      },
+      "template": "EmakefunAiVoiceAdapter::parseTrailingNumber()"
+    }
+  ]
+}

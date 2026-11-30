@@ -1,0 +1,87 @@
+[
+  {
+    "type": "emakefun_qmc5883l_begin",
+    "message0": "初始化 QMC5883L 电子罗盘 I2C地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "初始化 QMC5883L 三轴磁力计（默认 0x0D = 13）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_qmc5883l_decl",
+    "message0": "QMC5883L 设置磁偏角 %1 度 %2 分",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "DEG",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MIN",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "设置所在地磁偏角补偿（度、分）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_qmc5883l_update",
+    "message0": "QMC5883L 刷新磁场数据",
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "从传感器读取最新一帧三轴磁场与方位角。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_qmc5883l_azimuth",
+    "message0": "QMC5883L 方位角 (°)",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "返回当前方位角（0~359 度）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_qmc5883l_x",
+    "message0": "QMC5883L X轴磁场强度",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "返回 X 轴磁场读数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_qmc5883l_y",
+    "message0": "QMC5883L Y轴磁场强度",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "返回 Y 轴磁场读数。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_qmc5883l_z",
+    "message0": "QMC5883L Z轴磁场强度",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "返回 Z 轴磁场读数。",
+    "helpUrl": ""
+  }
+]

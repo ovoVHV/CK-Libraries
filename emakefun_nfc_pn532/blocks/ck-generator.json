@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_nfc_pn532_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunNfcPn532Adapter.h": "#include <EmakefunNfcPn532Adapter.h>"
+      },
+      "template": "EmakefunNfcPn532Adapter::begin({{value:IRQ}}, {{value:RST}});\n"
+    },
+    {
+      "type": "emakefun_nfc_pn532_connected",
+      "kind": "expression",
+      "includes": {
+        "EmakefunNfcPn532Adapter.h": "#include <EmakefunNfcPn532Adapter.h>"
+      },
+      "template": "EmakefunNfcPn532Adapter::isConnected()"
+    },
+    {
+      "type": "emakefun_nfc_pn532_uid",
+      "kind": "expression",
+      "includes": {
+        "EmakefunNfcPn532Adapter.h": "#include <EmakefunNfcPn532Adapter.h>"
+      },
+      "template": "EmakefunNfcPn532Adapter::readUidHex({{value:TIMEOUT}})"
+    }
+  ]
+}

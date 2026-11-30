@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_pdm_mic_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunPdmMicAdapter.h": "#include <EmakefunPdmMicAdapter.h>"
+      },
+      "template": "EmakefunPdmMicAdapter::begin({{value:CLK}}, {{value:DAT}});\n"
+    },
+    {
+      "type": "emakefun_pdm_mic_amp",
+      "kind": "expression",
+      "includes": {
+        "EmakefunPdmMicAdapter.h": "#include <EmakefunPdmMicAdapter.h>"
+      },
+      "template": "EmakefunPdmMicAdapter::readAmplitude()"
+    },
+    {
+      "type": "emakefun_pdm_mic_peak",
+      "kind": "expression",
+      "includes": {
+        "EmakefunPdmMicAdapter.h": "#include <EmakefunPdmMicAdapter.h>"
+      },
+      "template": "EmakefunPdmMicAdapter::readPeak()"
+    }
+  ]
+}

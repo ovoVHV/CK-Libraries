@@ -1,0 +1,438 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_nfc_pn532",
+  "display_name": "Emakefun NFC-PN532 模块",
+  "description": "Emakefun PN532 I2C NFC/RFID 读写模块（I2C 0x24），支持固件握手验证与 ISO14443A 卡片 UID 识别。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "NFC",
+    "PN532",
+    "I2C",
+    "门禁卡",
+    "UID",
+    "emakefun_nfc_pn532"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunNfcPn532Adapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunNfcPn532Adapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunNfcPn532Adapter/，提供安全封装与跨板卡兼容接口。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "Adafruit_PN532",
+      "version": "1.0.0",
+      "headers": [
+        "Adafruit_PN532.h"
+      ],
+      "license": "BSD-3-Clause",
+      "reason": "官方包内置 Adafruit_PN532 驱动位于 libraries/Adafruit_PN532/。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "Adafruit_BusIO",
+      "version": "1.17.0",
+      "headers": [
+        "Adafruit_I2CDevice.h"
+      ],
+      "license": "MIT",
+      "reason": "BusIO 兼容支持内置于 libraries/Adafruit_BusIO/。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_nfc_pn532_begin",
+      "display_name": "初始化 NFC-PN532 (I2C) IRQ引脚 %1 RST引脚 %2",
+      "description": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。",
+      "category": "Emakefun NFC-PN532 模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "NFC",
+        "PN532",
+        "I2C",
+        "门禁卡",
+        "UID",
+        "emakefun_nfc_pn532"
+      ],
+      "semantics": {
+        "purpose": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。",
+        "behavior": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。",
+        "concepts": [
+          "Emakefun NFC-PN532 模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "IRQ",
+          "kind": "value",
+          "description": "IRQ 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 2
+        },
+        {
+          "name": "RST",
+          "kind": "value",
+          "description": "RST 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunNfcPn532Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunNfcPn532Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunNfcPn532Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit_PN532",
+          "version": "1.0.0",
+          "headers": [
+            "Adafruit_PN532.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "官方包内置 Adafruit_PN532 驱动位于 libraries/Adafruit_PN532/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit_BusIO",
+          "version": "1.17.0",
+          "headers": [
+            "Adafruit_I2CDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "BusIO 兼容支持内置于 libraries/Adafruit_BusIO/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun PN532 I2C NFC/RFID 读写模块（I2C 0x24），支持固件握手验证与 ISO14443A 卡片 UID 识别。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunNfcPn532Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunNfcPn532Adapter.h",
+            "template": "#include <EmakefunNfcPn532Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。",
+            "template": "EmakefunNfcPn532Adapter::begin({{value:IRQ}}, {{value:RST}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_nfc_pn532_connected",
+      "display_name": "NFC-PN532 已连接?",
+      "description": "检查 PN532 固件版本是否响应正常。",
+      "category": "Emakefun NFC-PN532 模块",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "NFC",
+        "PN532",
+        "I2C",
+        "门禁卡",
+        "UID",
+        "emakefun_nfc_pn532"
+      ],
+      "semantics": {
+        "purpose": "检查 PN532 固件版本是否响应正常。",
+        "behavior": "检查 PN532 固件版本是否响应正常。",
+        "concepts": [
+          "Emakefun NFC-PN532 模块",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "检查 PN532 固件版本是否响应正常。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunNfcPn532Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunNfcPn532Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunNfcPn532Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit_PN532",
+          "version": "1.0.0",
+          "headers": [
+            "Adafruit_PN532.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "官方包内置 Adafruit_PN532 驱动位于 libraries/Adafruit_PN532/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit_BusIO",
+          "version": "1.17.0",
+          "headers": [
+            "Adafruit_I2CDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "BusIO 兼容支持内置于 libraries/Adafruit_BusIO/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun PN532 I2C NFC/RFID 读写模块（I2C 0x24），支持固件握手验证与 ISO14443A 卡片 UID 识别。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunNfcPn532Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunNfcPn532Adapter.h",
+            "template": "#include <EmakefunNfcPn532Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "检查 PN532 固件版本是否响应正常。",
+            "template": "EmakefunNfcPn532Adapter::isConnected()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "检查 PN532 固件版本是否响应正常。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_nfc_pn532_uid",
+      "display_name": "NFC-PN532 读取卡片 UID (超时 %1 ms)",
+      "description": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
+      "category": "Emakefun NFC-PN532 模块",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "NFC",
+        "PN532",
+        "I2C",
+        "门禁卡",
+        "UID",
+        "emakefun_nfc_pn532"
+      ],
+      "semantics": {
+        "purpose": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
+        "behavior": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
+        "concepts": [
+          "Emakefun NFC-PN532 模块",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "TIMEOUT",
+          "kind": "value",
+          "description": "超时时间(ms)",
+          "check": "Number",
+          "required": true,
+          "default": 100
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "String"
+        ],
+        "description": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunNfcPn532Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunNfcPn532Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunNfcPn532Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit_PN532",
+          "version": "1.0.0",
+          "headers": [
+            "Adafruit_PN532.h"
+          ],
+          "license": "BSD-3-Clause",
+          "reason": "官方包内置 Adafruit_PN532 驱动位于 libraries/Adafruit_PN532/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Adafruit_BusIO",
+          "version": "1.17.0",
+          "headers": [
+            "Adafruit_I2CDevice.h"
+          ],
+          "license": "MIT",
+          "reason": "BusIO 兼容支持内置于 libraries/Adafruit_BusIO/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun PN532 I2C NFC/RFID 读写模块（I2C 0x24），支持固件握手验证与 ISO14443A 卡片 UID 识别。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunNfcPn532Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunNfcPn532Adapter.h",
+            "template": "#include <EmakefunNfcPn532Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
+            "template": "EmakefunNfcPn532Adapter::readUidHex({{value:TIMEOUT}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

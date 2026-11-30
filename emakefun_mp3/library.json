@@ -1,0 +1,21 @@
+{
+  "id": "emakefun_mp3",
+  "name": "Emakefun MP3 播放模块",
+  "version": "1.0.0",
+  "description": "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。",
+  "sentence": "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Device Control",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/mp3_module/mp3_module",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "EmakefunMp3Adapter.h"
+  ]
+}

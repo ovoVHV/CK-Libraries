@@ -1,0 +1,63 @@
+{
+  "kind": "category",
+  "name": "Emakefun 小智 AI 语音助手",
+  "colour": "#EC4899",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_ai_voice_begin",
+      "inputs": {
+        "RX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 12
+            }
+          }
+        },
+        "TX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 13
+            }
+          }
+        },
+        "BAUD": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 9600
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ai_voice_poll"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ai_voice_cmd"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ai_voice_match",
+      "inputs": {
+        "CMD": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "turn on led"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_ai_voice_num"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_pdm_mic",
+  "display_name": "Emakefun PDM 数字麦克风",
+  "description": "Emakefun MSM261DDB020 PDM 双线数字麦克风模块（ESP32 专用），通过 driver/i2s_pdm 采集声音响度与峰值。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "PDM",
+    "MSM261",
+    "麦克风",
+    "声音传感器",
+    "emakefun_pdm_mic"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunPdmMicAdapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunPdmMicAdapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunPdmMicAdapter/，提供安全封装与跨板卡兼容接口。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_pdm_mic_begin",
+      "display_name": "初始化 PDM 麦克风 (ESP32) CLK %1 DATA %2",
+      "description": "初始化 MSM261DDB020 PDM 数字麦克风（ESP32 默认 CLK=12, DATA=13）。",
+      "category": "Emakefun PDM 数字麦克风",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "PDM",
+        "MSM261",
+        "麦克风",
+        "声音传感器",
+        "emakefun_pdm_mic"
+      ],
+      "semantics": {
+        "purpose": "初始化 MSM261DDB020 PDM 数字麦克风（ESP32 默认 CLK=12, DATA=13）。",
+        "behavior": "初始化 MSM261DDB020 PDM 数字麦克风（ESP32 默认 CLK=12, DATA=13）。",
+        "concepts": [
+          "Emakefun PDM 数字麦克风",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 MSM261DDB020 PDM 数字麦克风（ESP32 默认 CLK=12, DATA=13）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "CLK",
+          "kind": "value",
+          "description": "CLK 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 12
+        },
+        {
+          "name": "DAT",
+          "kind": "value",
+          "description": "DATA 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 13
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunPdmMicAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunPdmMicAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunPdmMicAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun MSM261DDB020 PDM 双线数字麦克风模块（ESP32 专用），通过 driver/i2s_pdm 采集声音响度与峰值。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunPdmMicAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunPdmMicAdapter.h",
+            "template": "#include <EmakefunPdmMicAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 MSM261DDB020 PDM 数字麦克风（ESP32 默认 CLK=12, DATA=13）。",
+            "template": "EmakefunPdmMicAdapter::begin({{value:CLK}}, {{value:DAT}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 MSM261DDB020 PDM 数字麦克风（ESP32 默认 CLK=12, DATA=13）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_pdm_mic_amp",
+      "display_name": "PDM 麦克风读取平均响度",
+      "description": "采样一帧 PDM 音频并返回平均绝对响度幅值。",
+      "category": "Emakefun PDM 数字麦克风",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "PDM",
+        "MSM261",
+        "麦克风",
+        "声音传感器",
+        "emakefun_pdm_mic"
+      ],
+      "semantics": {
+        "purpose": "采样一帧 PDM 音频并返回平均绝对响度幅值。",
+        "behavior": "采样一帧 PDM 音频并返回平均绝对响度幅值。",
+        "concepts": [
+          "Emakefun PDM 数字麦克风",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "采样一帧 PDM 音频并返回平均绝对响度幅值。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunPdmMicAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunPdmMicAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunPdmMicAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun MSM261DDB020 PDM 双线数字麦克风模块（ESP32 专用），通过 driver/i2s_pdm 采集声音响度与峰值。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunPdmMicAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunPdmMicAdapter.h",
+            "template": "#include <EmakefunPdmMicAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "采样一帧 PDM 音频并返回平均绝对响度幅值。",
+            "template": "EmakefunPdmMicAdapter::readAmplitude()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "采样一帧 PDM 音频并返回平均绝对响度幅值。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_pdm_mic_peak",
+      "display_name": "PDM 麦克风读取瞬时峰值",
+      "description": "采样一帧 PDM 音频并返回最大绝对采样峰值。",
+      "category": "Emakefun PDM 数字麦克风",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "PDM",
+        "MSM261",
+        "麦克风",
+        "声音传感器",
+        "emakefun_pdm_mic"
+      ],
+      "semantics": {
+        "purpose": "采样一帧 PDM 音频并返回最大绝对采样峰值。",
+        "behavior": "采样一帧 PDM 音频并返回最大绝对采样峰值。",
+        "concepts": [
+          "Emakefun PDM 数字麦克风",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "采样一帧 PDM 音频并返回最大绝对采样峰值。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunPdmMicAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunPdmMicAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunPdmMicAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun MSM261DDB020 PDM 双线数字麦克风模块（ESP32 专用），通过 driver/i2s_pdm 采集声音响度与峰值。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunPdmMicAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunPdmMicAdapter.h",
+            "template": "#include <EmakefunPdmMicAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "采样一帧 PDM 音频并返回最大绝对采样峰值。",
+            "template": "EmakefunPdmMicAdapter::readPeak()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "采样一帧 PDM 音频并返回最大绝对采样峰值。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

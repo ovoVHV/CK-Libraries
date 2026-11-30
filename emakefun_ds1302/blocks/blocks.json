@@ -1,0 +1,116 @@
+[
+  {
+    "type": "emakefun_ds1302_begin",
+    "message0": "初始化 DS1302 时钟 DAT引脚 %1 CLK引脚 %2 RST引脚 %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "DAT",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CLK",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "RST",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "初始化 DS1302 三线实时时钟模块（如 DAT=4, CLK=5, RST=2）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_ds1302_set",
+    "message0": "DS1302 设置时间 %1 年 %2 月 %3 日 %4 时 %5 分 %6 秒",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "YEAR",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MONTH",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DAY",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "HOUR",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "MIN",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SEC",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "向 DS1302 写入年月日时分秒。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_ds1302_get",
+    "message0": "DS1302 读取当前 %1",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "FIELD",
+        "options": [
+          [
+            "年",
+            "0"
+          ],
+          [
+            "月",
+            "1"
+          ],
+          [
+            "日",
+            "2"
+          ],
+          [
+            "时",
+            "3"
+          ],
+          [
+            "分",
+            "4"
+          ],
+          [
+            "秒",
+            "5"
+          ],
+          [
+            "星期(0-6)",
+            "6"
+          ]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "读取 DS1302 当前时间字段（年/月/日/时/分/秒/星期）。",
+    "helpUrl": ""
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "kind": "category",
+  "name": "Emakefun I2S 音频放大器 (NS4168)",
+  "colour": "#C026D3",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_i2s_amp_begin",
+      "inputs": {
+        "BCLK": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 33
+            }
+          }
+        },
+        "WS": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 32
+            }
+          }
+        },
+        "DOUT": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 23
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_i2s_amp_gain",
+      "inputs": {
+        "GAIN": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 50
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_i2s_amp_tone",
+      "inputs": {
+        "FREQ": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 440
+            }
+          }
+        },
+        "DUR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 300
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_i2s_amp_stop"
+    }
+  ]
+}

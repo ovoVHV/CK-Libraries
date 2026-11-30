@@ -1,0 +1,136 @@
+[
+  {
+    "type": "emakefun_rfx1_begin",
+    "message0": "初始化 RFX1 433M无线接收 I2C地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_rfx1_profile",
+    "message0": "RFX1 设置通信速率档位 %1",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "PROFILE",
+        "options": [
+          [
+            "2.4 kbps",
+            "0"
+          ],
+          [
+            "4.8 kbps",
+            "1"
+          ],
+          [
+            "9.6 kbps",
+            "2"
+          ],
+          [
+            "19.2 kbps",
+            "3"
+          ],
+          [
+            "30 kbps",
+            "4"
+          ],
+          [
+            "40 kbps",
+            "5"
+          ]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_rfx1_filter",
+    "message0": "RFX1 设置窗口滤波 最少帧数 %1 窗口时长 %2 ms",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "MIN_CNT",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "WIN_MS",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_rfx1_poll_filtered",
+    "message0": "RFX1 收到滤波有效帧?",
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#06B6D4",
+    "tooltip": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_rfx1_poll_raw",
+    "message0": "RFX1 收到原始数据帧?",
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#06B6D4",
+    "tooltip": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_rfx1_frame",
+    "message0": "RFX1 最近收到的 24位帧编码",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#06B6D4",
+    "tooltip": "返回最近一次收到的 24 位无线编码数值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_rfx1_led",
+    "message0": "RFX1 接收指示灯 %1",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "EN",
+        "options": [
+          [
+            "开启",
+            "true"
+          ],
+          [
+            "关闭",
+            "false"
+          ]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "开启或关闭 RFX1 模块板载接收指示灯。",
+    "helpUrl": ""
+  }
+]

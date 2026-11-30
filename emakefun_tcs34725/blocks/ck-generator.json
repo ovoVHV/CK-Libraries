@@ -1,0 +1,62 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_tcs34725_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunTcs34725Adapter.h": "#include <EmakefunTcs34725Adapter.h>"
+      },
+      "template": "EmakefunTcs34725Adapter::begin();\n"
+    },
+    {
+      "type": "emakefun_tcs34725_r",
+      "kind": "expression",
+      "includes": {
+        "EmakefunTcs34725Adapter.h": "#include <EmakefunTcs34725Adapter.h>"
+      },
+      "template": "EmakefunTcs34725Adapter::readRed()"
+    },
+    {
+      "type": "emakefun_tcs34725_g",
+      "kind": "expression",
+      "includes": {
+        "EmakefunTcs34725Adapter.h": "#include <EmakefunTcs34725Adapter.h>"
+      },
+      "template": "EmakefunTcs34725Adapter::readGreen()"
+    },
+    {
+      "type": "emakefun_tcs34725_b",
+      "kind": "expression",
+      "includes": {
+        "EmakefunTcs34725Adapter.h": "#include <EmakefunTcs34725Adapter.h>"
+      },
+      "template": "EmakefunTcs34725Adapter::readBlue()"
+    },
+    {
+      "type": "emakefun_tcs34725_clear",
+      "kind": "expression",
+      "includes": {
+        "EmakefunTcs34725Adapter.h": "#include <EmakefunTcs34725Adapter.h>"
+      },
+      "template": "EmakefunTcs34725Adapter::readClear()"
+    },
+    {
+      "type": "emakefun_tcs34725_lux",
+      "kind": "expression",
+      "includes": {
+        "EmakefunTcs34725Adapter.h": "#include <EmakefunTcs34725Adapter.h>"
+      },
+      "template": "EmakefunTcs34725Adapter::readLux()"
+    },
+    {
+      "type": "emakefun_tcs34725_cct",
+      "kind": "expression",
+      "includes": {
+        "EmakefunTcs34725Adapter.h": "#include <EmakefunTcs34725Adapter.h>"
+      },
+      "template": "EmakefunTcs34725Adapter::readColorTemp()"
+    }
+  ]
+}

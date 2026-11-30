@@ -1,0 +1,37 @@
+{
+  "kind": "category",
+  "name": "Emakefun PDM 数字麦克风",
+  "colour": "#0EA5E9",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_pdm_mic_begin",
+      "inputs": {
+        "CLK": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 12
+            }
+          }
+        },
+        "DAT": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 13
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_pdm_mic_amp"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_pdm_mic_peak"
+    }
+  ]
+}

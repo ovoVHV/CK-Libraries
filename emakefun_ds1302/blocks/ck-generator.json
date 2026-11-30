@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_ds1302_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunDs1302Adapter.h": "#include <EmakefunDs1302Adapter.h>"
+      },
+      "template": "EmakefunDs1302Adapter::begin({{value:DAT}}, {{value:CLK}}, {{value:RST}});\n"
+    },
+    {
+      "type": "emakefun_ds1302_set",
+      "kind": "statement",
+      "includes": {
+        "EmakefunDs1302Adapter.h": "#include <EmakefunDs1302Adapter.h>"
+      },
+      "template": "EmakefunDs1302Adapter::setDateTime({{value:YEAR}}, {{value:MONTH}}, {{value:DAY}}, {{value:HOUR}}, {{value:MIN}}, {{value:SEC}});\n"
+    },
+    {
+      "type": "emakefun_ds1302_get",
+      "kind": "expression",
+      "includes": {
+        "EmakefunDs1302Adapter.h": "#include <EmakefunDs1302Adapter.h>"
+      },
+      "template": "EmakefunDs1302Adapter::readField({{field:FIELD}})"
+    }
+  ]
+}

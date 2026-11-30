@@ -1,0 +1,49 @@
+[
+  {
+    "type": "emakefun_nfc_pn532_begin",
+    "message0": "初始化 NFC-PN532 (I2C) IRQ引脚 %1 RST引脚 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "IRQ",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "RST",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "初始化 PN532 I2C NFC 模块并配置 SAM（I2C 模式下可用默认值 2, 3）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_nfc_pn532_connected",
+    "message0": "NFC-PN532 已连接?",
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#0EA5E9",
+    "tooltip": "检查 PN532 固件版本是否响应正常。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_nfc_pn532_uid",
+    "message0": "NFC-PN532 读取卡片 UID (超时 %1 ms)",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "TIMEOUT",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "String",
+    "colour": "#0EA5E9",
+    "tooltip": "等待并读取 ISO14443A NFC 卡片 UID（未检测到返回空字符串）。",
+    "helpUrl": ""
+  }
+]

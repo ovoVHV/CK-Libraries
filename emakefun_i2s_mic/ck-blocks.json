@@ -1,0 +1,350 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_i2s_mic",
+  "display_name": "Emakefun I2S MEMS 麦克风",
+  "description": "Emakefun ZTS6631 I2S MEMS 数字麦克风模块（ESP32 专用），通过 driver/i2s_std 采集数字音频并返回实时音量与峰值。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "I2S",
+    "MEMS",
+    "ZTS6631",
+    "麦克风",
+    "声音传感器",
+    "emakefun_i2s_mic"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunI2sMicAdapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunI2sMicAdapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunI2sMicAdapter/，提供安全封装与跨板卡兼容接口。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_i2s_mic_begin",
+      "display_name": "初始化 I2S 麦克风 (ESP32) SCK %1 WS %2 SD %3",
+      "description": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。",
+      "category": "Emakefun I2S MEMS 麦克风",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "I2S",
+        "MEMS",
+        "ZTS6631",
+        "麦克风",
+        "声音传感器",
+        "emakefun_i2s_mic"
+      ],
+      "semantics": {
+        "purpose": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。",
+        "behavior": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。",
+        "concepts": [
+          "Emakefun I2S MEMS 麦克风",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "SCK",
+          "kind": "value",
+          "description": "SCK/BCLK 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 25
+        },
+        {
+          "name": "WS",
+          "kind": "value",
+          "description": "WS/LRC 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 26
+        },
+        {
+          "name": "SD",
+          "kind": "value",
+          "description": "SD/DIN 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 27
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunI2sMicAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunI2sMicAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunI2sMicAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun ZTS6631 I2S MEMS 数字麦克风模块（ESP32 专用），通过 driver/i2s_std 采集数字音频并返回实时音量与峰值。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunI2sMicAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunI2sMicAdapter.h",
+            "template": "#include <EmakefunI2sMicAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。",
+            "template": "EmakefunI2sMicAdapter::begin({{value:SCK}}, {{value:WS}}, {{value:SD}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_i2s_mic_amp",
+      "display_name": "I2S 麦克风读取平均响度",
+      "description": "采样一帧音频并返回平均绝对响度幅值。",
+      "category": "Emakefun I2S MEMS 麦克风",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "I2S",
+        "MEMS",
+        "ZTS6631",
+        "麦克风",
+        "声音传感器",
+        "emakefun_i2s_mic"
+      ],
+      "semantics": {
+        "purpose": "采样一帧音频并返回平均绝对响度幅值。",
+        "behavior": "采样一帧音频并返回平均绝对响度幅值。",
+        "concepts": [
+          "Emakefun I2S MEMS 麦克风",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "采样一帧音频并返回平均绝对响度幅值。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunI2sMicAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunI2sMicAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunI2sMicAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun ZTS6631 I2S MEMS 数字麦克风模块（ESP32 专用），通过 driver/i2s_std 采集数字音频并返回实时音量与峰值。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunI2sMicAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunI2sMicAdapter.h",
+            "template": "#include <EmakefunI2sMicAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "采样一帧音频并返回平均绝对响度幅值。",
+            "template": "EmakefunI2sMicAdapter::readAmplitude()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "采样一帧音频并返回平均绝对响度幅值。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_i2s_mic_peak",
+      "display_name": "I2S 麦克风读取瞬时峰值",
+      "description": "采样一帧音频并返回最大绝对采样峰值。",
+      "category": "Emakefun I2S MEMS 麦克风",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "I2S",
+        "MEMS",
+        "ZTS6631",
+        "麦克风",
+        "声音传感器",
+        "emakefun_i2s_mic"
+      ],
+      "semantics": {
+        "purpose": "采样一帧音频并返回最大绝对采样峰值。",
+        "behavior": "采样一帧音频并返回最大绝对采样峰值。",
+        "concepts": [
+          "Emakefun I2S MEMS 麦克风",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "采样一帧音频并返回最大绝对采样峰值。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunI2sMicAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunI2sMicAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunI2sMicAdapter/，提供安全封装与跨板卡兼容接口。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun ZTS6631 I2S MEMS 数字麦克风模块（ESP32 专用），通过 driver/i2s_std 采集数字音频并返回实时音量与峰值。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunI2sMicAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunI2sMicAdapter.h",
+            "template": "#include <EmakefunI2sMicAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "采样一帧音频并返回最大绝对采样峰值。",
+            "template": "EmakefunI2sMicAdapter::readPeak()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "采样一帧音频并返回最大绝对采样峰值。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

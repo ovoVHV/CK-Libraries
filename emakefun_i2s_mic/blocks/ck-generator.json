@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_i2s_mic_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunI2sMicAdapter.h": "#include <EmakefunI2sMicAdapter.h>"
+      },
+      "template": "EmakefunI2sMicAdapter::begin({{value:SCK}}, {{value:WS}}, {{value:SD}});\n"
+    },
+    {
+      "type": "emakefun_i2s_mic_amp",
+      "kind": "expression",
+      "includes": {
+        "EmakefunI2sMicAdapter.h": "#include <EmakefunI2sMicAdapter.h>"
+      },
+      "template": "EmakefunI2sMicAdapter::readAmplitude()"
+    },
+    {
+      "type": "emakefun_i2s_mic_peak",
+      "kind": "expression",
+      "includes": {
+        "EmakefunI2sMicAdapter.h": "#include <EmakefunI2sMicAdapter.h>"
+      },
+      "template": "EmakefunI2sMicAdapter::readPeak()"
+    }
+  ]
+}

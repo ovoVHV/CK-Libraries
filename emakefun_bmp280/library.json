@@ -1,0 +1,21 @@
+{
+  "id": "emakefun_bmp280",
+  "name": "Emakefun BMP280 大气压传感器",
+  "version": "1.0.0",
+  "description": "Emakefun BMP280 I2C 数字气压与温度传感器（默认地址 0x76），读取温度、气压（Pa）及相对海拔（m）。",
+  "sentence": "Emakefun BMP280 I2C 数字气压与温度传感器（默认地址 0x76），读取温度、气压（Pa）及相对海拔（m）。",
+  "author": "CKYAN",
+  "vendor": "Emakefun",
+  "vendor_logo": "assets/emakefun.png",
+  "icon": "assets/icon.png",
+  "category": "Sensors",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/atmospheric_pressure_sensor/atmospheric_pressure_sensor",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "EmakefunBmp280Adapter.h"
+  ]
+}

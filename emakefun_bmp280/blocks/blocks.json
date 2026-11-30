@@ -1,0 +1,53 @@
+[
+  {
+    "type": "emakefun_bmp280_begin",
+    "message0": "初始化 BMP280 大气压传感器 I2C地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "初始化 Emakefun BMP280（默认 0x76 = 118，可选 0x77 = 119）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_bmp280_temp",
+    "message0": "BMP280 读取温度 (°C)",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "读取 BMP280 测量温度（摄氏度）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_bmp280_press",
+    "message0": "BMP280 读取气压 (Pa)",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "读取 BMP280 大气压数值（单位 Pa）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_bmp280_alt",
+    "message0": "BMP280 计算海拔 (海平面气压hPa %1)",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "SLP",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "按给定海平面气压（默认 1013.25 hPa）计算海拔高度（米）。",
+    "helpUrl": ""
+  }
+]

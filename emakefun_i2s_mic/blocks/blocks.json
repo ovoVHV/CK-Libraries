@@ -1,0 +1,47 @@
+[
+  {
+    "type": "emakefun_i2s_mic_begin",
+    "message0": "初始化 I2S 麦克风 (ESP32) SCK %1 WS %2 SD %3",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "SCK",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "WS",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "SD",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "初始化 ZTS6631 I2S 数字麦克风（ESP32 默认 SCK=25, WS=26, SD=27）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_i2s_mic_amp",
+    "message0": "I2S 麦克风读取平均响度",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "采样一帧音频并返回平均绝对响度幅值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_i2s_mic_peak",
+    "message0": "I2S 麦克风读取瞬时峰值",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "采样一帧音频并返回最大绝对采样峰值。",
+    "helpUrl": ""
+  }
+]

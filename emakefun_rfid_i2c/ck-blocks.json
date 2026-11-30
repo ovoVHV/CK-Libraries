@@ -1,0 +1,385 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_rfid_i2c",
+  "display_name": "Emakefun RFID-I2C 模块",
+  "description": "Emakefun RC522 I2C 非接触式 RFID 读卡模块（默认地址 0x28），支持检卡与读取卡片十六进制 UID。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "RFID",
+    "RC522",
+    "MFRC522",
+    "I2C",
+    "刷卡",
+    "UID",
+    "emakefun_rfid_i2c"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunRfidI2cAdapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunRfidI2cAdapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunRfidI2cAdapter/，提供安全封装与跨板卡兼容接口。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "Emakefun_RFID",
+      "version": "1.0.0",
+      "headers": [
+        "Emakefun_RFID.h"
+      ],
+      "license": "MIT",
+      "reason": "官方 Emakefun_RFID I2C 驱动内置于 libraries/Emakefun_RFID/。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_rfid_i2c_begin",
+      "display_name": "初始化 RFID-I2C 读卡模块 I2C地址 %1",
+      "description": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。",
+      "category": "Emakefun RFID-I2C 模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "RFID",
+        "RC522",
+        "MFRC522",
+        "I2C",
+        "刷卡",
+        "UID",
+        "emakefun_rfid_i2c"
+      ],
+      "semantics": {
+        "purpose": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。",
+        "behavior": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。",
+        "concepts": [
+          "Emakefun RFID-I2C 模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "I2C 地址（默认 40）",
+          "check": "Number",
+          "required": true,
+          "default": 40
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfidI2cAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfidI2cAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfidI2cAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Emakefun_RFID",
+          "version": "1.0.0",
+          "headers": [
+            "Emakefun_RFID.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 Emakefun_RFID I2C 驱动内置于 libraries/Emakefun_RFID/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RC522 I2C 非接触式 RFID 读卡模块（默认地址 0x28），支持检卡与读取卡片十六进制 UID。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfidI2cAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfidI2cAdapter.h",
+            "template": "#include <EmakefunRfidI2cAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。",
+            "template": "EmakefunRfidI2cAdapter::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 Emakefun MFRC522 I2C 模块（默认 0x28 = 40）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_rfid_i2c_present",
+      "display_name": "RFID-I2C 检测到新卡片?",
+      "description": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
+      "category": "Emakefun RFID-I2C 模块",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "RFID",
+        "RC522",
+        "MFRC522",
+        "I2C",
+        "刷卡",
+        "UID",
+        "emakefun_rfid_i2c"
+      ],
+      "semantics": {
+        "purpose": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
+        "behavior": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
+        "concepts": [
+          "Emakefun RFID-I2C 模块",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "检测感应区是否出现有效 RFID 卡片并读取序列号。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfidI2cAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfidI2cAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfidI2cAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Emakefun_RFID",
+          "version": "1.0.0",
+          "headers": [
+            "Emakefun_RFID.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 Emakefun_RFID I2C 驱动内置于 libraries/Emakefun_RFID/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RC522 I2C 非接触式 RFID 读卡模块（默认地址 0x28），支持检卡与读取卡片十六进制 UID。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfidI2cAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfidI2cAdapter.h",
+            "template": "#include <EmakefunRfidI2cAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
+            "template": "EmakefunRfidI2cAdapter::isCardPresent()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "检测感应区是否出现有效 RFID 卡片并读取序列号。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_rfid_i2c_uid",
+      "display_name": "RFID-I2C 读取卡片 UID 字符串",
+      "description": "在检测到卡片后返回卡片 UID 十六进制字符串。",
+      "category": "Emakefun RFID-I2C 模块",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "RFID",
+        "RC522",
+        "MFRC522",
+        "I2C",
+        "刷卡",
+        "UID",
+        "emakefun_rfid_i2c"
+      ],
+      "semantics": {
+        "purpose": "在检测到卡片后返回卡片 UID 十六进制字符串。",
+        "behavior": "在检测到卡片后返回卡片 UID 十六进制字符串。",
+        "concepts": [
+          "Emakefun RFID-I2C 模块",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "String"
+        ],
+        "description": "在检测到卡片后返回卡片 UID 十六进制字符串。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfidI2cAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfidI2cAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfidI2cAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Emakefun_RFID",
+          "version": "1.0.0",
+          "headers": [
+            "Emakefun_RFID.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 Emakefun_RFID I2C 驱动内置于 libraries/Emakefun_RFID/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RC522 I2C 非接触式 RFID 读卡模块（默认地址 0x28），支持检卡与读取卡片十六进制 UID。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfidI2cAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfidI2cAdapter.h",
+            "template": "#include <EmakefunRfidI2cAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "在检测到卡片后返回卡片 UID 十六进制字符串。",
+            "template": "EmakefunRfidI2cAdapter::readUid()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "在检测到卡片后返回卡片 UID 十六进制字符串。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

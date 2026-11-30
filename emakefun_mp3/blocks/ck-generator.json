@@ -1,0 +1,54 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_mp3_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunMp3Adapter.h": "#include <EmakefunMp3Adapter.h>"
+      },
+      "template": "EmakefunMp3Adapter::begin({{value:RX}}, {{value:TX}});\n"
+    },
+    {
+      "type": "emakefun_mp3_ctrl",
+      "kind": "statement",
+      "includes": {
+        "EmakefunMp3Adapter.h": "#include <EmakefunMp3Adapter.h>"
+      },
+      "template": "EmakefunMp3Adapter::{{field:ACTION}}();\n"
+    },
+    {
+      "type": "emakefun_mp3_play_track",
+      "kind": "statement",
+      "includes": {
+        "EmakefunMp3Adapter.h": "#include <EmakefunMp3Adapter.h>"
+      },
+      "template": "EmakefunMp3Adapter::playTrack({{value:TRACK}});\n"
+    },
+    {
+      "type": "emakefun_mp3_volume",
+      "kind": "statement",
+      "includes": {
+        "EmakefunMp3Adapter.h": "#include <EmakefunMp3Adapter.h>"
+      },
+      "template": "EmakefunMp3Adapter::setVolume({{value:VOL}});\n"
+    },
+    {
+      "type": "emakefun_mp3_loop",
+      "kind": "statement",
+      "includes": {
+        "EmakefunMp3Adapter.h": "#include <EmakefunMp3Adapter.h>"
+      },
+      "template": "EmakefunMp3Adapter::setLoop({{field:MODE}});\n"
+    },
+    {
+      "type": "emakefun_mp3_eq",
+      "kind": "statement",
+      "includes": {
+        "EmakefunMp3Adapter.h": "#include <EmakefunMp3Adapter.h>"
+      },
+      "template": "EmakefunMp3Adapter::setEq({{field:EQ}});\n"
+    }
+  ]
+}

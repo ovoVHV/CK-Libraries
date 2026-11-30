@@ -1,0 +1,70 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_esp32_c2_mqtt_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::begin({{value:RX}}, {{value:TX}}, {{value:BAUD}});\n"
+    },
+    {
+      "type": "emakefun_esp32_c2_mqtt_wifi",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::connectWifi(String({{value:SSID}}), String({{value:PWD}}));\n"
+    },
+    {
+      "type": "emakefun_esp32_c2_mqtt_connect",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::connectMqtt(String({{value:HOST}}), {{value:PORT}}, String({{value:CID}}), String({{value:USER}}), String({{value:PASS}}));\n"
+    },
+    {
+      "type": "emakefun_esp32_c2_mqtt_sub",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::subscribe(String({{value:TOPIC}}), 0);\n"
+    },
+    {
+      "type": "emakefun_esp32_c2_mqtt_pub",
+      "kind": "statement",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::publish(String({{value:TOPIC}}), String({{value:MSG}}), 0);\n"
+    },
+    {
+      "type": "emakefun_esp32_c2_mqtt_recv",
+      "kind": "expression",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::receive()"
+    },
+    {
+      "type": "emakefun_esp32_c2_mqtt_topic",
+      "kind": "expression",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::lastTopic()"
+    },
+    {
+      "type": "emakefun_esp32_c2_mqtt_msg",
+      "kind": "expression",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::lastMessage()"
+    }
+  ]
+}

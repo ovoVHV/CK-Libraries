@@ -1,0 +1,149 @@
+[
+  {
+    "type": "emakefun_esp8266_mqtt_begin",
+    "message0": "初始化 ESP8266 MQTT 模块 RX %1 TX %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "RX",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "TX",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "初始化 ESP8266 MQTT 串口通信（9600bps）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_esp8266_mqtt_wifi",
+    "message0": "ESP8266 连接 WiFi 名称 %1 密码 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "SSID",
+        "check": "String"
+      },
+      {
+        "type": "input_value",
+        "name": "PWD",
+        "check": "String"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "通过 ESP8266 AT 固件连接目标 WiFi。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_esp8266_mqtt_connect",
+    "message0": "ESP8266 连接 MQTT 服务器 %1 端口 %2 客户端ID %3 用户名 %4 密码 %5",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "HOST",
+        "check": "String"
+      },
+      {
+        "type": "input_value",
+        "name": "PORT",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "CID",
+        "check": "String"
+      },
+      {
+        "type": "input_value",
+        "name": "USER",
+        "check": "String"
+      },
+      {
+        "type": "input_value",
+        "name": "PASS",
+        "check": "String"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "配置 MQTT 认证并连接到服务器。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_esp8266_mqtt_sub",
+    "message0": "ESP8266 MQTT 订阅主题 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "TOPIC",
+        "check": "String"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "订阅指定 MQTT 主题消息。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_esp8266_mqtt_pub",
+    "message0": "ESP8266 MQTT 向主题 %1 发布 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "TOPIC",
+        "check": "String"
+      },
+      {
+        "type": "input_value",
+        "name": "MSG",
+        "check": "String"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#06B6D4",
+    "tooltip": "向指定 MQTT 主题发送字符串消息。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_esp8266_mqtt_recv",
+    "message0": "ESP8266 MQTT 收到新消息?",
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#06B6D4",
+    "tooltip": "轮询并检查是否收到新的 MQTT 消息。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_esp8266_mqtt_topic",
+    "message0": "ESP8266 MQTT 最近收到主题",
+    "inputsInline": true,
+    "output": "String",
+    "colour": "#06B6D4",
+    "tooltip": "返回最近一次收到的 MQTT 主题名。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_esp8266_mqtt_msg",
+    "message0": "ESP8266 MQTT 最近收到消息",
+    "inputsInline": true,
+    "output": "String",
+    "colour": "#06B6D4",
+    "tooltip": "返回最近一次收到的 MQTT 消息内容。",
+    "helpUrl": ""
+  }
+]

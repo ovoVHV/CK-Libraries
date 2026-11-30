@@ -1,0 +1,62 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_qmc5883l_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunQmc5883lAdapter.h": "#include <EmakefunQmc5883lAdapter.h>"
+      },
+      "template": "EmakefunQmc5883lAdapter::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "emakefun_qmc5883l_decl",
+      "kind": "statement",
+      "includes": {
+        "EmakefunQmc5883lAdapter.h": "#include <EmakefunQmc5883lAdapter.h>"
+      },
+      "template": "EmakefunQmc5883lAdapter::setDeclination({{value:DEG}}, {{value:MIN}});\n"
+    },
+    {
+      "type": "emakefun_qmc5883l_update",
+      "kind": "statement",
+      "includes": {
+        "EmakefunQmc5883lAdapter.h": "#include <EmakefunQmc5883lAdapter.h>"
+      },
+      "template": "EmakefunQmc5883lAdapter::update();\n"
+    },
+    {
+      "type": "emakefun_qmc5883l_azimuth",
+      "kind": "expression",
+      "includes": {
+        "EmakefunQmc5883lAdapter.h": "#include <EmakefunQmc5883lAdapter.h>"
+      },
+      "template": "EmakefunQmc5883lAdapter::readAzimuth()"
+    },
+    {
+      "type": "emakefun_qmc5883l_x",
+      "kind": "expression",
+      "includes": {
+        "EmakefunQmc5883lAdapter.h": "#include <EmakefunQmc5883lAdapter.h>"
+      },
+      "template": "EmakefunQmc5883lAdapter::readX()"
+    },
+    {
+      "type": "emakefun_qmc5883l_y",
+      "kind": "expression",
+      "includes": {
+        "EmakefunQmc5883lAdapter.h": "#include <EmakefunQmc5883lAdapter.h>"
+      },
+      "template": "EmakefunQmc5883lAdapter::readY()"
+    },
+    {
+      "type": "emakefun_qmc5883l_z",
+      "kind": "expression",
+      "includes": {
+        "EmakefunQmc5883lAdapter.h": "#include <EmakefunQmc5883lAdapter.h>"
+      },
+      "template": "EmakefunQmc5883lAdapter::readZ()"
+    }
+  ]
+}

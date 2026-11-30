@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_bmp280_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunBmp280Adapter.h": "#include <EmakefunBmp280Adapter.h>"
+      },
+      "template": "EmakefunBmp280Adapter::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "emakefun_bmp280_temp",
+      "kind": "expression",
+      "includes": {
+        "EmakefunBmp280Adapter.h": "#include <EmakefunBmp280Adapter.h>"
+      },
+      "template": "EmakefunBmp280Adapter::readTemperature()"
+    },
+    {
+      "type": "emakefun_bmp280_press",
+      "kind": "expression",
+      "includes": {
+        "EmakefunBmp280Adapter.h": "#include <EmakefunBmp280Adapter.h>"
+      },
+      "template": "EmakefunBmp280Adapter::readPressure()"
+    },
+    {
+      "type": "emakefun_bmp280_alt",
+      "kind": "expression",
+      "includes": {
+        "EmakefunBmp280Adapter.h": "#include <EmakefunBmp280Adapter.h>"
+      },
+      "template": "EmakefunBmp280Adapter::readAltitude({{value:SLP}})"
+    }
+  ]
+}

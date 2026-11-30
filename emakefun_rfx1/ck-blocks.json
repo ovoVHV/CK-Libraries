@@ -1,0 +1,959 @@
+{
+  "schema_version": 2,
+  "id": "emakefun_rfx1",
+  "display_name": "Emakefun RFX1 433M 无线接收模块",
+  "description": "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。",
+  "defaultLocale": "zh-CN",
+  "keywords": [
+    "Emakefun",
+    "RFX1",
+    "433M",
+    "433MHz",
+    "无线接收",
+    "I2C",
+    "emakefun_rfx1"
+  ],
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "arduino-library",
+      "id": "EmakefunRfx1Adapter",
+      "version": "1.0.0",
+      "headers": [
+        "EmakefunRfx1Adapter.h"
+      ],
+      "license": "Apache-2.0",
+      "reason": "随包内置于 libraries/EmakefunRfx1Adapter/，提供安全封装与跨板卡兼容接口。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "nulllab_rfx1",
+      "version": "1.0.1",
+      "headers": [
+        "nulllab_rfx1.h"
+      ],
+      "license": "MIT",
+      "reason": "官方 nulllab_rfx1 驱动内置于 libraries/nulllab_rfx1/。"
+    },
+    {
+      "kind": "arduino-library",
+      "id": "cyfney_cpp",
+      "version": "5.3.0",
+      "headers": [
+        "cyf.h",
+        "cyf/i2c.h"
+      ],
+      "license": "MIT",
+      "reason": "nulllab_rfx1 依赖 cyfney_cpp，已内置于 libraries/cyfney_cpp/。"
+    }
+  ],
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "emakefun_rfx1_begin",
+      "display_name": "初始化 RFX1 433M无线接收 I2C地址 %1",
+      "description": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。",
+      "category": "Emakefun RFX1 433M 无线接收模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "RFX1",
+        "433M",
+        "433MHz",
+        "无线接收",
+        "I2C",
+        "emakefun_rfx1"
+      ],
+      "semantics": {
+        "purpose": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。",
+        "behavior": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。",
+        "concepts": [
+          "Emakefun RFX1 433M 无线接收模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "I2C 地址（默认 69）",
+          "check": "Number",
+          "required": true,
+          "default": 69
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfx1Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfx1Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfx1Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "nulllab_rfx1",
+          "version": "1.0.1",
+          "headers": [
+            "nulllab_rfx1.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 nulllab_rfx1 驱动内置于 libraries/nulllab_rfx1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "cyfney_cpp",
+          "version": "5.3.0",
+          "headers": [
+            "cyf.h",
+            "cyf/i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "nulllab_rfx1 依赖 cyfney_cpp，已内置于 libraries/cyfney_cpp/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfx1Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfx1Adapter.h",
+            "template": "#include <EmakefunRfx1Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。",
+            "template": "EmakefunRfx1Adapter::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "初始化 Emakefun RFX1 433.92MHz I2C 模块（默认 0x45 = 69）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_rfx1_profile",
+      "display_name": "RFX1 设置通信速率档位 %1",
+      "description": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。",
+      "category": "Emakefun RFX1 433M 无线接收模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "RFX1",
+        "433M",
+        "433MHz",
+        "无线接收",
+        "I2C",
+        "emakefun_rfx1"
+      ],
+      "semantics": {
+        "purpose": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。",
+        "behavior": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。",
+        "concepts": [
+          "Emakefun RFX1 433M 无线接收模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "PROFILE",
+          "kind": "dropdown",
+          "description": "速率档位",
+          "required": true,
+          "default": "0",
+          "options": [
+            {
+              "label": "2.4 kbps",
+              "value": "0"
+            },
+            {
+              "label": "4.8 kbps",
+              "value": "1"
+            },
+            {
+              "label": "9.6 kbps",
+              "value": "2"
+            },
+            {
+              "label": "19.2 kbps",
+              "value": "3"
+            },
+            {
+              "label": "30 kbps",
+              "value": "4"
+            },
+            {
+              "label": "40 kbps",
+              "value": "5"
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfx1Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfx1Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfx1Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "nulllab_rfx1",
+          "version": "1.0.1",
+          "headers": [
+            "nulllab_rfx1.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 nulllab_rfx1 驱动内置于 libraries/nulllab_rfx1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "cyfney_cpp",
+          "version": "5.3.0",
+          "headers": [
+            "cyf.h",
+            "cyf/i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "nulllab_rfx1 依赖 cyfney_cpp，已内置于 libraries/cyfney_cpp/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfx1Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfx1Adapter.h",
+            "template": "#include <EmakefunRfx1Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。",
+            "template": "EmakefunRfx1Adapter::setProfile({{field:PROFILE}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "配置 RFX1 433.92MHz 接收波特率档位（2.4k~40kbps）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_rfx1_filter",
+      "display_name": "RFX1 设置窗口滤波 最少帧数 %1 窗口时长 %2 ms",
+      "description": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。",
+      "category": "Emakefun RFX1 433M 无线接收模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "RFX1",
+        "433M",
+        "433MHz",
+        "无线接收",
+        "I2C",
+        "emakefun_rfx1"
+      ],
+      "semantics": {
+        "purpose": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。",
+        "behavior": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。",
+        "concepts": [
+          "Emakefun RFX1 433M 无线接收模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "MIN_CNT",
+          "kind": "value",
+          "description": "最少相同帧数",
+          "check": "Number",
+          "required": true,
+          "default": 1
+        },
+        {
+          "name": "WIN_MS",
+          "kind": "value",
+          "description": "窗口时长(ms)",
+          "check": "Number",
+          "required": true,
+          "default": 300
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfx1Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfx1Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfx1Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "nulllab_rfx1",
+          "version": "1.0.1",
+          "headers": [
+            "nulllab_rfx1.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 nulllab_rfx1 驱动内置于 libraries/nulllab_rfx1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "cyfney_cpp",
+          "version": "5.3.0",
+          "headers": [
+            "cyf.h",
+            "cyf/i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "nulllab_rfx1 依赖 cyfney_cpp，已内置于 libraries/cyfney_cpp/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfx1Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfx1Adapter.h",
+            "template": "#include <EmakefunRfx1Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。",
+            "template": "EmakefunRfx1Adapter::setFilter({{value:MIN_CNT}}, {{value:WIN_MS}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "设置抗干扰投票窗口参数（默认 1 帧、300 ms）。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_rfx1_poll_filtered",
+      "display_name": "RFX1 收到滤波有效帧?",
+      "description": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
+      "category": "Emakefun RFX1 433M 无线接收模块",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "RFX1",
+        "433M",
+        "433MHz",
+        "无线接收",
+        "I2C",
+        "emakefun_rfx1"
+      ],
+      "semantics": {
+        "purpose": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
+        "behavior": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
+        "concepts": [
+          "Emakefun RFX1 433M 无线接收模块",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfx1Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfx1Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfx1Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "nulllab_rfx1",
+          "version": "1.0.1",
+          "headers": [
+            "nulllab_rfx1.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 nulllab_rfx1 驱动内置于 libraries/nulllab_rfx1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "cyfney_cpp",
+          "version": "5.3.0",
+          "headers": [
+            "cyf.h",
+            "cyf/i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "nulllab_rfx1 依赖 cyfney_cpp，已内置于 libraries/cyfney_cpp/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfx1Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfx1Adapter.h",
+            "template": "#include <EmakefunRfx1Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
+            "template": "EmakefunRfx1Adapter::pollFiltered()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "结算滤波窗口并判断是否收到有效 433M 无线数据帧。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_rfx1_poll_raw",
+      "display_name": "RFX1 收到原始数据帧?",
+      "description": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
+      "category": "Emakefun RFX1 433M 无线接收模块",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "RFX1",
+        "433M",
+        "433MHz",
+        "无线接收",
+        "I2C",
+        "emakefun_rfx1"
+      ],
+      "semantics": {
+        "purpose": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
+        "behavior": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
+        "concepts": [
+          "Emakefun RFX1 433M 无线接收模块",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "从 FIFO 弹出一条原始无线帧并判断是否有效。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfx1Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfx1Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfx1Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "nulllab_rfx1",
+          "version": "1.0.1",
+          "headers": [
+            "nulllab_rfx1.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 nulllab_rfx1 驱动内置于 libraries/nulllab_rfx1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "cyfney_cpp",
+          "version": "5.3.0",
+          "headers": [
+            "cyf.h",
+            "cyf/i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "nulllab_rfx1 依赖 cyfney_cpp，已内置于 libraries/cyfney_cpp/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfx1Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfx1Adapter.h",
+            "template": "#include <EmakefunRfx1Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
+            "template": "EmakefunRfx1Adapter::pollRaw()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "从 FIFO 弹出一条原始无线帧并判断是否有效。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_rfx1_frame",
+      "display_name": "RFX1 最近收到的 24位帧编码",
+      "description": "返回最近一次收到的 24 位无线编码数值。",
+      "category": "Emakefun RFX1 433M 无线接收模块",
+      "kind": "expression",
+      "keywords": [
+        "Emakefun",
+        "RFX1",
+        "433M",
+        "433MHz",
+        "无线接收",
+        "I2C",
+        "emakefun_rfx1"
+      ],
+      "semantics": {
+        "purpose": "返回最近一次收到的 24 位无线编码数值。",
+        "behavior": "返回最近一次收到的 24 位无线编码数值。",
+        "concepts": [
+          "Emakefun RFX1 433M 无线接收模块",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "返回最近一次收到的 24 位无线编码数值。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfx1Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfx1Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfx1Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "nulllab_rfx1",
+          "version": "1.0.1",
+          "headers": [
+            "nulllab_rfx1.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 nulllab_rfx1 驱动内置于 libraries/nulllab_rfx1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "cyfney_cpp",
+          "version": "5.3.0",
+          "headers": [
+            "cyf.h",
+            "cyf/i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "nulllab_rfx1 依赖 cyfney_cpp，已内置于 libraries/cyfney_cpp/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfx1Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfx1Adapter.h",
+            "template": "#include <EmakefunRfx1Adapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "返回最近一次收到的 24 位无线编码数值。",
+            "template": "EmakefunRfx1Adapter::lastFrame()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "返回最近一次收到的 24 位无线编码数值。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_rfx1_led",
+      "display_name": "RFX1 接收指示灯 %1",
+      "description": "开启或关闭 RFX1 模块板载接收指示灯。",
+      "category": "Emakefun RFX1 433M 无线接收模块",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun",
+        "RFX1",
+        "433M",
+        "433MHz",
+        "无线接收",
+        "I2C",
+        "emakefun_rfx1"
+      ],
+      "semantics": {
+        "purpose": "开启或关闭 RFX1 模块板载接收指示灯。",
+        "behavior": "开启或关闭 RFX1 模块板载接收指示灯。",
+        "concepts": [
+          "Emakefun RFX1 433M 无线接收模块",
+          "Emakefun"
+        ],
+        "side_effects": [
+          "开启或关闭 RFX1 模块板载接收指示灯。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "EN",
+          "kind": "dropdown",
+          "description": "指示灯状态",
+          "required": true,
+          "default": "true",
+          "options": [
+            {
+              "label": "开启",
+              "value": "true"
+            },
+            {
+              "label": "关闭",
+              "value": "false"
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunRfx1Adapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunRfx1Adapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunRfx1Adapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "nulllab_rfx1",
+          "version": "1.0.1",
+          "headers": [
+            "nulllab_rfx1.h"
+          ],
+          "license": "MIT",
+          "reason": "官方 nulllab_rfx1 驱动内置于 libraries/nulllab_rfx1/。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "cyfney_cpp",
+          "version": "5.3.0",
+          "headers": [
+            "cyf.h",
+            "cyf/i2c.h"
+          ],
+          "license": "MIT",
+          "reason": "nulllab_rfx1 依赖 cyfney_cpp，已内置于 libraries/cyfney_cpp/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunRfx1Adapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunRfx1Adapter.h",
+            "template": "#include <EmakefunRfx1Adapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "开启或关闭 RFX1 模块板载接收指示灯。",
+            "template": "EmakefunRfx1Adapter::setIndicator({{field:EN}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "description": "开启或关闭 RFX1 模块板载接收指示灯。",
+          "severity": "info",
+          "check": {
+            "kind": "note"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

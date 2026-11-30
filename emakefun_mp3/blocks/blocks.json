@@ -1,0 +1,168 @@
+[
+  {
+    "type": "emakefun_mp3_begin",
+    "message0": "初始化 MP3 播放模块 RX引脚 %1 TX引脚 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "RX",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "TX",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "初始化 GD5800 MP3 模块（9600 波特率；模块 TX 接主控 RX）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_mp3_ctrl",
+    "message0": "MP3 模块执行 %1",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "ACTION",
+        "options": [
+          [
+            "播放",
+            "play"
+          ],
+          [
+            "暂停",
+            "pause"
+          ],
+          [
+            "下一曲",
+            "next"
+          ],
+          [
+            "上一曲",
+            "prev"
+          ]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "控制 MP3 播放、暂停、下一曲或上一曲。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_mp3_play_track",
+    "message0": "MP3 播放第 %1 首曲目",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "TRACK",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "按编号（从 1 开始）直接点播 TF 卡中的曲目。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_mp3_volume",
+    "message0": "MP3 设置音量 (0-30) %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "VOL",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "设置 MP3 输出音量（0~30）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_mp3_loop",
+    "message0": "MP3 设置循环模式 %1",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "MODE",
+        "options": [
+          [
+            "全部循环",
+            "MP3_LOOP_ALL"
+          ],
+          [
+            "文件夹循环",
+            "MP3_LOOP_FOLDER"
+          ],
+          [
+            "单曲循环",
+            "MP3_LOOP_ONE"
+          ],
+          [
+            "单次停止",
+            "MP3_LOOP_RAM"
+          ]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "设置全盘循环、单曲循环、文件夹循环或单次播放。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_mp3_eq",
+    "message0": "MP3 设置均衡器音效 %1",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "EQ",
+        "options": [
+          [
+            "普通",
+            "MP3_EQ_NORMAL"
+          ],
+          [
+            "流行",
+            "MP3_EQ_POP"
+          ],
+          [
+            "摇滚",
+            "MP3_EQ_ROCK"
+          ],
+          [
+            "爵士",
+            "MP3_EQ_JAZZ"
+          ],
+          [
+            "古典",
+            "MP3_EQ_CLASSIC"
+          ],
+          [
+            "重低音",
+            "MP3_EQ_BASS"
+          ]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#C026D3",
+    "tooltip": "设置 GD5800 均衡器风格。",
+    "helpUrl": ""
+  }
+]

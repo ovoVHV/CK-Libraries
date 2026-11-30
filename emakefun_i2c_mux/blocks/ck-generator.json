@@ -1,0 +1,30 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_i2c_mux_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunI2cMuxAdapter.h": "#include <EmakefunI2cMuxAdapter.h>"
+      },
+      "template": "EmakefunI2cMuxAdapter::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "emakefun_i2c_mux_select",
+      "kind": "statement",
+      "includes": {
+        "EmakefunI2cMuxAdapter.h": "#include <EmakefunI2cMuxAdapter.h>"
+      },
+      "template": "EmakefunI2cMuxAdapter::selectPort({{value:PORT}});\n"
+    },
+    {
+      "type": "emakefun_i2c_mux_disable",
+      "kind": "statement",
+      "includes": {
+        "EmakefunI2cMuxAdapter.h": "#include <EmakefunI2cMuxAdapter.h>"
+      },
+      "template": "EmakefunI2cMuxAdapter::disableAll();\n"
+    }
+  ]
+}

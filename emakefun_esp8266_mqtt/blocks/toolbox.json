@@ -1,0 +1,145 @@
+{
+  "kind": "category",
+  "name": "Emakefun ESP8266 MQTT 模块",
+  "colour": "#06B6D4",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_esp8266_mqtt_begin",
+      "inputs": {
+        "RX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 5
+            }
+          }
+        },
+        "TX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 6
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_esp8266_mqtt_wifi",
+      "inputs": {
+        "SSID": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "MyWiFi"
+            }
+          }
+        },
+        "PWD": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "12345678"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_esp8266_mqtt_connect",
+      "inputs": {
+        "HOST": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "broker.emqx.io"
+            }
+          }
+        },
+        "PORT": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 1883
+            }
+          }
+        },
+        "CID": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "emakefun"
+            }
+          }
+        },
+        "USER": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": ""
+            }
+          }
+        },
+        "PASS": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_esp8266_mqtt_sub",
+      "inputs": {
+        "TOPIC": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "/emakefun/topic_1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_esp8266_mqtt_pub",
+      "inputs": {
+        "TOPIC": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "/emakefun/topic_1"
+            }
+          }
+        },
+        "MSG": {
+          "shadow": {
+            "type": "text",
+            "fields": {
+              "TEXT": "hello"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_esp8266_mqtt_recv"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_esp8266_mqtt_topic"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_esp8266_mqtt_msg"
+    }
+  ]
+}

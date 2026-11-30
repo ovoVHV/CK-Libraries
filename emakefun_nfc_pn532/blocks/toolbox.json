@@ -1,0 +1,47 @@
+{
+  "kind": "category",
+  "name": "Emakefun NFC-PN532 模块",
+  "colour": "#0EA5E9",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "emakefun_nfc_pn532_begin",
+      "inputs": {
+        "IRQ": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 2
+            }
+          }
+        },
+        "RST": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_nfc_pn532_connected"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_nfc_pn532_uid",
+      "inputs": {
+        "TIMEOUT": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 100
+            }
+          }
+        }
+      }
+    }
+  ]
+}

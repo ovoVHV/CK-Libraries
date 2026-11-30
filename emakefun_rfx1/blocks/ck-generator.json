@@ -1,0 +1,62 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_rfx1_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunRfx1Adapter.h": "#include <EmakefunRfx1Adapter.h>"
+      },
+      "template": "EmakefunRfx1Adapter::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "emakefun_rfx1_profile",
+      "kind": "statement",
+      "includes": {
+        "EmakefunRfx1Adapter.h": "#include <EmakefunRfx1Adapter.h>"
+      },
+      "template": "EmakefunRfx1Adapter::setProfile({{field:PROFILE}});\n"
+    },
+    {
+      "type": "emakefun_rfx1_filter",
+      "kind": "statement",
+      "includes": {
+        "EmakefunRfx1Adapter.h": "#include <EmakefunRfx1Adapter.h>"
+      },
+      "template": "EmakefunRfx1Adapter::setFilter({{value:MIN_CNT}}, {{value:WIN_MS}});\n"
+    },
+    {
+      "type": "emakefun_rfx1_poll_filtered",
+      "kind": "expression",
+      "includes": {
+        "EmakefunRfx1Adapter.h": "#include <EmakefunRfx1Adapter.h>"
+      },
+      "template": "EmakefunRfx1Adapter::pollFiltered()"
+    },
+    {
+      "type": "emakefun_rfx1_poll_raw",
+      "kind": "expression",
+      "includes": {
+        "EmakefunRfx1Adapter.h": "#include <EmakefunRfx1Adapter.h>"
+      },
+      "template": "EmakefunRfx1Adapter::pollRaw()"
+    },
+    {
+      "type": "emakefun_rfx1_frame",
+      "kind": "expression",
+      "includes": {
+        "EmakefunRfx1Adapter.h": "#include <EmakefunRfx1Adapter.h>"
+      },
+      "template": "EmakefunRfx1Adapter::lastFrame()"
+    },
+    {
+      "type": "emakefun_rfx1_led",
+      "kind": "statement",
+      "includes": {
+        "EmakefunRfx1Adapter.h": "#include <EmakefunRfx1Adapter.h>"
+      },
+      "template": "EmakefunRfx1Adapter::setIndicator({{field:EN}});\n"
+    }
+  ]
+}

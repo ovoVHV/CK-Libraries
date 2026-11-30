@@ -1,0 +1,38 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "emakefun_i2s_amp_begin",
+      "kind": "statement",
+      "includes": {
+        "EmakefunI2sAmpAdapter.h": "#include <EmakefunI2sAmpAdapter.h>"
+      },
+      "template": "EmakefunI2sAmpAdapter::begin({{value:BCLK}}, {{value:WS}}, {{value:DOUT}});\n"
+    },
+    {
+      "type": "emakefun_i2s_amp_gain",
+      "kind": "statement",
+      "includes": {
+        "EmakefunI2sAmpAdapter.h": "#include <EmakefunI2sAmpAdapter.h>"
+      },
+      "template": "EmakefunI2sAmpAdapter::setGain({{value:GAIN}});\n"
+    },
+    {
+      "type": "emakefun_i2s_amp_tone",
+      "kind": "statement",
+      "includes": {
+        "EmakefunI2sAmpAdapter.h": "#include <EmakefunI2sAmpAdapter.h>"
+      },
+      "template": "EmakefunI2sAmpAdapter::playTone({{value:FREQ}}, {{value:DUR}});\n"
+    },
+    {
+      "type": "emakefun_i2s_amp_stop",
+      "kind": "statement",
+      "includes": {
+        "EmakefunI2sAmpAdapter.h": "#include <EmakefunI2sAmpAdapter.h>"
+      },
+      "template": "EmakefunI2sAmpAdapter::stop();\n"
+    }
+  ]
+}

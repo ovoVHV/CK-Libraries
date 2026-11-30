@@ -1,0 +1,42 @@
+[
+  {
+    "type": "emakefun_pdm_mic_begin",
+    "message0": "初始化 PDM 麦克风 (ESP32) CLK %1 DATA %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "CLK",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "DAT",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#0EA5E9",
+    "tooltip": "初始化 MSM261DDB020 PDM 数字麦克风（ESP32 默认 CLK=12, DATA=13）。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_pdm_mic_amp",
+    "message0": "PDM 麦克风读取平均响度",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "采样一帧 PDM 音频并返回平均绝对响度幅值。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_pdm_mic_peak",
+    "message0": "PDM 麦克风读取瞬时峰值",
+    "inputsInline": true,
+    "output": "Number",
+    "colour": "#0EA5E9",
+    "tooltip": "采样一帧 PDM 音频并返回最大绝对采样峰值。",
+    "helpUrl": ""
+  }
+]
