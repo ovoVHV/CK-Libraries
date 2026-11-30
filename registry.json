@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T13:13:10Z",
-  "count": 117,
+  "generated_at": "2026-11-30T15:43:07Z",
+  "count": 112,
   "libraries": [
     {
       "id": "ck_a4988_stepper",
@@ -916,24 +916,6 @@
       "vendor_logo": "assets/emakefun.png"
     },
     {
-      "id": "emakefun_agile_button",
-      "name": "Emakefun 智能按键模块",
-      "version": "1.0.0",
-      "author": "CKYAN",
-      "description": "Emakefun 智能按键驱动，支持防抖、单击、双击与长按事件检测。",
-      "subdir": "emakefun_agile_button",
-      "architectures": [
-        "avr",
-        "esp32"
-      ],
-      "vendor": "Emakefun",
-      "vendor_category": "基础输入模块",
-      "vendor_category_en": "Basic Input",
-      "vendor_category_order": 1,
-      "icon": "assets/icon.png",
-      "vendor_logo": "assets/emakefun.png"
-    },
-    {
       "id": "emakefun_ai_voice",
       "name": "Emakefun 小智 AI 语音助手",
       "version": "1.0.1",
@@ -1519,78 +1501,6 @@
       "vendor_category": "智能模块",
       "vendor_category_en": "Smart Modules",
       "vendor_category_order": 5,
-      "icon": "assets/icon.png",
-      "vendor_logo": "assets/emakefun.png"
-    },
-    {
-      "id": "emakefun_ph20_actuators",
-      "name": "Emakefun PH2.0 基础执行器模块",
-      "version": "1.0.0",
-      "author": "CKYAN",
-      "description": "覆盖 Emakefun PH2.0 全系列基础执行器：有源/无源蜂鸣器、直流电机与风扇、双路电机驱动、继电器、激光发射与振动马达。",
-      "subdir": "emakefun_ph20_actuators",
-      "architectures": [
-        "avr",
-        "esp32"
-      ],
-      "vendor": "Emakefun",
-      "vendor_category": "执行器",
-      "vendor_category_en": "Actuators",
-      "vendor_category_order": 3,
-      "icon": "assets/icon.png",
-      "vendor_logo": "assets/emakefun.png"
-    },
-    {
-      "id": "emakefun_ph20_display",
-      "name": "Emakefun PH2.0 灯光与交通灯模块",
-      "version": "1.0.0",
-      "author": "CKYAN",
-      "description": "覆盖 Emakefun PH2.0 LED 模块、交通灯三色模块与 RGB 三色灯 PWM 调色控制。",
-      "subdir": "emakefun_ph20_display",
-      "architectures": [
-        "avr",
-        "esp32"
-      ],
-      "vendor": "Emakefun",
-      "vendor_category": "显示器",
-      "vendor_category_en": "Displays",
-      "vendor_category_order": 4,
-      "icon": "assets/icon.png",
-      "vendor_logo": "assets/emakefun.png"
-    },
-    {
-      "id": "emakefun_ph20_input",
-      "name": "Emakefun PH2.0 基础输入模块",
-      "version": "1.0.0",
-      "author": "CKYAN",
-      "description": "覆盖 Emakefun PH2.0 全系列基础输入模块：按键、触摸、碰触开关、旋转电位器、滑动变阻器、双轴摇杆与旋转编码器。",
-      "subdir": "emakefun_ph20_input",
-      "architectures": [
-        "avr",
-        "esp32"
-      ],
-      "vendor": "Emakefun",
-      "vendor_category": "基础输入模块",
-      "vendor_category_en": "Basic Input",
-      "vendor_category_order": 1,
-      "icon": "assets/icon.png",
-      "vendor_logo": "assets/emakefun.png"
-    },
-    {
-      "id": "emakefun_ph20_sensors",
-      "name": "Emakefun PH2.0 环境与光声传感器",
-      "version": "1.0.0",
-      "author": "CKYAN",
-      "description": "覆盖 Emakefun PH2.0 全系列基础传感器：声音、光敏、热敏、火焰、土壤湿度、雨滴、水深、MQ 气体、人体热释电、红外循迹、磁簧开关、灰度、震动、倾斜与压力传感器。",
-      "subdir": "emakefun_ph20_sensors",
-      "architectures": [
-        "avr",
-        "esp32"
-      ],
-      "vendor": "Emakefun",
-      "vendor_category": "传感器",
-      "vendor_category_en": "Sensors",
-      "vendor_category_order": 2,
       "icon": "assets/icon.png",
       "vendor_logo": "assets/emakefun.png"
     },

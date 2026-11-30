@@ -1,8 +1,8 @@
 # CK-Libraries（CK LAB 标准积木库仓库）
 
-本仓库收录面向 **CK LAB（V1.0.61+）** 的标准 `schema v2` 硬件积木库，当前共收录 **101 个积木库**：
+本仓库收录面向 **CK LAB（V1.0.61+）** 的标准 `schema v2` 硬件积木库，当前共收录 **112 个积木库**：
 - **通用官方传感器与电机/执行器库（69 个）**：49 个常用传感器 + 20 个电机/舵机/步进/继电器驱动库，基于 Arduino Library Index 官方锁定驱动构建，经真实 CK 桌面端导入、编译、错例定位与修复全链路验收；
-- **Emakefun（易创空间）品牌全系列库（32 个）**：传感器、执行器、显示、语音/MIDI 与 PH2.0 模块，带离线品牌 Logo 与实物缩略图。
+- **Emakefun（易创空间）品牌库（43 个）**：按键阵列、传感器、电机驱动、显示、音频与通信模块。完整清单见 [registry.json](registry.json)。
 
 ## 在 CK LAB 中一键在线导入
 
@@ -92,9 +92,9 @@
 | `ck_tmc_stepper` | TMC2209 静音步进 (UART) | AVR, ESP32 | 3 | 基于 teemuatlut/TMCStepper 官方库通过单线 UART 动态配置 TMC2209 电流、细分与无脉冲巡航。 |
 | `ck_vnh5019` | VNH5019 大功率电机扩展板 | AVR, ESP32 | 4 | 基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。 |
 
-## Emakefun 全系列适配清单（共 32 个库）
+## Emakefun 适配示例
 
-### 一、Emakefun 专用传感器与输入模块（15 个）
+### 一、Emakefun 专用传感器与输入模块
 
 | 积木库 ID | 名称 | 分类 | 支持架构 | 积木数 | 官方驱动 / 参考 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -112,7 +112,6 @@
 | `emakefun_matrix_kbd_v3` | Emakefun 触摸矩阵键盘 V3 | 传感器与输入模块 | AVR, ESP32 | 5 | [emakefun_matrix_keyboard_v3](https://github.com/emakefun-arduino-library/emakefun_matrix_keyboard_v3) |
 | `emakefun_matrix_kbd_v2` | Emakefun 触摸矩阵键盘 V2 | 传感器与输入模块 | AVR, ESP32 | 2 | [emakefun_matrix_keyboard](https://github.com/emakefun-arduino-library/emakefun_matrix_keyboard) |
 | `emakefun_adc_button` | Emakefun ADC 五键模块 | 传感器与输入模块 | AVR, ESP32 | 4 | [em_adc_button](https://github.com/emakefun-arduino-library/em_adc_button) |
-| `emakefun_agile_button` | Emakefun 智能按键模块 | 传感器与输入模块 | AVR, ESP32 | 5 | [emakefun_agile_button](https://github.com/emakefun-arduino-library/emakefun_agile_button) |
 
 ### 二、Emakefun 语音 / MIDI / 电机驱动 / 显示与扩展模块（12 个）
 
@@ -131,15 +130,13 @@
 | `emakefun_esp32_servo` | Emakefun ESP32 舵机驱动 | Device Control | ESP32 | 3 | [em_esp32_servo](https://github.com/emakefun-arduino-library/em_esp32_servo) |
 | `emakefun_esp32_encoder` | Emakefun ESP32 编码电机 | Device Control | ESP32 | 6 | [em_esp32_encoder_motor](https://github.com/emakefun-arduino-library/em_esp32_encoder_motor) |
 
-### 三、Emakefun RUS-04 炫彩超声波与 PH2.0 通用模块套件（5 个）
+### 三、Emakefun RUS-04 炫彩超声波
 
 | 积木库 ID | 名称 | 分类 | 支持架构 | 积木数 | 官方驱动 / 参考 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `emakefun_rus04` | Emakefun RUS-04 RGB 超声波 | 传感器与输入模块 | AVR, ESP32 | 3 | [emakefun-docs](https://github.com/emakefun/emakefun-docs) |
-| `emakefun_ph20_input` | Emakefun PH2.0 基础输入模块 | 传感器与输入模块 | AVR, ESP32 | 7 | [emakefun-docs](https://github.com/emakefun/emakefun-docs) |
-| `emakefun_ph20_sensors` | Emakefun PH2.0 环境与光声传感器 | 传感器与输入模块 | AVR, ESP32 | 3 | [emakefun-docs](https://github.com/emakefun/emakefun-docs) |
-| `emakefun_ph20_actuators` | Emakefun PH2.0 基础执行器模块 | Device Control | AVR, ESP32 | 5 | [emakefun-docs](https://github.com/emakefun/emakefun-docs) |
-| `emakefun_ph20_display` | Emakefun PH2.0 灯光与交通灯模块 | 显示与灯光模块 | AVR, ESP32 | 3 | [emakefun-docs](https://github.com/emakefun/emakefun-docs) |
+
+普通按钮可用数字输入（按下为低电平），LED 和交通灯用数字输出，三路 RGB 灯用 PWM。旧工程用到双击、长按时，请保留已安装的库，或在迁移时补上消抖和计时逻辑。旋转编码器可使用 `ck_rotary_encoder`。
 
 ## 版权与上游致谢
 
