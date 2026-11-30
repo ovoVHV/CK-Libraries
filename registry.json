@@ -1,0 +1,1403 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T03:44:16Z",
+  "count": 117,
+  "libraries": [
+    {
+      "id": "ck_a4988_stepper",
+      "name": "A4988 / DRV8825 步进",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 laurb9/StepperDriver 官方库驱动 A4988/DRV8825 步进模块，支持角度和细分旋转。",
+      "subdir": "ck_a4988_stepper",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_accel_stepper",
+      "name": "AccelStepper 加减速步进",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 AccelStepper 官方库为 STEP/DIR 步进驱动器提供梯形加减速位置控制。",
+      "subdir": "ck_accel_stepper",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_adafruit_motor_v2",
+      "name": "Adafruit V2 I2C 电机扩展板",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit Motor Shield V2 官方库通过 I²C 同时控制最多 4 路直流电机。",
+      "subdir": "ck_adafruit_motor_v2",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_ads1115",
+      "name": "ADS1115 16位ADC",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit ADS1X15 官方库通过 I²C 读取 4 路 16 位高精度单端模拟电压。",
+      "subdir": "ck_ads1115",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_adxl345",
+      "name": "ADXL345 三轴加速度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit ADXL345 官方库读取三轴加速度（m/s²）。",
+      "subdir": "ck_adxl345",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_aht20",
+      "name": "AHT20 温湿度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit AHTX0 官方库读取 AHT10/AHT20/AHT21 温湿度。",
+      "subdir": "ck_aht20",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_apds9960",
+      "name": "APDS9960 手势接近颜色",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit APDS9960 官方库检测接近距离、手势方向与 RGB 颜色。",
+      "subdir": "ck_apds9960",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_as5600",
+      "name": "AS5600 磁编码角度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 RobTillaart AS5600 官方库读取 12 位绝对角度、转速及径向磁铁状态。",
+      "subdir": "ck_as5600",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_as7341",
+      "name": "AS7341 光谱颜色",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit AS7341 官方库读取多波段可见光谱、Clear 与近红外 NIR 通道。",
+      "subdir": "ck_as7341",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_bh1750",
+      "name": "BH1750 数字光照",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 claws/BH1750 官方库读取环境光照强度（lx）。",
+      "subdir": "ck_bh1750",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_bme280",
+      "name": "BME280 温湿度气压",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Bosch BME280 官方 Adafruit 驱动读取温度、相对湿度、气压和估算海拔。",
+      "subdir": "ck_bme280",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_bme680",
+      "name": "BME680 气体环境",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit BME680 官方库读取温度、湿度、气压与 VOC 气敏电阻。",
+      "subdir": "ck_bme680",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_bmp280",
+      "name": "BMP280 气压温度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit BMP280 官方库读取温度、大气压强与估算海拔。",
+      "subdir": "ck_bmp280",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_bno055",
+      "name": "BNO055 九轴姿态融合",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit BNO055 官方库读取板载卡尔曼融合后的航向角、横滚角与俯仰角。",
+      "subdir": "ck_bno055",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_ccs811",
+      "name": "CCS811 空气质量",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit CCS811 官方库读取 eCO2 与 TVOC 空气质量指标。",
+      "subdir": "ck_ccs811",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_cytron_md",
+      "name": "Cytron MD 直流电机驱动",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Cytron Motor Drivers 官方库控制 Cytron MD10C/MD13S/MDD10A 等 PWM+DIR 大电流驱动器。",
+      "subdir": "ck_cytron_md",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_dht11",
+      "name": "DHT11 温湿度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit 官方 DHT sensor library 读取 DHT11 温度、湿度与体感热指数。",
+      "subdir": "ck_dht11",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_dht22",
+      "name": "DHT22 温湿度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit 官方 DHT sensor library 读取 DHT22 温度、湿度与体感热指数。",
+      "subdir": "ck_dht22",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_drv2605_haptic",
+      "name": "DRV2605 触觉震动马达",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit DRV2605 官方库通过 I²C 播放内置 123 种精密震动波形，驱动 ERM 或 LRA 震动马达。",
+      "subdir": "ck_drv2605_haptic",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_drv8835",
+      "name": "DRV8835 双路电机驱动",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Pololu DRV8835MotorShield 官方库同时控制 M1/M2 两路低压大电流直流电机。",
+      "subdir": "ck_drv8835",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_ds18b20",
+      "name": "DS18B20 防水温度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 DallasTemperature 与 OneWire 官方库读取单总线温度探头。",
+      "subdir": "ck_ds18b20",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_esp32_servo",
+      "name": "ESP32 LEDC 舵机",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 ESP32Servo 官方库使用 ESP32 硬件 LEDC 外设驱动标准 50Hz 舵机与电调。",
+      "subdir": "ck_esp32_servo",
+      "architectures": [
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_gps_nmea",
+      "name": "GPS 定位模块 (NMEA)",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 TinyGPSPlus 官方库解析串口 NMEA-0183 卫星定位经纬度、海拔与可见星数。",
+      "subdir": "ck_gps_nmea",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_hcsr04",
+      "name": "HC-SR04 超声波测距",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
+      "subdir": "ck_hcsr04",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_hmc5883l",
+      "name": "HMC5883L 电子罗盘",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit HMC5883 Unified 官方库读取三轴磁场强度（µT）与航向角。",
+      "subdir": "ck_hmc5883l",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_hx711",
+      "name": "HX711 称重传感器",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 bodge HX711 官方库读取 24 位桥式称重传感器重量并支持去皮清零。",
+      "subdir": "ck_hx711",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_i2c_relay",
+      "name": "I2C 多路继电器执行器",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Seeed Multi Channel Relay 官方库通过 I²C 开关控制最多 8 路继电器触点输出。",
+      "subdir": "ck_i2c_relay",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_ina219",
+      "name": "INA219 电流功率监测",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit INA219 官方库高侧监测直流总线电压（V）、电流（mA）与功率（mW）。",
+      "subdir": "ck_ina219",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_ina260",
+      "name": "INA260 精密电流功率",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit INA260 官方库读取内置 2mΩ 分流电阻的直流电压（mV）、电流与功率。",
+      "subdir": "ck_ina260",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_l298n",
+      "name": "L298N 直流电机驱动",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 AndreaLombardo L298N 官方库控制直流有刷电机正转、反转、调速与刹车停止。",
+      "subdir": "ck_l298n",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_l9110s",
+      "name": "L9110S / 风扇电机驱动",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。",
+      "subdir": "ck_l9110s",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_lis3dh",
+      "name": "LIS3DH 三轴加速度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit LIS3DH 官方库读取低功耗三轴加速度（m/s²）。",
+      "subdir": "ck_lis3dh",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_lsm6ds",
+      "name": "LSM6DSOX 六轴 IMU",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit LSM6DS 官方库读取 LSM6DSOX/LSM6DS3 三轴加速度与陀螺仪。",
+      "subdir": "ck_lsm6ds",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_ltr390",
+      "name": "LTR390 紫外线 UV",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit LTR390 官方库读取 UVA/UVB 紫外线原始计数与环境光。",
+      "subdir": "ck_ltr390",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_max3010x",
+      "name": "MAX30102/30105 光学心率脉搏",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 SparkFun MAX3010x 官方库读取红光与红外光反射强度（用于心率/血氧与颗粒检测）。",
+      "subdir": "ck_max3010x",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_max31865",
+      "name": "MAX31865 铂电阻 RTD",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit MAX31865 官方库通过硬件 SPI 读取 PT100/PT1000 铂电阻温度。",
+      "subdir": "ck_max31865",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_max6675",
+      "name": "MAX6675 K型热电偶",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit MAX6675 官方库读取 K 型热电偶高温测量值（0~1024℃）。",
+      "subdir": "ck_max6675",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_mc33926",
+      "name": "MC33926 双路电机驱动",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Pololu DualMC33926MotorShield 官方库控制两路有刷电机并检测过流/故障状态。",
+      "subdir": "ck_mc33926",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_mcp3008",
+      "name": "MCP3008 8路SPI-ADC",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit MCP3008 官方库通过硬件 SPI 读取 8 通道 10 位模拟输入。",
+      "subdir": "ck_mcp3008",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_mlx90614",
+      "name": "MLX90614 红外测温",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit MLX90614 官方库非接触读取目标表面温度与环境温度。",
+      "subdir": "ck_mlx90614",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_motoron",
+      "name": "Pololu Motoron I2C 电机控制器",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Pololu Motoron 官方库通过 I²C 控制多路有刷直流电机加速度与速度。",
+      "subdir": "ck_motoron",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_mpr121",
+      "name": "MPR121 12路电容触摸",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit MPR121 官方库读取 12 路电容式触摸电极状态与按位掩码。",
+      "subdir": "ck_mpr121",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_mpu6050",
+      "name": "MPU6050 六轴 IMU",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit MPU6050 官方库读取三轴加速度（m/s²）、三轴角速度（rad/s）与温度。",
+      "subdir": "ck_mpu6050",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_pca9685_pwm",
+      "name": "PCA9685 16路PWM/舵机板",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit PWM Servo Driver 官方库通过 I²C 控制 16 路 12 位 PWM 或舵机角度。",
+      "subdir": "ck_pca9685_pwm",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_pn532",
+      "name": "PN532 NFC 读卡器",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit PN532 官方库通过硬件 SPI 读取 ISO14443A NFC 卡片 UID。",
+      "subdir": "ck_pn532",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_position_servo",
+      "name": "标准位置舵机 (AVR)",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Arduino 官方 Servo 库在 AVR 主控上控制 0~180° 位置舵机（ESP32 请选用 ESP32 舵机或 ServoEasing 库）。",
+      "subdir": "ck_position_servo",
+      "architectures": [
+        "avr"
+      ]
+    },
+    {
+      "id": "ck_qmc5883l",
+      "name": "QMC5883L 电子罗盘",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 QMC5883LCompass 官方库读取国产 GY-271 磁力计三轴读数与方位角。",
+      "subdir": "ck_qmc5883l",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_qtr_line",
+      "name": "QTR 红外巡线阵列",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Pololu QTRSensors 官方库读取 4 路模拟巡线反射值并计算黑线偏移位置。",
+      "subdir": "ck_qtr_line",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_rc522",
+      "name": "RC522 RFID 读卡器",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 MFRC522 官方库读取 13.56MHz MIFARE 射频卡 UID。",
+      "subdir": "ck_rc522",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_rotary_encoder",
+      "name": "旋转编码器",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 mathertel/RotaryEncoder 官方库读取正交旋转编码器位置、方向与转速。",
+      "subdir": "ck_rotary_encoder",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_rtc_ds3231",
+      "name": "DS3231 高精度时钟",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit RTClib 官方库读取高精度带温补实时时钟与板载温度。",
+      "subdir": "ck_rtc_ds3231",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_scd30",
+      "name": "SCD30 NDIR CO2",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Sensirion SCD30 官方库读取 NDIR 二氧化碳浓度、温度与湿度。",
+      "subdir": "ck_scd30",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_scd4x",
+      "name": "SCD4x 光声 CO2",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Sensirion SCD4x 官方库读取光声 CO2 浓度、温度与湿度。",
+      "subdir": "ck_scd4x",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_servo_easing",
+      "name": "平顺缓动舵机 (ServoEasing)",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 ServoEasing 官方库为舵机提供三次方加减速平滑插值运动（同时兼容 AVR 与 ESP32-S3）。",
+      "subdir": "ck_servo_easing",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_sgp30",
+      "name": "SGP30 空气质量",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit SGP30 官方库读取 eCO2 等效二氧化碳与 TVOC 总挥发性有机物。",
+      "subdir": "ck_sgp30",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_sgp40",
+      "name": "SGP40 VOC 指数",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit SGP40 官方库输出 VOC 空气质量指数与原始 MOX 信号。",
+      "subdir": "ck_sgp40",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_sht31",
+      "name": "SHT31 温湿度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit SHT31 官方库读取高精度温度与相对湿度，支持片上加热除湿。",
+      "subdir": "ck_sht31",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_sht4x",
+      "name": "SHT4x 温湿度",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Sensirion 官方驱动读取 SHT40/SHT41/SHT45 温度与湿度。",
+      "subdir": "ck_sht4x",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_stepper_4wire",
+      "name": "4相步进电机 (ULN2003)",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Arduino 官方 Stepper 库控制 28BYJ-48 / 四线步进电机转速与步数。",
+      "subdir": "ck_stepper_4wire",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_tb6612_i2c",
+      "name": "TB6612FNG I2C 电机驱动 (AVR)",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Seeed Grove Motor Driver TB6612FNG 官方库通过 I²C 控制两路直流电机（仅支持 AVR：上游自带 I2Cdev 使用了 ESP32 Core 3.3.6 不定义的 BUFFER_LENGTH）。",
+      "subdir": "ck_tb6612_i2c",
+      "architectures": [
+        "avr"
+      ]
+    },
+    {
+      "id": "ck_tcs34725",
+      "name": "TCS34725 RGB 颜色",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit TCS34725 官方库读取 R/G/B/Clear 四通道颜色与色温。",
+      "subdir": "ck_tcs34725",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_tic_stepper",
+      "name": "Pololu Tic I2C 步进控制器",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Pololu Tic 官方库通过 I²C 下发步进电机目标位置、速度控制及通信看门狗喂狗指令。",
+      "subdir": "ck_tic_stepper",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_tmc_stepper",
+      "name": "TMC2209 静音步进 (UART)",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 teemuatlut/TMCStepper 官方库通过单线 UART 动态配置 TMC2209 电流、细分与无脉冲巡航。",
+      "subdir": "ck_tmc_stepper",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_tsl2591",
+      "name": "TSL2591 高动态光照",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit TSL2591 官方库读取高动态范围可见光、红外光与 Lux 照度。",
+      "subdir": "ck_tsl2591",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_veml7700",
+      "name": "VEML7700 环境光",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Adafruit VEML7700 官方库读取高精度环境照度（lx）与白光通道。",
+      "subdir": "ck_veml7700",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_vl53l0x",
+      "name": "VL53L0X 激光测距",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Pololu VL53L0X 官方库读取 2m 量程激光飞行时间测距。",
+      "subdir": "ck_vl53l0x",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_vl53l1x",
+      "name": "VL53L1X 激光测距",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Pololu VL53L1X 官方库读取 4m 长距激光飞行时间测距。",
+      "subdir": "ck_vl53l1x",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_vl6180x",
+      "name": "VL6180X 激光测距",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。",
+      "subdir": "ck_vl6180x",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "ck_vnh5019",
+      "name": "VNH5019 大功率电机扩展板",
+      "version": "1.0.0",
+      "author": "CK Library Batch",
+      "description": "基于 Pololu DualVNH5019MotorShield 官方库控制双路大功率 H 桥驱动并监测相电流。",
+      "subdir": "ck_vnh5019",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_adc_button",
+      "name": "Emakefun ADC 五键模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 单模拟口五按键（A/B/C/D/E）分压按键模块，内置消抖与按键事件检测。",
+      "subdir": "emakefun_adc_button",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_agile_button",
+      "name": "Emakefun 智能按键模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 智能按键驱动，支持防抖、单击、双击与长按事件检测。",
+      "subdir": "emakefun_agile_button",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_ai_voice",
+      "name": "Emakefun 小智 AI 语音助手",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 小智 AI 语音助手串口指令模块，接收 AI-Vox3 下发的语音控制指令（如开灯、关灯、舵机角度与电机调速）并解析数值参数。",
+      "subdir": "emakefun_ai_voice",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_asr_serial",
+      "name": "Emakefun ASR 串口语音识别",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。",
+      "subdir": "emakefun_asr_serial",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_bmp280",
+      "name": "Emakefun BMP280 大气压传感器",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun BMP280 I2C 数字气压与温度传感器（默认地址 0x76），读取温度、气压（Pa）及相对海拔（m）。",
+      "subdir": "emakefun_bmp280",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_color_nlcs11",
+      "name": "Emakefun NLCS11 颜色传感器",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun NLCS11 I2C 颜色识别传感器，支持增益与积分时间设置及 R/G/B/C 分量读取。",
+      "subdir": "emakefun_color_nlcs11",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_color_nlcs21",
+      "name": "Emakefun NLCS21 颜色传感器",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun NLCS21 I2C 颜色识别传感器，支持多档增益、积分时间、颜色采样与阈值中断。",
+      "subdir": "emakefun_color_nlcs21",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_color_v1",
+      "name": "Emakefun 颜色识别传感器 V1",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun I2C 颜色识别传感器 V1，直接读取 0-255 范围的 R/G/B 颜色分量。",
+      "subdir": "emakefun_color_v1",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_digit_tm1650",
+      "name": "Emakefun 四位数码管 V1",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun I2C 四位数码管 V1（默认地址 0x70），支持数字/小数显示、冒号、亮度与清屏。",
+      "subdir": "emakefun_digit_tm1650",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_digit_vk16k33",
+      "name": "Emakefun VK16K33 四位数码管",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun VK16K33/XK16K33 I2C 四位数码管 V2（默认地址 0x70），支持数字、小数、冒号、亮度与闪烁控制。",
+      "subdir": "emakefun_digit_vk16k33",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_dm11",
+      "name": "Emakefun DM11 双路电机驱动",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun DM11 I2C 四路 PWM / 双路直流电机驱动模块（默认地址 0x15，占空比 0-4095）。",
+      "subdir": "emakefun_dm11",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_ds1302",
+      "name": "Emakefun DS1302 时钟模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun DS1302 实时时钟模块（三线 DAT/CLK/RST 接口），支持时间设定与年/月/日/时/分/秒/星期读取。",
+      "subdir": "emakefun_ds1302",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_ds1307",
+      "name": "Emakefun DS1307 时钟模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun DS1307 I2C 实时时钟模块（固定地址 0x68），支持时间校准与年/月/日/时/分/秒/星期读取。",
+      "subdir": "emakefun_ds1307",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_encoder_board",
+      "name": "Emakefun 编码电机驱动板",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun I2C 四路编码电机扩展板（默认地址 0x09），支持速度、PWM、角度定位与实时反馈读取。",
+      "subdir": "emakefun_encoder_board",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_esp32_c2_mqtt",
+      "name": "Emakefun ESP32-C2 MQTT 模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun ESP32-C2 AT MQTT 物联网模块（em_esp_at 驱动），支持连接 WiFi、MQTT 服务器、订阅及消息收发。",
+      "subdir": "emakefun_esp32_c2_mqtt",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_esp32_encoder",
+      "name": "Emakefun ESP32 编码电机",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 官方 ESP32 闭环编码电机驱动库（支持 Arduino-ESP32 3.x），提供 PID 调速、PWM 驱动与转速/脉冲读取。",
+      "subdir": "emakefun_esp32_encoder",
+      "architectures": [
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_esp32_servo",
+      "name": "Emakefun ESP32 舵机驱动",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 官方 ESP32 舵机驱动库（基于 ESP32 LEDC），支持 0-180° 角度与微秒脉宽精确控制。",
+      "subdir": "emakefun_esp32_servo",
+      "architectures": [
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_esp8266_mqtt",
+      "name": "Emakefun ESP8266 MQTT 模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun ESP8266 AT MQTT 物联网模块（9600bps），支持连接 WiFi、连接 MQTT 服务器、订阅主题、发布与接收消息。",
+      "subdir": "emakefun_esp8266_mqtt",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_five_line_v2",
+      "name": "Emakefun 五路循迹传感器 V2",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 五路循迹传感器 V2.0（I2C 0x50），支持灵敏度设置、单路模拟值与黑线状态读取。",
+      "subdir": "emakefun_five_line_v2",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_five_line_v3",
+      "name": "Emakefun 五路循迹传感器 V3",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 五路循迹传感器 V3.0（I2C 0x50），支持各通道高低阈值设定、模拟量与数字黑线检测。",
+      "subdir": "emakefun_five_line_v3",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_gesture",
+      "name": "Emakefun 手势识别传感器",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun I2C 手势识别传感器（默认地址 0x39），支持左/右/前/后滑、上拉、下压、离开、悬停 8 种手势。",
+      "subdir": "emakefun_gesture",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_gpio_board",
+      "name": "Emakefun I2C GPIO 扩展板",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 8 路 I2C GPIO 扩展板（E0-E7，地址 0x24），支持数字输入输出、ADC 采集、12位 PWM 与 E1/E2 舵机控制。",
+      "subdir": "emakefun_gpio_board",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_i2c_mux",
+      "name": "Emakefun I2C 级联扩展器",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun TCA9548A 8 通道 I2C 多路复用扩展器（默认地址 0x74，可选 0x74-0x77），解决同地址 I2C 设备冲突。",
+      "subdir": "emakefun_i2c_mux",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_i2s_amp",
+      "name": "Emakefun I2S 音频放大器 (NS4168)",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun NS4168 ESP32 I2S 数字音频功放模块（2.5W 单声道），基于 ESP32 driver/i2s_std 输出指定频率正弦提示音与音量控制。",
+      "subdir": "emakefun_i2s_amp",
+      "architectures": [
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_i2s_mic",
+      "name": "Emakefun I2S MEMS 麦克风",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun ZTS6631 I2S MEMS 数字麦克风模块（ESP32 专用），通过 driver/i2s_std 采集数字音频并返回实时音量与峰值。",
+      "subdir": "emakefun_i2s_mic",
+      "architectures": [
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_matrix_kbd_v2",
+      "name": "Emakefun 触摸矩阵键盘 V2",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 4×4 I2C 触摸矩阵键盘 V2.0（默认地址 0x50），直接读取 0-9/A-D/*/# 触摸字符。",
+      "subdir": "emakefun_matrix_kbd_v2",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_matrix_kbd_v3",
+      "name": "Emakefun 触摸矩阵键盘 V3",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 4×4 I2C 触摸矩阵键盘 V3.0（默认地址 0x65），内置软件消抖，支持按下/按住/松开事件与字符读取。",
+      "subdir": "emakefun_matrix_kbd_v3",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_md20",
+      "name": "Emakefun MD20 四路编码电机",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun MD20 I2C 四路编码电机驱动模块（默认地址 0x16），支持单路 PPR/减速比配置与闭环 RPM 调速。",
+      "subdir": "emakefun_md20",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_md40",
+      "name": "Emakefun MD40 四路电机驱动板",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun MD40 I2C 四路编码/直流电机驱动板（默认地址 0x16），支持直流模式、闭环速度、相对/绝对角度位置与转速脉冲读取。",
+      "subdir": "emakefun_md40",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_midi",
+      "name": "Emakefun MIDI 音乐合成器",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 串口 MIDI 音乐合成器模块（31250bps），支持 128 种乐器音色、音符演奏、音量与混响控制。",
+      "subdir": "emakefun_midi",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_mp3",
+      "name": "Emakefun MP3 播放模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun GD5800 串口 MP3 音频播放模块（9600bps），支持曲目点播、播放/暂停、上下曲、音量(0-30)、循环与均衡器模式。",
+      "subdir": "emakefun_mp3",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_mpu6050",
+      "name": "Emakefun MPU6050 六轴陀螺仪",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun MPU6050 六轴姿态传感器（I2C 0x68），读取偏航/俯仰/横滚欧拉角与三轴加速度。",
+      "subdir": "emakefun_mpu6050",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_nfc_pn532",
+      "name": "Emakefun NFC-PN532 模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun PN532 I2C NFC/RFID 读写模块（I2C 0x24），支持固件握手验证与 ISO14443A 卡片 UID 识别。",
+      "subdir": "emakefun_nfc_pn532",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_nl50_temp",
+      "name": "Emakefun NL50 温度传感器",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun NL50 模拟温度传感器模块，单引脚读取高精度摄氏温度。",
+      "subdir": "emakefun_nl50_temp",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_pdm_mic",
+      "name": "Emakefun PDM 数字麦克风",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun MSM261DDB020 PDM 双线数字麦克风模块（ESP32 专用），通过 driver/i2s_pdm 采集声音响度与峰值。",
+      "subdir": "emakefun_pdm_mic",
+      "architectures": [
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_ph20_actuators",
+      "name": "Emakefun PH2.0 基础执行器模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "覆盖 Emakefun PH2.0 全系列基础执行器：有源/无源蜂鸣器、直流电机与风扇、双路电机驱动、继电器、激光发射与振动马达。",
+      "subdir": "emakefun_ph20_actuators",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_ph20_display",
+      "name": "Emakefun PH2.0 灯光与交通灯模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "覆盖 Emakefun PH2.0 LED 模块、交通灯三色模块与 RGB 三色灯 PWM 调色控制。",
+      "subdir": "emakefun_ph20_display",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_ph20_input",
+      "name": "Emakefun PH2.0 基础输入模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "覆盖 Emakefun PH2.0 全系列基础输入模块：按键、触摸、碰触开关、旋转电位器、滑动变阻器、双轴摇杆与旋转编码器。",
+      "subdir": "emakefun_ph20_input",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_ph20_sensors",
+      "name": "Emakefun PH2.0 环境与光声传感器",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "覆盖 Emakefun PH2.0 全系列基础传感器：声音、光敏、热敏、火焰、土壤湿度、雨滴、水深、MQ 气体、人体热释电、红外循迹、磁簧开关、灰度、震动、倾斜与压力传感器。",
+      "subdir": "emakefun_ph20_sensors",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_pm25",
+      "name": "Emakefun PM2.5 粉尘传感器",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun 光学 PM2.5 灰尘浓度传感器，控制红外 LED 与模拟采样，直接输出 µg/m³ 浓度。",
+      "subdir": "emakefun_pm25",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_qmc5883l",
+      "name": "Emakefun QMC5883L 电子罗盘",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。",
+      "subdir": "emakefun_qmc5883l",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_rfid_i2c",
+      "name": "Emakefun RFID-I2C 模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun RC522 I2C 非接触式 RFID 读卡模块（默认地址 0x28），支持检卡与读取卡片十六进制 UID。",
+      "subdir": "emakefun_rfid_i2c",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_rfx1",
+      "name": "Emakefun RFX1 433M 无线接收模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun RFX1 433.92MHz I2C 无线接收模块（默认地址 0x45），支持 6 档速率配置、窗口滤波与 24 位无线编码帧读取。",
+      "subdir": "emakefun_rfx1",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_rus04",
+      "name": "Emakefun RUS-04 RGB 超声波",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun RUS-04 单总线超声波测距模块（2-400cm），支持单 IO 脚精准测距与内置 6 颗探头 RGB 彩灯控制。",
+      "subdir": "emakefun_rus04",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_speech_ld3320",
+      "name": "Emakefun LD3320 语音识别 V2",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun LD3320 I2C 离线语音识别模块（地址 0x30），支持自动/关键词/按键触发及最多 50 条中文拼音关键词。",
+      "subdir": "emakefun_speech_ld3320",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_tcs34725",
+      "name": "Emakefun TCS34725 颜色识别",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun TCS34725 I2C 颜色识别传感器（固定地址 0x29），读取 R/G/B 色彩分量、环境透明光通量、照度与色温。",
+      "subdir": "emakefun_tcs34725",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_tts20",
+      "name": "Emakefun TTS20 语音合成模块",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun TTS20 I2C 中文语音合成模块（默认地址 0x40），支持中文文本播报、忙状态检测与暂停/恢复/停止。",
+      "subdir": "emakefun_tts20",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    },
+    {
+      "id": "emakefun_tts_v2",
+      "name": "Emakefun 语音合成模块 V2",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "Emakefun I2C 语音合成模块 V2（默认地址 0x40），支持 UTF-8/GBK 文本合成播放、缓存播放与启停控制。",
+      "subdir": "emakefun_tts_v2",
+      "architectures": [
+        "avr",
+        "esp32"
+      ]
+    }
+  ]
+}
