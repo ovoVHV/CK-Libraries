@@ -1,7 +1,7 @@
 {
   "id": "emakefun_i2c_mux",
   "name": "Emakefun I2C 级联扩展器",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun TCA9548A 8 通道 I2C 多路复用扩展器（默认地址 0x74，可选 0x74-0x77），解决同地址 I2C 设备冲突。",
   "sentence": "Emakefun TCA9548A 8 通道 I2C 多路复用扩展器（默认地址 0x74，可选 0x74-0x77），解决同地址 I2C 设备冲突。",
   "author": "CKYAN",

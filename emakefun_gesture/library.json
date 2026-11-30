@@ -1,7 +1,7 @@
 {
   "id": "emakefun_gesture",
   "name": "Emakefun 手势识别传感器",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun I2C 手势识别传感器（默认地址 0x39），支持左/右/前/后滑、上拉、下压、离开、悬停 8 种手势。",
   "sentence": "Emakefun I2C 手势识别传感器（默认地址 0x39），支持左/右/前/后滑、上拉、下压、离开、悬停 8 种手势。",
   "author": "CKYAN",
@@ -9,7 +9,7 @@
   "vendor_logo": "assets/emakefun.png",
   "icon": "assets/icon.png",
   "category": "Sensors",
-  "website": "https://docs.emakefun.com/sensors/smart_modules/gesture_recognizer/",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/gesture_recognizer/gesture_recognizer",
   "architectures": [
     "avr",
     "esp32"

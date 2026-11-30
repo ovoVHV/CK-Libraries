@@ -1,7 +1,7 @@
 {
   "id": "emakefun_esp32_c2_mqtt",
   "name": "Emakefun ESP32-C2 MQTT 模块",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun ESP32-C2 AT MQTT 物联网模块（em_esp_at 驱动），支持连接 WiFi、MQTT 服务器、订阅及消息收发。",
   "sentence": "Emakefun ESP32-C2 AT MQTT 物联网模块（em_esp_at 驱动），支持连接 WiFi、MQTT 服务器、订阅及消息收发。",
   "author": "CKYAN",

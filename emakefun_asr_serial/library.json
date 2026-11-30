@@ -1,15 +1,15 @@
 {
   "id": "emakefun_asr_serial",
   "name": "Emakefun ASR 串口语音识别",
-  "version": "1.0.0",
-  "description": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。",
-  "sentence": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。",
+  "version": "1.0.1",
+  "description": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。",
+  "sentence": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。",
   "author": "CKYAN",
   "vendor": "Emakefun",
   "vendor_logo": "assets/emakefun.png",
   "icon": "assets/icon.jpg",
   "category": "Sensors",
-  "website": "https://github.com/emakefun-arduino-library/em_asr_speech_recognition",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/asr_speech_recognition/asr_speech_recognition",
   "architectures": [
     "avr",
     "esp32"

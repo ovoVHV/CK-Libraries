@@ -27,7 +27,7 @@
           "shadow": {
             "type": "math_number",
             "fields": {
-              "NUM": 9600
+              "NUM": 115200
             }
           }
         }
@@ -148,6 +148,14 @@
     {
       "kind": "block",
       "type": "emakefun_esp32_c2_mqtt_msg"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_esp32_c2_mqtt_ready"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_esp32_c2_mqtt_last_ok"
     }
   ]
 }

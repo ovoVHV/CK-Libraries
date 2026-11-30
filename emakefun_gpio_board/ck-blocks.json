@@ -37,7 +37,7 @@
     },
     {
       "kind": "arduino-library",
-      "id": "emakefun line tracker",
+      "id": "Emakefun GPIO Expansion Board",
       "version": "2.0.0",
       "headers": [
         "gpio_expansion_board.h"
@@ -107,7 +107,7 @@
         },
         {
           "kind": "arduino-library",
-          "id": "emakefun line tracker",
+          "id": "Emakefun GPIO Expansion Board",
           "version": "2.0.0",
           "headers": [
             "gpio_expansion_board.h"
@@ -326,7 +326,7 @@
         },
         {
           "kind": "arduino-library",
-          "id": "emakefun line tracker",
+          "id": "Emakefun GPIO Expansion Board",
           "version": "2.0.0",
           "headers": [
             "gpio_expansion_board.h"
@@ -529,7 +529,7 @@
         },
         {
           "kind": "arduino-library",
-          "id": "emakefun line tracker",
+          "id": "Emakefun GPIO Expansion Board",
           "version": "2.0.0",
           "headers": [
             "gpio_expansion_board.h"
@@ -716,7 +716,7 @@
         },
         {
           "kind": "arduino-library",
-          "id": "emakefun line tracker",
+          "id": "Emakefun GPIO Expansion Board",
           "version": "2.0.0",
           "headers": [
             "gpio_expansion_board.h"
@@ -903,7 +903,7 @@
         },
         {
           "kind": "arduino-library",
-          "id": "emakefun line tracker",
+          "id": "Emakefun GPIO Expansion Board",
           "version": "2.0.0",
           "headers": [
             "gpio_expansion_board.h"
@@ -1098,7 +1098,7 @@
         },
         {
           "kind": "arduino-library",
-          "id": "emakefun line tracker",
+          "id": "Emakefun GPIO Expansion Board",
           "version": "2.0.0",
           "headers": [
             "gpio_expansion_board.h"
@@ -1269,7 +1269,7 @@
         },
         {
           "kind": "arduino-library",
-          "id": "emakefun line tracker",
+          "id": "Emakefun GPIO Expansion Board",
           "version": "2.0.0",
           "headers": [
             "gpio_expansion_board.h"

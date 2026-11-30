@@ -1,7 +1,7 @@
 {
   "id": "emakefun_i2s_amp",
   "name": "Emakefun I2S 音频放大器 (NS4168)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun NS4168 ESP32 I2S 数字音频功放模块（2.5W 单声道），基于 ESP32 driver/i2s_std 输出指定频率正弦提示音与音量控制。",
   "sentence": "Emakefun NS4168 ESP32 I2S 数字音频功放模块（2.5W 单声道），基于 ESP32 driver/i2s_std 输出指定频率正弦提示音与音量控制。",
   "author": "CKYAN",

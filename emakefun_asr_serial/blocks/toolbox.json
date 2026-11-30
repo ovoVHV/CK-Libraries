@@ -60,6 +60,40 @@
     {
       "kind": "block",
       "type": "emakefun_asr_serial_reset"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_asr_serial_begin_v2",
+      "inputs": {
+        "RX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 2
+            }
+          }
+        },
+        "TX": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_asr_serial_poll"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_asr_serial_category"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_asr_serial_command"
     }
   ]
 }

@@ -6,6 +6,15 @@
 #endif
 
 namespace EmakefunMidiAdapter {
+#ifdef ESP32
+inline HardwareSerial& moduleUart() {
+#if SOC_UART_HP_NUM > 2 || (!defined(SOC_UART_HP_NUM) && SOC_UART_NUM > 2)
+  return Serial2;
+#else
+  return Serial1;
+#endif
+}
+#endif
 #ifndef ESP32
 inline SoftwareSerial*& ser() { static SoftwareSerial* s = nullptr; return s; }
 #endif
@@ -18,8 +27,8 @@ inline void begin(uint8_t rxPin, uint8_t txPin) {
   ser()->begin(31250);
   inst() = new em::Midi(*ser());
 #else
-  Serial2.begin(31250, SERIAL_8N1, rxPin, txPin);
-  inst() = new em::Midi(Serial2);
+  moduleUart().begin(31250, SERIAL_8N1, rxPin, txPin);
+  inst() = new em::Midi(moduleUart());
 #endif
 }
 inline void setTimbre(uint8_t ch, uint8_t bank, uint8_t timbre) { if (inst()) inst()->SetChannelTimbre(ch, bank, timbre); }

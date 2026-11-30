@@ -150,5 +150,23 @@
     "colour": "#06B6D4",
     "tooltip": "返回最近收到的 MQTT 消息内容。",
     "helpUrl": ""
+  },
+  {
+    "type": "emakefun_esp32_c2_mqtt_ready",
+    "message0": "C2 MQTT 初始化成功？",
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#06B6D4",
+    "tooltip": "串口 AT 初始化是否成功。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_esp32_c2_mqtt_last_ok",
+    "message0": "上次 WiFi 或 MQTT 连接成功？",
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#06B6D4",
+    "tooltip": "仅反映最近一次连接尝试的返回值。",
+    "helpUrl": ""
   }
 ]

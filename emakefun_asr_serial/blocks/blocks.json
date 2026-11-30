@@ -72,5 +72,54 @@
     "colour": "#A855F7",
     "tooltip": "发送复位指令重启语音模块。",
     "helpUrl": ""
+  },
+  {
+    "type": "emakefun_asr_serial_begin_v2",
+    "message0": "初始化 ASR-V2 接收 RX %1 TX %2 (115200)",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "RX",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "TX",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": "#A855F7",
+    "tooltip": "原厂 CI1302 示例固件：115200，接收五字节识别帧。旧发送协议初始化仍为 9600。",
+    "helpUrl": ""
+  },
+  {
+    "type": "emakefun_asr_serial_poll",
+    "message0": "ASR-V2 收到新事件？",
+    "inputsInline": true,
+    "colour": "#A855F7",
+    "tooltip": "非阻塞接收一帧，仅在收到完整的新帧时为真。",
+    "helpUrl": "",
+    "output": "Boolean"
+  },
+  {
+    "type": "emakefun_asr_serial_category",
+    "message0": "ASR-V2 最近事件类别",
+    "inputsInline": true,
+    "colour": "#A855F7",
+    "tooltip": "0 为命令，3 为唤醒，其他值参考固件词表。",
+    "helpUrl": "",
+    "output": "Number"
+  },
+  {
+    "type": "emakefun_asr_serial_command",
+    "message0": "ASR-V2 最近事件编号",
+    "inputsInline": true,
+    "colour": "#A855F7",
+    "tooltip": "最近完整事件的编号，配合类别使用。",
+    "helpUrl": "",
+    "output": "Number"
   }
 ]

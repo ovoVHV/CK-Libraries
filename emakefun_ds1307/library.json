@@ -1,7 +1,7 @@
 {
   "id": "emakefun_ds1307",
   "name": "Emakefun DS1307 时钟模块",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun DS1307 I2C 实时时钟模块（固定地址 0x68），支持时间校准与年/月/日/时/分/秒/星期读取。",
   "sentence": "Emakefun DS1307 I2C 实时时钟模块（固定地址 0x68），支持时间校准与年/月/日/时/分/秒/星期读取。",
   "author": "CKYAN",
@@ -9,7 +9,7 @@
   "vendor_logo": "assets/emakefun.png",
   "icon": "assets/icon.png",
   "category": "Sensors",
-  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/ds1307/ds1307",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/ds1307/ds1307_rtc",
   "architectures": [
     "avr",
     "esp32"

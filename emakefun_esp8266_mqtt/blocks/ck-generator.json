@@ -65,6 +65,14 @@
         "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
       },
       "template": "EmakefunEsp8266MqttAdapter::lastMessage()"
+    },
+    {
+      "type": "emakefun_esp8266_mqtt_last_ok",
+      "kind": "expression",
+      "includes": {
+        "EmakefunEsp8266MqttAdapter.h": "#include <EmakefunEsp8266MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp8266MqttAdapter::lastOk()"
     }
   ]
 }

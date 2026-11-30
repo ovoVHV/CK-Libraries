@@ -1,7 +1,7 @@
 {
   "id": "emakefun_esp8266_mqtt",
   "name": "Emakefun ESP8266 MQTT 模块",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun ESP8266 AT MQTT 物联网模块（9600bps），支持连接 WiFi、连接 MQTT 服务器、订阅主题、发布与接收消息。",
   "sentence": "Emakefun ESP8266 AT MQTT 物联网模块（9600bps），支持连接 WiFi、连接 MQTT 服务器、订阅主题、发布与接收消息。",
   "author": "CKYAN",

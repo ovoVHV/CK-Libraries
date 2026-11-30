@@ -34,6 +34,20 @@
     {
       "kind": "block",
       "type": "emakefun_i2c_mux_disable"
+    },
+    {
+      "kind": "block",
+      "type": "emakefun_i2c_mux_count",
+      "inputs": {
+        "PORT": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 0
+            }
+          }
+        }
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "emakefun_qmc5883l",
   "name": "Emakefun QMC5883L 电子罗盘",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。",
   "sentence": "Emakefun QMC5883L 三轴电子指南针罗盘模块（默认地址 0x0D），读取方位角与三轴磁场强度 X/Y/Z。",
   "author": "CKYAN",

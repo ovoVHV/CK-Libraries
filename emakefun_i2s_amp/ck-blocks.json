@@ -110,11 +110,85 @@
         }
       ],
       "hardware": {
-        "resources": [],
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "bclk",
+            "description": "BCLK 接线",
+            "source": {
+              "kind": "input",
+              "name": "BCLK"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "dout",
+            "description": "DOUT 接线",
+            "source": {
+              "kind": "input",
+              "name": "DOUT"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "ws",
+            "description": "WS 接线",
+            "source": {
+              "kind": "input",
+              "name": "WS"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
         "claims": {
           "version": 1,
           "coverage": "partial",
-          "templates": []
+          "templates": [
+            {
+              "id": "bclk",
+              "resource": {
+                "kind": "input",
+                "name": "BCLK",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "dout",
+              "resource": {
+                "kind": "input",
+                "name": "DOUT",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "ws",
+              "resource": {
+                "kind": "input",
+                "name": "WS",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
         },
         "boards": [
           "esp32:esp32:esp32s3"

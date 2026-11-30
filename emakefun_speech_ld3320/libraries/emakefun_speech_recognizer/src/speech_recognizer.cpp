@@ -53,7 +53,7 @@ SpeechRecognizer::ErrorCode SpeechRecognizer::Initialize() {
 }
 
 void SpeechRecognizer::SetRecognitionMode(const RecognitionMode recognition_mode) {
-  WaitUntilIdle();
+  if (WaitUntilIdle() != kOK) return;
   wire_.beginTransmission(i2c_address_);
   wire_.write(kMemoryAddressRecognitionMode);
   wire_.write(recognition_mode);
@@ -61,7 +61,7 @@ void SpeechRecognizer::SetRecognitionMode(const RecognitionMode recognition_mode
 }
 
 void SpeechRecognizer::SetTimeout(const uint32_t timeout_ms) {
-  WaitUntilIdle();
+  if (WaitUntilIdle() != kOK) return;
   wire_.beginTransmission(i2c_address_);
   wire_.write(kMemoryAddressTimeout);
   wire_.write(reinterpret_cast<const uint8_t*>(&timeout_ms), sizeof(timeout_ms));
@@ -69,7 +69,7 @@ void SpeechRecognizer::SetTimeout(const uint32_t timeout_ms) {
 }
 
 void SpeechRecognizer::AddKeyword(const uint8_t index, const String& keyword) {
-  WaitUntilIdle();
+  if (WaitUntilIdle() != kOK) return;
   wire_.beginTransmission(i2c_address_);
   wire_.write(kMemoryAddressKeywordIndex);
   wire_.write(index);
@@ -92,20 +92,19 @@ void SpeechRecognizer::AddKeyword(const uint8_t index, const String& keyword) {
 }
 
 int16_t SpeechRecognizer::Recognize() {
-  WaitUntilIdle();
+  if (WaitUntilIdle() != kOK) return -1;
   wire_.beginTransmission(i2c_address_);
   wire_.write(kMemoryAddressRecognize);
   wire_.write(1);
-  wire_.endTransmission();
+  if (wire_.endTransmission() != 0) return -1;
 
   wire_.beginTransmission(i2c_address_);
   wire_.write(kMemoryAddressResult);
-  wire_.endTransmission();
-  wire_.requestFrom(i2c_address_, static_cast<uint8_t>(sizeof(int16_t)));
+  if (wire_.endTransmission() != 0 ||
+      wire_.requestFrom(i2c_address_, static_cast<uint8_t>(sizeof(int16_t))) != sizeof(int16_t)) return -1;
 
   int16_t result = -1;
-  wire_.readBytes(reinterpret_cast<uint8_t*>(&result), sizeof(int16_t));
-  return result;
+  return wire_.readBytes(reinterpret_cast<uint8_t*>(&result), sizeof(int16_t)) == sizeof(int16_t) ? result : -1;
 }
 
 SpeechRecognizer::Event SpeechRecognizer::GetEvent() {
@@ -117,7 +116,8 @@ SpeechRecognizer::Event SpeechRecognizer::GetEvent() {
 }
 
 SpeechRecognizer::ErrorCode SpeechRecognizer::WaitUntilIdle() {
-  while (true) {
+  const unsigned long start = millis();
+  while (millis() - start < 15000UL) {
     wire_.beginTransmission(i2c_address_);
     wire_.write(kMemoryAddressBusy);
     const ErrorCode ret = static_cast<ErrorCode>(wire_.endTransmission());
@@ -133,10 +133,10 @@ SpeechRecognizer::ErrorCode SpeechRecognizer::WaitUntilIdle() {
     }
 
     if (0 == wire_.read()) {
-      break;
+      return kOK;
     }
     yield();
   }
-  return kOK;
+  return kI2cTimeout;
 }
 }  // namespace emakefun

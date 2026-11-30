@@ -139,12 +139,61 @@
             "access": "read-write",
             "sharing": "exclusive",
             "description": "串口通信通道（SoftwareSerial 或 HardwareSerial）。"
+          },
+          {
+            "kind": "gpio",
+            "id": "rx",
+            "description": "RX 接线",
+            "source": {
+              "kind": "input",
+              "name": "RX"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "tx",
+            "description": "TX 接线",
+            "source": {
+              "kind": "input",
+              "name": "TX"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
           }
         ],
         "claims": {
           "version": 1,
           "coverage": "partial",
-          "templates": []
+          "templates": [
+            {
+              "id": "rx",
+              "resource": {
+                "kind": "input",
+                "name": "RX",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            },
+            {
+              "id": "tx",
+              "resource": {
+                "kind": "input",
+                "name": "TX",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
         },
         "boards": [
           "arduino:avr:uno",

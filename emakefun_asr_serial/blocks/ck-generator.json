@@ -41,6 +41,38 @@
         "EmakefunAsrSerialAdapter.h": "#include <EmakefunAsrSerialAdapter.h>"
       },
       "template": "EmakefunAsrSerialAdapter::reset();\n"
+    },
+    {
+      "type": "emakefun_asr_serial_begin_v2",
+      "kind": "statement",
+      "includes": {
+        "EmakefunAsrSerialAdapter.h": "#include <EmakefunAsrSerialAdapter.h>"
+      },
+      "template": "EmakefunAsrSerialAdapter::begin({{value:RX}}, {{value:TX}}, 115200);\n"
+    },
+    {
+      "type": "emakefun_asr_serial_poll",
+      "kind": "expression",
+      "includes": {
+        "EmakefunAsrSerialAdapter.h": "#include <EmakefunAsrSerialAdapter.h>"
+      },
+      "template": "EmakefunAsrSerialAdapter::poll()"
+    },
+    {
+      "type": "emakefun_asr_serial_category",
+      "kind": "expression",
+      "includes": {
+        "EmakefunAsrSerialAdapter.h": "#include <EmakefunAsrSerialAdapter.h>"
+      },
+      "template": "EmakefunAsrSerialAdapter::category()"
+    },
+    {
+      "type": "emakefun_asr_serial_command",
+      "kind": "expression",
+      "includes": {
+        "EmakefunAsrSerialAdapter.h": "#include <EmakefunAsrSerialAdapter.h>"
+      },
+      "template": "EmakefunAsrSerialAdapter::command()"
     }
   ]
 }

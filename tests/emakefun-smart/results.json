@@ -1,0 +1,644 @@
+{
+  "emakefun_color_nlcs11": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 6,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_color_nlcs11.txt",
+        "compilerOutput": "Sketch uses 6530 bytes (20%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 440 bytes (21%) of dynamic memory, leaving 1608 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 362943 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22528 bytes (6%) of dynamic memory, leaving 305152 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 352030 bytes (26%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 14068 bytes (4%) of dynamic memory, leaving 313612 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "a2c59da2a369fc7ecbd7c3cb005f05160cf8bf308c80e4cfee074564793be6a9",
+    "allBlocksSha256": "a11c62325d424781f440d139c9a66b98d7be1df80168670f2cb15da4aeaf48cd"
+  },
+  "emakefun_qmc5883l": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 7,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_qmc5883l.txt",
+        "compilerOutput": "Sketch uses 7564 bytes (23%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 644 bytes (31%) of dynamic memory, leaving 1404 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 362943 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22528 bytes (6%) of dynamic memory, leaving 305152 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 352030 bytes (26%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 14068 bytes (4%) of dynamic memory, leaving 313612 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "806334b0ba4a4adf79198fb41290aba15e1153d5c6a02a4e502477cb9d45e347",
+    "allBlocksSha256": "a77db803b0fcf28691b13c6957d664b06d36ba62fde0e3e3a9b51399b85cdf89"
+  },
+  "emakefun_ds1302": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 3,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_ds1302.txt",
+        "compilerOutput": "Sketch uses 4080 bytes (12%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 202 bytes (9%) of dynamic memory, leaving 1846 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 362943 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22528 bytes (6%) of dynamic memory, leaving 305152 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group1.txt",
+        "compilerOutput": "Sketch uses 352030 bytes (26%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 14068 bytes (4%) of dynamic memory, leaving 313612 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "0040db6a7a5b413054b82c9c4326a098ad1f9329df3f32bfbcc485041ab3ee3f",
+    "allBlocksSha256": "b7f233bda3c6a417c572f4cdcdbac21e4421b5647a51ab3901a580ad33784718"
+  },
+  "emakefun_ds1307": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 4,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_ds1307.txt",
+        "compilerOutput": "Sketch uses 6558 bytes (20%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 417 bytes (20%) of dynamic memory, leaving 1631 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 368051 bytes (28%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22240 bytes (6%) of dynamic memory, leaving 305440 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 355366 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13812 bytes (4%) of dynamic memory, leaving 313868 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "55d0e9160825d9f70ead5d83ac18752ee285c223679c8a0dca7fd5739af26236",
+    "allBlocksSha256": "70f8473d9b589a4b346ab09e26494df01b47f0078b88bae65d971430772d2ed7"
+  },
+  "emakefun_mpu6050": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 4,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_mpu6050.txt",
+        "compilerOutput": "Sketch uses 13256 bytes (41%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 436 bytes (21%) of dynamic memory, leaving 1612 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 368051 bytes (28%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22240 bytes (6%) of dynamic memory, leaving 305440 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 355366 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13812 bytes (4%) of dynamic memory, leaving 313868 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "7216bd0df281319b74b199a1a7874af9576a5f632482fc484f11e8cdb273bb3e",
+    "allBlocksSha256": "ddf77ed03a0c1aef05a8c20b88de3a0f7ff39759d91eba1b376fbd27fd74d9a5"
+  },
+  "emakefun_gesture": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 4,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_gesture.txt",
+        "compilerOutput": "Sketch uses 5058 bytes (15%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 417 bytes (20%) of dynamic memory, leaving 1631 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group2.txt",
+        "compilerOutput": "Sketch uses 361495 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22688 bytes (6%) of dynamic memory, leaving 304992 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group2.txt",
+        "compilerOutput": "Sketch uses 350134 bytes (26%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13924 bytes (4%) of dynamic memory, leaving 313756 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "08be61d03d49698acf988451dbfb91a16a45cda1119965e4031ba40509b7e953",
+    "allBlocksSha256": "4036dfd066cdd00af9162f792a3f2e06b9af3a5726298a185e09bdd5f4b280da"
+  },
+  "emakefun_mp3": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 6,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_mp3.txt",
+        "compilerOutput": "Sketch uses 4192 bytes (12%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 282 bytes (13%) of dynamic memory, leaving 1766 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group2.txt",
+        "compilerOutput": "Sketch uses 361495 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22688 bytes (6%) of dynamic memory, leaving 304992 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group2.txt",
+        "compilerOutput": "Sketch uses 350134 bytes (26%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13924 bytes (4%) of dynamic memory, leaving 313756 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "f457a14479ca852374d879b652de7b3fdd2313b27f9779fee6f9bcc20c9625f4",
+    "allBlocksSha256": "124e677eb5c609f5e691f50d1193c14d3e47ea02deab4c1896b167cf1c263857"
+  },
+  "emakefun_i2s_amp": {
+    "install": {
+      "board": "esp32:esp32:esp32s3",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 4,
+    "compile": {
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_i2s_amp.txt",
+        "compilerOutput": "Sketch uses 305999 bytes (23%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 20256 bytes (6%) of dynamic memory, leaving 307424 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_i2s_amp.txt",
+        "compilerOutput": "Sketch uses 296432 bytes (22%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 11960 bytes (3%) of dynamic memory, leaving 315720 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "b625ae62cb87c8ca0147353531e18d944356bf82b6945ae081db6d5cc1e16d54",
+    "allBlocksSha256": "0257de5ad147025a7191ada150ea7e49064bd23b495377802a2b95b21f9c24c9"
+  },
+  "emakefun_esp8266_mqtt": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 9,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_esp8266_mqtt.txt",
+        "compilerOutput": "Sketch uses 11832 bytes (36%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 888 bytes (43%) of dynamic memory, leaving 1160 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_esp8266_mqtt.txt",
+        "compilerOutput": "Sketch uses 296671 bytes (22%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 20640 bytes (6%) of dynamic memory, leaving 307040 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_esp8266_mqtt.txt",
+        "compilerOutput": "Sketch uses 282916 bytes (21%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 12328 bytes (3%) of dynamic memory, leaving 315352 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "519d9f7f0975443901f70e68d6a228c9fab92b9a7ddfb0a8bc2bfc4d4a60daa7",
+    "allBlocksSha256": "b3031db8a3654dc7cba7fca156dfa23db1701a624f93ff9daec3dc9b3956d85f"
+  },
+  "emakefun_esp32_c2_mqtt": {
+    "install": {
+      "board": "esp32:esp32:esp32s3",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 10,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_esp32_c2_mqtt.txt",
+        "compilerOutput": "Sketch uses 12674 bytes (39%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 519 bytes (25%) of dynamic memory, leaving 1529 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_esp32_c2_mqtt.txt",
+        "compilerOutput": "Sketch uses 295827 bytes (22%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 20296 bytes (6%) of dynamic memory, leaving 307384 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_esp32_c2_mqtt.txt",
+        "compilerOutput": "Sketch uses 283710 bytes (21%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 11992 bytes (3%) of dynamic memory, leaving 315688 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "02de8a60447901b661fc24d76d755ef6800e102dcb4597590aa14e16649f587d",
+    "allBlocksSha256": "498e6d604e8107106f68cbb25b690750255f97576cee7859ac2853104c75199b"
+  },
+  "emakefun_speech_ld3320": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 6,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_speech_ld3320.txt",
+        "compilerOutput": "Sketch uses 7104 bytes (22%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 424 bytes (20%) of dynamic memory, leaving 1624 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 368051 bytes (28%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22240 bytes (6%) of dynamic memory, leaving 305440 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 355366 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13812 bytes (4%) of dynamic memory, leaving 313868 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "48e0dc527b803eff5f9dde98f6ea167c1abda113ccb5d51cc6e5faa65e127f84",
+    "allBlocksSha256": "987504f2a6e9f0f54c32bdbf26e360b2d8be79559b5650811146e083dc2b70a9"
+  },
+  "emakefun_asr_serial": {
+    "install": {
+      "board": "esp32:esp32:esp32s3",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 9,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_asr_serial.txt",
+        "compilerOutput": "Sketch uses 4906 bytes (15%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 306 bytes (14%) of dynamic memory, leaving 1742 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_asr_serial.txt",
+        "compilerOutput": "Sketch uses 286379 bytes (21%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 20240 bytes (6%) of dynamic memory, leaving 307440 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_asr_serial.txt",
+        "compilerOutput": "Sketch uses 274446 bytes (20%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 11952 bytes (3%) of dynamic memory, leaving 315728 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "6a8871226f3cf5e04c0ec6be234c37e6ed8643caeefcd9d7b76cc4b60ca60a1f",
+    "allBlocksSha256": "155ee47c5743b57a9e2d2d297e4f82e569324ffee5e1fe2cb5332bcaed9a25a6"
+  },
+  "emakefun_tts20": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 6,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_tts20.txt",
+        "compilerOutput": "Sketch uses 9004 bytes (27%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 1298 bytes (63%) of dynamic memory, leaving 750 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group2.txt",
+        "compilerOutput": "Sketch uses 361495 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22688 bytes (6%) of dynamic memory, leaving 304992 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group2.txt",
+        "compilerOutput": "Sketch uses 350134 bytes (26%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13924 bytes (4%) of dynamic memory, leaving 313756 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "db7daef6f7d3217aa404750f51603ba56604d3dd289a3796a143e9507e5023d1",
+    "allBlocksSha256": "7c1fa7c984e67c3bf88eade645e25d425eba196ab9c6b0a53dde8d9fc1f302c7"
+  },
+  "emakefun_tts_v2": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 5,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_tts_v2.txt",
+        "compilerOutput": "Sketch uses 4944 bytes (15%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 408 bytes (19%) of dynamic memory, leaving 1640 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group2.txt",
+        "compilerOutput": "Sketch uses 361495 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22688 bytes (6%) of dynamic memory, leaving 304992 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group2.txt",
+        "compilerOutput": "Sketch uses 350134 bytes (26%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13924 bytes (4%) of dynamic memory, leaving 313756 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "768cb66ec6382e120571ea864dae2d133538113ed468a05cabc71f2ebb0be16b",
+    "allBlocksSha256": "d2dc7b03cf09659fd3841316d3d51520718183485b68f67717198a6d4a759c58"
+  },
+  "emakefun_midi": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 6,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_midi.txt",
+        "compilerOutput": "Sketch uses 4090 bytes (12%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 284 bytes (13%) of dynamic memory, leaving 1764 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_midi.txt",
+        "compilerOutput": "Sketch uses 286487 bytes (21%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 20224 bytes (6%) of dynamic memory, leaving 307456 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_midi.txt",
+        "compilerOutput": "Sketch uses 273850 bytes (20%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 11936 bytes (3%) of dynamic memory, leaving 315744 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "4d1472565216af1acaa5ac938399d5664155b6591de527bbcdde30da46878299",
+    "allBlocksSha256": "efe989822b315f2701bc26224abec4429d7afb8b1f55f878b9768d4e7386ecc3"
+  },
+  "emakefun_gpio_board": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 7,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_gpio_board.txt",
+        "compilerOutput": "Sketch uses 5582 bytes (17%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 450 bytes (21%) of dynamic memory, leaving 1598 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 368051 bytes (28%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22240 bytes (6%) of dynamic memory, leaving 305440 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 355366 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13812 bytes (4%) of dynamic memory, leaving 313868 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "40fde43562854f1d6a234e8e88a3e723f264d1d74a17430fa9ea24785fae7125",
+    "allBlocksSha256": "a7d5ecf221577a482f2042a7f24401c06da614bb28df899c408fb51cedabccee"
+  },
+  "emakefun_i2c_mux": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 4,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_i2c_mux.txt",
+        "compilerOutput": "Sketch uses 4742 bytes (14%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 417 bytes (20%) of dynamic memory, leaving 1631 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 368051 bytes (28%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22240 bytes (6%) of dynamic memory, leaving 305440 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 355366 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13812 bytes (4%) of dynamic memory, leaving 313868 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "82fd3b8417f82d2593e5fa88862bef8bdbcd68c333cf5ef263119202f31afef7",
+    "allBlocksSha256": "4575679f7902d93cdbdcd8fc025e9c6d0311e2bd92f5ce79c2570dcf3c44d600"
+  },
+  "emakefun_nfc_pn532": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 3,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_nfc_pn532.txt",
+        "compilerOutput": "Sketch uses 9426 bytes (29%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 493 bytes (24%) of dynamic memory, leaving 1555 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 368051 bytes (28%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22240 bytes (6%) of dynamic memory, leaving 305440 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 7,
+        "log": "final-drivers.txt",
+        "compilerOutput": "Sketch uses 355366 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13812 bytes (4%) of dynamic memory, leaving 313868 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "92f202e3d50da18f569943c045c28399afd067066acdb8f7d8a6d1da811decd4",
+    "allBlocksSha256": "c7e14271d6833b35c48a127eb14991c61211114a560110b86639b92da61d26de"
+  },
+  "emakefun_rfx1": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 7,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_rfx1.txt",
+        "compilerOutput": "Sketch uses 5742 bytes (17%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 420 bytes (20%) of dynamic memory, leaving 1628 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group3.txt",
+        "compilerOutput": "Sketch uses 370715 bytes (28%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22272 bytes (6%) of dynamic memory, leaving 305408 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group3.txt",
+        "compilerOutput": "Sketch uses 361098 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13820 bytes (4%) of dynamic memory, leaving 313860 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "5490c07e748427ffe7c61f8d50ce8a42e4417b0050be80a724fe0dc4c03bca3c",
+    "allBlocksSha256": "0c5d03218354da43732dc9313339b5ed1f7ada815cba26b97ee6f09f05751e58"
+  },
+  "emakefun_i2s_mic": {
+    "install": {
+      "board": "esp32:esp32:esp32s3",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 3,
+    "compile": {
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group3.txt",
+        "compilerOutput": "Sketch uses 370715 bytes (28%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 22272 bytes (6%) of dynamic memory, leaving 305408 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 6,
+        "log": "group3.txt",
+        "compilerOutput": "Sketch uses 361098 bytes (27%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 13820 bytes (4%) of dynamic memory, leaving 313860 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "d14b3ebb67c6aab46ca7bb71686ce65954dab759a84ae1ecf511f57b5b0903d5",
+    "allBlocksSha256": "de689ec2a9fbf0cd2136bfc31c95ccc9351fe170b1eb93ef3f4295c502a5d865"
+  },
+  "emakefun_pdm_mic": {
+    "install": {
+      "board": "esp32:esp32:esp32s3",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 3,
+    "compile": {
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_pdm_mic.txt",
+        "compilerOutput": "Sketch uses 300651 bytes (22%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 20240 bytes (6%) of dynamic memory, leaving 307440 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_pdm_mic.txt",
+        "compilerOutput": "Sketch uses 290174 bytes (22%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 11952 bytes (3%) of dynamic memory, leaving 315728 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "e0fbb547b230a299130e58e3df35c6680fd085ff90e6a94a0844ea65fcced634",
+    "allBlocksSha256": "aa88b3d971423742fc17f46d48fcad7304d83758fb3e93c8da637bd47b9c4de3"
+  },
+  "emakefun_ai_voice": {
+    "install": {
+      "board": "arduino:avr:uno",
+      "status": "passed",
+      "checks": []
+    },
+    "blocks": 5,
+    "compile": {
+      "uno": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_ai_voice.txt",
+        "compilerOutput": "Sketch uses 6192 bytes (19%) of program storage space. Maximum is 32256 bytes.\nGlobal variables use 314 bytes (15%) of dynamic memory, leaving 1734 bytes for local variables. Maximum is 2048 bytes."
+      },
+      "s3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_ai_voice.txt",
+        "compilerOutput": "Sketch uses 288443 bytes (22%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 20264 bytes (6%) of dynamic memory, leaving 307416 bytes for local variables. Maximum is 327680 bytes."
+      },
+      "c3": {
+        "exit": 0,
+        "packagesInBuild": 1,
+        "log": "emakefun_ai_voice.txt",
+        "compilerOutput": "Sketch uses 276116 bytes (21%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 11960 bytes (3%) of dynamic memory, leaving 315720 bytes for local variables. Maximum is 327680 bytes."
+      }
+    },
+    "demoSha256": "2599049f2f3064037b69bc48254f9575a290715f96e268f0e71dc1f7a933e455",
+    "allBlocksSha256": "39da2b3f44edb25cc1337e4e461a0d0f37f1dd36e4c463c3acf86ea8bd6751c7"
+  }
+}

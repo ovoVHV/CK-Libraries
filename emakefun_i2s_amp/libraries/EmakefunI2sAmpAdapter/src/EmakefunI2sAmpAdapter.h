@@ -14,7 +14,7 @@ inline void begin(int bclkPin, int wsPin, int doutPin) {
     i2s_del_channel(txHandle());
     txHandle() = nullptr;
   }
-  i2s_chan_config_t chanCfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_1, I2S_ROLE_MASTER);
+  i2s_chan_config_t chanCfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_AUTO, I2S_ROLE_MASTER);
   if (i2s_new_channel(&chanCfg, &txHandle(), NULL) != ESP_OK) return;
   i2s_std_config_t stdCfg = {
       .clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(16000),
@@ -28,8 +28,9 @@ inline void begin(int bclkPin, int wsPin, int doutPin) {
           .invert_flags = {false, false, false},
       },
   };
-  if (i2s_channel_init_std_mode(txHandle(), &stdCfg) == ESP_OK) {
-    i2s_channel_enable(txHandle());
+  if (i2s_channel_init_std_mode(txHandle(), &stdCfg) != ESP_OK || i2s_channel_enable(txHandle()) != ESP_OK) {
+    i2s_del_channel(txHandle());
+    txHandle() = nullptr;
   }
 }
 

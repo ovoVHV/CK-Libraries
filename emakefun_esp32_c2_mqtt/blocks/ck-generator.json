@@ -65,6 +65,22 @@
         "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
       },
       "template": "EmakefunEsp32C2MqttAdapter::lastMessage()"
+    },
+    {
+      "type": "emakefun_esp32_c2_mqtt_ready",
+      "kind": "expression",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::ready()"
+    },
+    {
+      "type": "emakefun_esp32_c2_mqtt_last_ok",
+      "kind": "expression",
+      "includes": {
+        "EmakefunEsp32C2MqttAdapter.h": "#include <EmakefunEsp32C2MqttAdapter.h>"
+      },
+      "template": "EmakefunEsp32C2MqttAdapter::lastOk()"
     }
   ]
 }

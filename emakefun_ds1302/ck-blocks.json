@@ -133,11 +133,86 @@
         }
       ],
       "hardware": {
-        "resources": [],
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "clk",
+            "description": "CLK 接线",
+            "source": {
+              "kind": "input",
+              "name": "CLK"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "dat",
+            "description": "DAT 接线",
+            "source": {
+              "kind": "input",
+              "name": "DAT"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input",
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "rst",
+            "description": "RST 接线",
+            "source": {
+              "kind": "input",
+              "name": "RST"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
         "claims": {
           "version": 1,
           "coverage": "partial",
-          "templates": []
+          "templates": [
+            {
+              "id": "clk",
+              "resource": {
+                "kind": "input",
+                "name": "CLK",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "dat",
+              "resource": {
+                "kind": "input",
+                "name": "DAT",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "rst",
+              "resource": {
+                "kind": "input",
+                "name": "RST",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
         },
         "boards": [
           "arduino:avr:uno",

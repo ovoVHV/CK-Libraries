@@ -42,5 +42,21 @@
     "colour": "#06B6D4",
     "tooltip": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
     "helpUrl": ""
+  },
+  {
+    "type": "emakefun_i2c_mux_count",
+    "message0": "I2C 扩展器 通道 %1 设备数",
+    "inputsInline": true,
+    "colour": "#06B6D4",
+    "tooltip": "切换 0–7 号通道并扫描，排除扩展器自身；无法选通或参数无效时返回 -1。",
+    "helpUrl": "",
+    "output": "Number",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "PORT",
+        "check": "Number"
+      }
+    ]
   }
 ]

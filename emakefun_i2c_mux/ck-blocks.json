@@ -115,11 +115,38 @@
         }
       ],
       "hardware": {
-        "resources": [],
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "使用主控默认 Wire 总线。"
+          }
+        ],
         "claims": {
           "version": 1,
           "coverage": "partial",
-          "templates": []
+          "templates": [
+            {
+              "id": "i2c-address",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "role": "i2c-device",
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
         },
         "boards": [
           "arduino:avr:uno",
@@ -407,6 +434,132 @@
           "id": "demo",
           "title": "Emakefun I2C 级联扩展器 随包示例",
           "description": "关闭全部 8 路 I2C 通道（多级联切换时避免总线冲突）。",
+          "expected_behavior": "演示 Emakefun I2C 级联扩展器 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_i2c_mux_count",
+      "display_name": "I2C 扩展器 通道 %1 设备数",
+      "description": "切换 0–7 号通道并扫描，排除扩展器自身；无法选通或参数无效时返回 -1。",
+      "category": "Emakefun I2C 级联扩展器",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "I2C",
+        "TCA9548A",
+        "级联",
+        "扩展器",
+        "多路复用",
+        "emakefun_i2c_mux"
+      ],
+      "semantics": {
+        "purpose": "切换 0–7 号通道并扫描，排除扩展器自身；无法选通或参数无效时返回 -1。",
+        "behavior": "切换 0–7 号通道并扫描，排除扩展器自身；无法选通或参数无效时返回 -1。",
+        "concepts": [
+          "Emakefun I2C 级联扩展器",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "PORT",
+          "kind": "value",
+          "description": "通道号(0-7)",
+          "check": "Number",
+          "required": true,
+          "default": 0
+        }
+      ],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "切换 0–7 号通道并扫描，排除扩展器自身；无法选通或参数无效时返回 -1。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunI2cMuxAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunI2cMuxAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunI2cMuxAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "DFRobot_I2C_Multiplexer",
+          "version": "1.0.0",
+          "headers": [
+            "DFRobot_I2C_Multiplexer.h"
+          ],
+          "license": "MIT",
+          "reason": "上游 DFRobot_I2C_Multiplexer 驱动内置于 libraries/DFRobot_I2C_Multiplexer/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun TCA9548A 8 通道 I2C 多路复用扩展器（默认地址 0x74，可选 0x74-0x77），解决同地址 I2C 设备冲突。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunI2cMuxAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunI2cMuxAdapter.h",
+            "template": "#include <EmakefunI2cMuxAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "切换 0–7 号通道并扫描，排除扩展器自身；无法选通或参数无效时返回 -1。",
+            "template": "EmakefunI2cMuxAdapter::countDevices({{value:PORT}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "切换 0–7 号通道并扫描，排除扩展器自身；无法选通或参数无效时返回 -1。",
+          "message": "切换 0–7 号通道并扫描，排除扩展器自身；无法选通或参数无效时返回 -1。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun I2C 级联扩展器 随包示例",
+          "description": "切换 0–7 号通道并扫描，排除扩展器自身；无法选通或参数无效时返回 -1。",
           "expected_behavior": "演示 Emakefun I2C 级联扩展器 的初始化与基本读写/控制。",
           "project": "examples/demo.ck",
           "boards": [

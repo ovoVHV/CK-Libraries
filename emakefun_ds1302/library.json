@@ -1,7 +1,7 @@
 {
   "id": "emakefun_ds1302",
   "name": "Emakefun DS1302 时钟模块",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun DS1302 实时时钟模块（三线 DAT/CLK/RST 接口），支持时间设定与年/月/日/时/分/秒/星期读取。",
   "sentence": "Emakefun DS1302 实时时钟模块（三线 DAT/CLK/RST 接口），支持时间设定与年/月/日/时/分/秒/星期读取。",
   "author": "CKYAN",
@@ -9,7 +9,7 @@
   "vendor_logo": "assets/emakefun.png",
   "icon": "assets/icon.png",
   "category": "Sensors",
-  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/ds1302/ds1302",
+  "website": "https://emakefun.github.io/emakefun-docsify/#/zh-cn/ph2.0_sensors/smart_module/ds1302/ds1302_rtc",
   "architectures": [
     "avr",
     "esp32"

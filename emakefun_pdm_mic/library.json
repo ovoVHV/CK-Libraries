@@ -1,7 +1,7 @@
 {
   "id": "emakefun_pdm_mic",
   "name": "Emakefun PDM 数字麦克风",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emakefun MSM261DDB020 PDM 双线数字麦克风模块（ESP32 专用），通过 driver/i2s_pdm 采集声音响度与峰值。",
   "sentence": "Emakefun MSM261DDB020 PDM 双线数字麦克风模块（ESP32 专用），通过 driver/i2s_pdm 采集声音响度与峰值。",
   "author": "CKYAN",

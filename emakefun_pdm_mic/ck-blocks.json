@@ -100,11 +100,61 @@
         }
       ],
       "hardware": {
-        "resources": [],
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "clk",
+            "description": "CLK 接线",
+            "source": {
+              "kind": "input",
+              "name": "CLK"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "dat",
+            "description": "DAT 接线",
+            "source": {
+              "kind": "input",
+              "name": "DAT"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          }
+        ],
         "claims": {
           "version": 1,
           "coverage": "partial",
-          "templates": []
+          "templates": [
+            {
+              "id": "clk",
+              "resource": {
+                "kind": "input",
+                "name": "CLK",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "dat",
+              "resource": {
+                "kind": "input",
+                "name": "DAT",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            }
+          ]
         },
         "boards": [
           "esp32:esp32:esp32s3"

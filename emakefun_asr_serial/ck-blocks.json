@@ -2,7 +2,7 @@
   "schema_version": 2,
   "id": "emakefun_asr_serial",
   "display_name": "Emakefun ASR 串口语音识别",
-  "description": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。",
+  "description": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。",
   "defaultLocale": "zh-CN",
   "keywords": [
     "Emakefun ASR 串口语音识别",
@@ -133,12 +133,61 @@
             "access": "read-write",
             "sharing": "exclusive",
             "description": "串口通信通道（SoftwareSerial 或 HardwareSerial）。"
+          },
+          {
+            "kind": "gpio",
+            "id": "rx",
+            "description": "RX 接线",
+            "source": {
+              "kind": "input",
+              "name": "RX"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "tx",
+            "description": "TX 接线",
+            "source": {
+              "kind": "input",
+              "name": "TX"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
           }
         ],
         "claims": {
           "version": 1,
           "coverage": "partial",
-          "templates": []
+          "templates": [
+            {
+              "id": "rx",
+              "resource": {
+                "kind": "input",
+                "name": "RX",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            },
+            {
+              "id": "tx",
+              "resource": {
+                "kind": "input",
+                "name": "TX",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
         },
         "boards": [
           "arduino:avr:uno",
@@ -149,7 +198,7 @@
           "esp32"
         ],
         "notes": [
-          "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         ]
       },
       "generation": {
@@ -176,8 +225,8 @@
         {
           "id": "usage",
           "severity": "info",
-          "description": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。",
-          "message": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "description": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。",
+          "message": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         }
       ],
       "examples": [
@@ -285,7 +334,7 @@
           "esp32"
         ],
         "notes": [
-          "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         ]
       },
       "generation": {
@@ -312,8 +361,8 @@
         {
           "id": "usage",
           "severity": "info",
-          "description": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。",
-          "message": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "description": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。",
+          "message": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         }
       ],
       "examples": [
@@ -421,7 +470,7 @@
           "esp32"
         ],
         "notes": [
-          "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         ]
       },
       "generation": {
@@ -448,8 +497,8 @@
         {
           "id": "usage",
           "severity": "info",
-          "description": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。",
-          "message": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "description": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。",
+          "message": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         }
       ],
       "examples": [
@@ -548,7 +597,7 @@
           "esp32"
         ],
         "notes": [
-          "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         ]
       },
       "generation": {
@@ -575,8 +624,8 @@
         {
           "id": "usage",
           "severity": "info",
-          "description": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。",
-          "message": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "description": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。",
+          "message": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         }
       ],
       "examples": [
@@ -675,7 +724,7 @@
           "esp32"
         ],
         "notes": [
-          "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         ]
       },
       "generation": {
@@ -702,8 +751,8 @@
         {
           "id": "usage",
           "severity": "info",
-          "description": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。",
-          "message": "Emakefun 串口离线语音识别模块（9600bps），支持指令播报、音量调节、唤醒控制与复位。"
+          "description": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。",
+          "message": "Emakefun 串口语音识别模块：V2 115200 识别事件与旧版 9600 播报控制。"
         }
       ],
       "examples": [
@@ -711,6 +760,548 @@
           "id": "demo",
           "title": "Emakefun ASR 串口语音识别 随包示例",
           "description": "发送复位指令重启语音模块。",
+          "expected_behavior": "演示 Emakefun ASR 串口语音识别 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_asr_serial_begin_v2",
+      "display_name": "初始化 ASR-V2 接收 RX %1 TX %2 (115200)",
+      "description": "原厂 CI1302 示例固件：115200，接收五字节识别帧。旧发送协议初始化仍为 9600。",
+      "category": "Emakefun ASR 串口语音识别",
+      "kind": "statement",
+      "keywords": [
+        "Emakefun ASR 串口语音识别",
+        "emakefun_asr_serial",
+        "Emakefun",
+        "ASR",
+        "语音识别",
+        "串口语音"
+      ],
+      "semantics": {
+        "purpose": "原厂 CI1302 示例固件：115200，接收五字节识别帧。旧发送协议初始化仍为 9600。",
+        "behavior": "原厂 CI1302 示例固件：115200，接收五字节识别帧。旧发送协议初始化仍为 9600。",
+        "concepts": [
+          "Emakefun ASR 串口语音识别",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "RX",
+          "kind": "value",
+          "description": "RX 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 2
+        },
+        {
+          "name": "TX",
+          "kind": "value",
+          "description": "TX 引脚",
+          "check": "Number",
+          "required": true,
+          "default": 3
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunAsrSerialAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunAsrSerialAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunAsrSerialAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Asr Speech Recognition",
+          "version": "1.0.0",
+          "headers": [
+            "asr_speech_recognition.h",
+            "asr_speech_recognition_lib.h"
+          ],
+          "license": "MIT",
+          "reason": "官方上游 Emakefun 驱动（emakefun-arduino-library/em_asr_speech_recognition）内置于 libraries/em_asr_speech_recognition/。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "uart",
+            "id": "serial",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "exclusive",
+            "description": "串口通信通道（SoftwareSerial 或 HardwareSerial）。"
+          },
+          {
+            "kind": "gpio",
+            "id": "rx",
+            "description": "RX 接线",
+            "source": {
+              "kind": "input",
+              "name": "RX"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "tx",
+            "description": "TX 接线",
+            "source": {
+              "kind": "input",
+              "name": "TX"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "rx",
+              "resource": {
+                "kind": "input",
+                "name": "RX",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            },
+            {
+              "id": "tx",
+              "resource": {
+                "kind": "input",
+                "name": "TX",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "ASR-V2 示例固件：115200、五字节事件帧；9600 播报控制属于另一种固件协议。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "EmakefunAsrSerialAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunAsrSerialAdapter.h",
+            "template": "#include <EmakefunAsrSerialAdapter.h>"
+          },
+          {
+            "section": "statement",
+            "description": "原厂 CI1302 示例固件：115200，接收五字节识别帧。旧发送协议初始化仍为 9600。",
+            "template": "EmakefunAsrSerialAdapter::begin({{value:RX}}, {{value:TX}}, 115200);\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "原厂 CI1302 示例固件：115200，接收五字节识别帧。旧发送协议初始化仍为 9600。",
+          "message": "原厂 CI1302 示例固件：115200，接收五字节识别帧。旧发送协议初始化仍为 9600。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ASR 串口语音识别 随包示例",
+          "description": "原厂 CI1302 示例固件：115200，接收五字节识别帧。旧发送协议初始化仍为 9600。",
+          "expected_behavior": "演示 Emakefun ASR 串口语音识别 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_asr_serial_poll",
+      "display_name": "ASR-V2 收到新事件？",
+      "description": "非阻塞接收一帧，仅在收到完整的新帧时为真。",
+      "category": "Emakefun ASR 串口语音识别",
+      "kind": "value",
+      "keywords": [
+        "Emakefun ASR 串口语音识别",
+        "emakefun_asr_serial",
+        "Emakefun",
+        "ASR",
+        "语音识别",
+        "串口语音"
+      ],
+      "semantics": {
+        "purpose": "非阻塞接收一帧，仅在收到完整的新帧时为真。",
+        "behavior": "非阻塞接收一帧，仅在收到完整的新帧时为真。",
+        "concepts": [
+          "Emakefun ASR 串口语音识别",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "非阻塞接收一帧，仅在收到完整的新帧时为真。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunAsrSerialAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunAsrSerialAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunAsrSerialAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Asr Speech Recognition",
+          "version": "1.0.0",
+          "headers": [
+            "asr_speech_recognition.h",
+            "asr_speech_recognition_lib.h"
+          ],
+          "license": "MIT",
+          "reason": "官方上游 Emakefun 驱动（emakefun-arduino-library/em_asr_speech_recognition）内置于 libraries/em_asr_speech_recognition/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "ASR-V2 示例固件：115200、五字节事件帧；9600 播报控制属于另一种固件协议。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunAsrSerialAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunAsrSerialAdapter.h",
+            "template": "#include <EmakefunAsrSerialAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "非阻塞接收一帧，仅在收到完整的新帧时为真。",
+            "template": "EmakefunAsrSerialAdapter::poll()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "非阻塞接收一帧，仅在收到完整的新帧时为真。",
+          "message": "非阻塞接收一帧，仅在收到完整的新帧时为真。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ASR 串口语音识别 随包示例",
+          "description": "非阻塞接收一帧，仅在收到完整的新帧时为真。",
+          "expected_behavior": "演示 Emakefun ASR 串口语音识别 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_asr_serial_category",
+      "display_name": "ASR-V2 最近事件类别",
+      "description": "0 为命令，3 为唤醒，其他值参考固件词表。",
+      "category": "Emakefun ASR 串口语音识别",
+      "kind": "value",
+      "keywords": [
+        "Emakefun ASR 串口语音识别",
+        "emakefun_asr_serial",
+        "Emakefun",
+        "ASR",
+        "语音识别",
+        "串口语音"
+      ],
+      "semantics": {
+        "purpose": "0 为命令，3 为唤醒，其他值参考固件词表。",
+        "behavior": "0 为命令，3 为唤醒，其他值参考固件词表。",
+        "concepts": [
+          "Emakefun ASR 串口语音识别",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "0 为命令，3 为唤醒，其他值参考固件词表。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunAsrSerialAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunAsrSerialAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunAsrSerialAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Asr Speech Recognition",
+          "version": "1.0.0",
+          "headers": [
+            "asr_speech_recognition.h",
+            "asr_speech_recognition_lib.h"
+          ],
+          "license": "MIT",
+          "reason": "官方上游 Emakefun 驱动（emakefun-arduino-library/em_asr_speech_recognition）内置于 libraries/em_asr_speech_recognition/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "ASR-V2 示例固件：115200、五字节事件帧；9600 播报控制属于另一种固件协议。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunAsrSerialAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunAsrSerialAdapter.h",
+            "template": "#include <EmakefunAsrSerialAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "0 为命令，3 为唤醒，其他值参考固件词表。",
+            "template": "EmakefunAsrSerialAdapter::category()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "0 为命令，3 为唤醒，其他值参考固件词表。",
+          "message": "0 为命令，3 为唤醒，其他值参考固件词表。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ASR 串口语音识别 随包示例",
+          "description": "0 为命令，3 为唤醒，其他值参考固件词表。",
+          "expected_behavior": "演示 Emakefun ASR 串口语音识别 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_asr_serial_command",
+      "display_name": "ASR-V2 最近事件编号",
+      "description": "最近完整事件的编号，配合类别使用。",
+      "category": "Emakefun ASR 串口语音识别",
+      "kind": "value",
+      "keywords": [
+        "Emakefun ASR 串口语音识别",
+        "emakefun_asr_serial",
+        "Emakefun",
+        "ASR",
+        "语音识别",
+        "串口语音"
+      ],
+      "semantics": {
+        "purpose": "最近完整事件的编号，配合类别使用。",
+        "behavior": "最近完整事件的编号，配合类别使用。",
+        "concepts": [
+          "Emakefun ASR 串口语音识别",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Number"
+        ],
+        "description": "最近完整事件的编号，配合类别使用。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunAsrSerialAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunAsrSerialAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunAsrSerialAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "Asr Speech Recognition",
+          "version": "1.0.0",
+          "headers": [
+            "asr_speech_recognition.h",
+            "asr_speech_recognition_lib.h"
+          ],
+          "license": "MIT",
+          "reason": "官方上游 Emakefun 驱动（emakefun-arduino-library/em_asr_speech_recognition）内置于 libraries/em_asr_speech_recognition/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "ASR-V2 示例固件：115200、五字节事件帧；9600 播报控制属于另一种固件协议。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunAsrSerialAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunAsrSerialAdapter.h",
+            "template": "#include <EmakefunAsrSerialAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "最近完整事件的编号，配合类别使用。",
+            "template": "EmakefunAsrSerialAdapter::command()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "最近完整事件的编号，配合类别使用。",
+          "message": "最近完整事件的编号，配合类别使用。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ASR 串口语音识别 随包示例",
+          "description": "最近完整事件的编号，配合类别使用。",
           "expected_behavior": "演示 Emakefun ASR 串口语音识别 的初始化与基本读写/控制。",
           "project": "examples/demo.ck",
           "boards": [

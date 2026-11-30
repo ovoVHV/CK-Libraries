@@ -26,7 +26,10 @@ bool RTC_DS1307::begin(TwoWire *wireInstance) {
     @return 1 if the RTC is running, 0 if not
 */
 /**************************************************************************/
-uint8_t RTC_DS1307::isrunning(void) { return !(read_register(0) >> 7); }
+uint8_t RTC_DS1307::isrunning(void) {
+  uint8_t seconds = 0;
+  return i2c_dev && i2c_dev->write_then_read(&seconds, 1, &seconds, 1) && !(seconds & 0x80);
+}
 
 /**************************************************************************/
 /*!
@@ -53,13 +56,22 @@ void RTC_DS1307::adjust(const DateTime &dt) {
 */
 /**************************************************************************/
 DateTime RTC_DS1307::now() {
-  uint8_t buffer[7];
-  buffer[0] = 0;
-  i2c_dev->write_then_read(buffer, 1, buffer, 7);
+  DateTime result;
+  tryNow(result);
+  return result;
+}
 
-  return DateTime(bcd2bin(buffer[6]) + 2000U, bcd2bin(buffer[5]),
-                  bcd2bin(buffer[4]), bcd2bin(buffer[2]), bcd2bin(buffer[1]),
+bool RTC_DS1307::tryNow(DateTime &result) {
+  uint8_t buffer[7] = {};
+  if (!i2c_dev || !i2c_dev->write_then_read(buffer, 1, buffer, 7)) return false;
+  uint8_t hour = buffer[2];
+  if (hour & 0x40) hour = bin2bcd((bcd2bin(hour & 0x1f) % 12) + ((hour & 0x20) ? 12 : 0));
+  uint8_t month = bcd2bin(buffer[5]);
+  if (month < 1 || month > 12) return false;
+  result = DateTime(bcd2bin(buffer[6]) + 2000U, month,
+                  bcd2bin(buffer[4]), bcd2bin(hour), bcd2bin(buffer[1]),
                   bcd2bin(buffer[0] & 0x7F));
+  return result.isValid();
 }
 
 /**************************************************************************/

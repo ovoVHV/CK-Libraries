@@ -13,8 +13,7 @@ inline bool begin(uint8_t irqPin, uint8_t resetPin) {
   inst()->begin();
   uint32_t ver = inst()->getFirmwareVersion();
   if (!ver) return false;
-  inst()->SAMConfig();
-  return true;
+  return inst()->SAMConfig();
 }
 inline bool isConnected() { return inst() && inst()->getFirmwareVersion() != 0; }
 inline String readUidHex(uint16_t timeoutMs) {

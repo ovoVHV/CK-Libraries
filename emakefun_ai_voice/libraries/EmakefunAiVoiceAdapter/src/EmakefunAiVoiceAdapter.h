@@ -5,6 +5,15 @@
 #endif
 
 namespace EmakefunAiVoiceAdapter {
+#ifdef ESP32
+inline HardwareSerial& moduleUart() {
+#if SOC_UART_HP_NUM > 2 || (!defined(SOC_UART_HP_NUM) && SOC_UART_NUM > 2)
+  return Serial2;
+#else
+  return Serial1;
+#endif
+}
+#endif
 #ifndef ESP32
 inline SoftwareSerial*& softSer() { static SoftwareSerial* s = nullptr; return s; }
 #endif
@@ -18,8 +27,8 @@ inline void begin(uint8_t rxPin, uint8_t txPin, uint32_t baud) {
   softSer()->begin(baud);
   streamRef() = softSer();
 #else
-  Serial2.begin(baud, SERIAL_8N1, rxPin, txPin);
-  streamRef() = &Serial2;
+  moduleUart().begin(baud, SERIAL_8N1, rxPin, txPin);
+  streamRef() = &moduleUart();
 #endif
   lastCmd() = "";
 }

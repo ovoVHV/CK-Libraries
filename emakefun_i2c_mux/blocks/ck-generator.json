@@ -25,6 +25,14 @@
         "EmakefunI2cMuxAdapter.h": "#include <EmakefunI2cMuxAdapter.h>"
       },
       "template": "EmakefunI2cMuxAdapter::disableAll();\n"
+    },
+    {
+      "type": "emakefun_i2c_mux_count",
+      "kind": "expression",
+      "includes": {
+        "EmakefunI2cMuxAdapter.h": "#include <EmakefunI2cMuxAdapter.h>"
+      },
+      "template": "EmakefunI2cMuxAdapter::countDevices({{value:PORT}})"
     }
   ]
 }

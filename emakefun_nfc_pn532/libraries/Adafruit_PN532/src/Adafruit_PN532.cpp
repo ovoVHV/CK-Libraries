@@ -635,6 +635,11 @@ bool Adafruit_PN532::readDetectedPassiveTargetID(uint8_t *uid,
 #endif
 
   /* Card appears to be Mifare Classic */
+  // This API documents a seven-byte destination for a 4- or 7-byte ID.
+  if (pn532_packetbuffer[12] != 4 && pn532_packetbuffer[12] != 7) {
+    *uidLength = 0;
+    return 0;
+  }
   *uidLength = pn532_packetbuffer[12];
 #ifdef MIFAREDEBUG
   PN532DEBUGPRINT.print(F("UID:"));

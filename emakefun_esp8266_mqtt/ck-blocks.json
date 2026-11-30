@@ -123,11 +123,61 @@
         }
       ],
       "hardware": {
-        "resources": [],
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "rx",
+            "description": "RX 接线",
+            "source": {
+              "kind": "input",
+              "name": "RX"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "tx",
+            "description": "TX 接线",
+            "source": {
+              "kind": "input",
+              "name": "TX"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
         "claims": {
           "version": 1,
           "coverage": "partial",
-          "templates": []
+          "templates": [
+            {
+              "id": "rx",
+              "resource": {
+                "kind": "input",
+                "name": "RX",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            },
+            {
+              "id": "tx",
+              "resource": {
+                "kind": "input",
+                "name": "TX",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
         },
         "boards": [
           "arduino:avr:uno",
@@ -1073,6 +1123,123 @@
           "id": "demo",
           "title": "Emakefun ESP8266 MQTT 模块 随包示例",
           "description": "返回最近一次收到的 MQTT 消息内容。",
+          "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno",
+            "esp32:esp32:esp32s3"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "emakefun_esp8266_mqtt_last_ok",
+      "display_name": "上次 WiFi 或 MQTT 连接成功？",
+      "description": "仅反映最近一次连接尝试的返回值。",
+      "category": "Emakefun ESP8266 MQTT 模块",
+      "kind": "value",
+      "keywords": [
+        "Emakefun",
+        "ESP8266",
+        "MQTT",
+        "WiFi",
+        "物联网",
+        "emakefun_esp8266_mqtt"
+      ],
+      "semantics": {
+        "purpose": "仅反映最近一次连接尝试的返回值。",
+        "behavior": "仅反映最近一次连接尝试的返回值。",
+        "concepts": [
+          "Emakefun ESP8266 MQTT 模块",
+          "Emakefun"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ],
+        "description": "仅反映最近一次连接尝试的返回值。"
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "EmakefunEsp8266MqttAdapter",
+          "version": "1.0.0",
+          "headers": [
+            "EmakefunEsp8266MqttAdapter.h"
+          ],
+          "license": "Apache-2.0",
+          "reason": "随包内置于 libraries/EmakefunEsp8266MqttAdapter/，提供安全封装与跨板卡兼容接口。"
+        },
+        {
+          "kind": "arduino-library",
+          "id": "WiFiEspMqtt",
+          "version": "1.0.0",
+          "headers": [
+            "WiFiEsp.h",
+            "WiFiEspMqtt.h"
+          ],
+          "license": "GPL-3.0",
+          "reason": "官方示例内置 WiFiEsp 与 WiFiEspMqtt AT 驱动位于 libraries/WiFiEspMqtt/。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3"
+        ],
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "notes": [
+          "Emakefun ESP8266 AT MQTT 物联网模块（9600bps），支持连接 WiFi、连接 MQTT 服务器、订阅主题、发布与接收消息。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "EmakefunEsp8266MqttAdapter.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "引入 EmakefunEsp8266MqttAdapter.h",
+            "template": "#include <EmakefunEsp8266MqttAdapter.h>"
+          },
+          {
+            "section": "expression",
+            "description": "仅反映最近一次连接尝试的返回值。",
+            "template": "EmakefunEsp8266MqttAdapter::lastOk()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "description": "仅反映最近一次连接尝试的返回值。",
+          "message": "仅反映最近一次连接尝试的返回值。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "Emakefun ESP8266 MQTT 模块 随包示例",
+          "description": "仅反映最近一次连接尝试的返回值。",
           "expected_behavior": "演示 Emakefun ESP8266 MQTT 模块 的初始化与基本读写/控制。",
           "project": "examples/demo.ck",
           "boards": [

@@ -110,11 +110,85 @@
         }
       ],
       "hardware": {
-        "resources": [],
+        "resources": [
+          {
+            "kind": "gpio",
+            "id": "sck",
+            "description": "SCK 接线",
+            "source": {
+              "kind": "input",
+              "name": "SCK"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "sd",
+            "description": "SD 接线",
+            "source": {
+              "kind": "input",
+              "name": "SD"
+            },
+            "access": "read",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-input"
+            ]
+          },
+          {
+            "kind": "gpio",
+            "id": "ws",
+            "description": "WS 接线",
+            "source": {
+              "kind": "input",
+              "name": "WS"
+            },
+            "access": "write",
+            "sharing": "exclusive",
+            "capabilities": [
+              "digital-output"
+            ]
+          }
+        ],
         "claims": {
           "version": 1,
           "coverage": "partial",
-          "templates": []
+          "templates": [
+            {
+              "id": "sck",
+              "resource": {
+                "kind": "input",
+                "name": "SCK",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            },
+            {
+              "id": "sd",
+              "resource": {
+                "kind": "input",
+                "name": "SD",
+                "valueType": "id"
+              },
+              "role": "digital-input",
+              "exclusive": true
+            },
+            {
+              "id": "ws",
+              "resource": {
+                "kind": "input",
+                "name": "WS",
+                "valueType": "id"
+              },
+              "role": "digital-output",
+              "exclusive": true
+            }
+          ]
         },
         "boards": [
           "esp32:esp32:esp32s3"
