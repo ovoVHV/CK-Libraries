@@ -1,0 +1,18 @@
+{
+  "board": "arduino:avr:uno",
+  "boards": [
+    "arduino:avr:uno",
+    "esp32:esp32:esp32s3",
+    "arduino:avr:nano",
+    "arduino:avr:mega",
+    "esp32:esp32:esp32c3",
+    "esp32:esp32:esp32"
+  ],
+  "positive": "demo.ck",
+  "negative": "invalid.ck",
+  "blockId": "hm-init",
+  "input": "ADDR",
+  "invalid": 63,
+  "repair": 65,
+  "errorCode": "CK_HM_ADDRESS"
+}

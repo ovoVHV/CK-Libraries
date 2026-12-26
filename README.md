@@ -1,8 +1,9 @@
 # CK-Libraries（CK LAB 标准积木库仓库）
 
-本仓库收录面向 **CK LAB（V1.0.61+）** 的标准 `schema v2` 硬件积木库，当前共收录 **126 个积木库**：
+本仓库收录面向 **CK LAB（V1.0.61+）** 的标准 `schema v2` 硬件积木库，当前共收录 **127 个积木库**：
 - **通用官方传感器与电机/执行器库（69 个）**：49 个常用传感器 + 20 个电机/舵机/步进/继电器驱动库，基于 Arduino Library Index 官方锁定驱动构建，经真实 CK 桌面端导入、编译、错例定位与修复全链路验收；
 - **Emakefun（易创空间）品牌库（57 个）**：按键阵列、传感器、电机驱动、显示、音频与通信模块。查找模块、接线协议和对应积木请看 [PH2.0 原厂目录对照表](docs/emakefun-ph20.md)；完整包索引见 [registry.json](registry.json)。
+- **HM 小车（1 个）**：内置 FaBoPWM 和 HM 驱动适配版，支持四路电机与双轮差速，见 [接线与试车示例](ck_hm_motor/)。
 
 ## 在 CK LAB 中一键在线导入
 
@@ -67,7 +68,7 @@
 | `ck_vl53l1x` | VL53L1X 激光测距 | AVR, ESP32 | 5 | 基于 Pololu VL53L1X 官方库读取 4m 长距激光飞行时间测距。 |
 | `ck_vl6180x` | VL6180X 激光测距 | AVR, ESP32 | 4 | 基于 Pololu VL6180X 官方库读取 20cm 近距高精度激光测距。 |
 
-## 通用电机与执行器积木库（20 个）
+## 通用电机与执行器积木库（21 个）
 
 | 积木库 ID | 名称 | 支持架构 | 积木数 | 说明 |
 | :--- | :--- | :--- | :---: | :--- |
@@ -78,6 +79,7 @@
 | `ck_drv2605_haptic` | DRV2605 触觉震动马达 | AVR, ESP32 | 3 | 基于 Adafruit DRV2605 官方库通过 I²C 播放内置 123 种精密震动波形，驱动 ERM 或 LRA 震动马达。 |
 | `ck_drv8835` | DRV8835 双路电机驱动 | AVR, ESP32 | 3 | 基于 Pololu DRV8835MotorShield 官方库同时控制 M1/M2 两路低压大电流直流电机。 |
 | `ck_esp32_servo` | ESP32 LEDC 舵机 | ESP32 | 4 | 基于 ESP32Servo 官方库使用 ESP32 硬件 LEDC 外设驱动标准 50Hz 舵机与电调。 |
+| [`ck_hm_motor`](ck_hm_motor/) | HM 四路电机小车 · PCA9685 | AVR, ESP32 | 10 | M1～M4 正反转调速、左右轮差速、转向停车及舵机和巡线。 |
 | `ck_i2c_relay` | I2C 多路继电器执行器 | AVR, ESP32 | 5 | 基于 Seeed Multi Channel Relay 官方库通过 I²C 开关控制最多 8 路继电器触点输出。 |
 | `ck_l298n` | L298N 直流电机驱动 | AVR, ESP32 | 3 | 基于 AndreaLombardo L298N 官方库控制直流有刷电机正转、反转、调速与刹车停止。 |
 | `ck_l9110s` | L9110S / 风扇电机驱动 | AVR, ESP32 | 4 | 基于 RobTillaart L9110 官方库控制 L9110S / HG7881 电机与小风扇模块正转、反转及停机。 |

@@ -1,0 +1,127 @@
+{
+  "kind": "category",
+  "name": "HM 电机小车",
+  "colour": "#087C80",
+  "contents": [
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_begin",
+      "inputs": {
+        "ADDR": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 65
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_motor",
+      "inputs": {
+        "SPEED": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 100
+            }
+          }
+        }
+      },
+      "fields": {
+        "PORT": "1"
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_stop",
+      "fields": {
+        "PORT": "1"
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_stop_all"
+    },
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_wheels",
+      "fields": {
+        "LEFT": "1",
+        "LDIR": "-1",
+        "RIGHT": "2",
+        "RDIR": "1"
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_move",
+      "inputs": {
+        "SPEED": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 100
+            }
+          }
+        }
+      },
+      "fields": {
+        "DIR": "0"
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_drive",
+      "inputs": {
+        "L": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 90
+            }
+          }
+        },
+        "R": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 120
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_ready"
+    },
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_servo",
+      "inputs": {
+        "ANGLE": {
+          "shadow": {
+            "type": "math_number",
+            "fields": {
+              "NUM": 90
+            }
+          }
+        }
+      },
+      "fields": {
+        "S": "1"
+      }
+    },
+    {
+      "kind": "block",
+      "type": "ck_hm_motor_line",
+      "fields": {
+        "S": "1",
+        "LEVEL": "1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "ck_hm_motor",
+  "name": "HM 四路电机小车 · PCA9685",
+  "version": "1.0.0",
+  "description": "FaBoPWM 电机板：M1～M4 正反转调速、左右轮差速、前进后退、原地转向与停车。默认 I²C 0x41，附舵机和 HM 四路巡线。",
+  "author": "CKYAN",
+  "architectures": [
+    "avr",
+    "esp32"
+  ],
+  "license": "Apache-2.0",
+  "includes": [
+    "CKHMMotor.h"
+  ],
+  "sentence": "FaBoPWM 电机板：M1～M4 正反转调速、左右轮差速、前进后退、原地转向与停车。默认 I²C 0x41，附舵机和 HM 四路巡线。",
+  "category": "Actuators",
+  "icon": "assets/icon.png"
+}

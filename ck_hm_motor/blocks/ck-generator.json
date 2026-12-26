@@ -1,0 +1,86 @@
+{
+  "schema": "ck-generator",
+  "version": 1,
+  "rules": [
+    {
+      "type": "ck_hm_motor_begin",
+      "kind": "statement",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "static_assert(({{value:ADDR}}) >= 64 && ({{value:ADDR}}) <= 119 && ({{value:ADDR}}) != 112 && ({{value:ADDR}}) == (int)({{value:ADDR}}), \"CK_HM_ADDRESS: use 64..119 except 112; default 65\");\nCKHMMotor::begin({{value:ADDR}});\n"
+    },
+    {
+      "type": "ck_hm_motor_motor",
+      "kind": "statement",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "CKHMMotor::motor({{field:PORT}}, {{value:SPEED}});\n"
+    },
+    {
+      "type": "ck_hm_motor_stop",
+      "kind": "statement",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "CKHMMotor::motor({{field:PORT}}, 0);\n"
+    },
+    {
+      "type": "ck_hm_motor_stop_all",
+      "kind": "statement",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "CKHMMotor::stopAll();\n"
+    },
+    {
+      "type": "ck_hm_motor_wheels",
+      "kind": "statement",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "static_assert({{field:LEFT}} != {{field:RIGHT}}, \"CK_HM_WHEELS: select different motor ports\");\nCKHMMotor::wheels({{field:LEFT}}, {{field:LDIR}}, {{field:RIGHT}}, {{field:RDIR}});\n"
+    },
+    {
+      "type": "ck_hm_motor_move",
+      "kind": "statement",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "CKHMMotor::move({{field:DIR}}, {{value:SPEED}});\n"
+    },
+    {
+      "type": "ck_hm_motor_drive",
+      "kind": "statement",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "CKHMMotor::drive({{value:L}}, {{value:R}});\n"
+    },
+    {
+      "type": "ck_hm_motor_ready",
+      "kind": "expression",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "CKHMMotor::ready()"
+    },
+    {
+      "type": "ck_hm_motor_servo",
+      "kind": "statement",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "CKHMMotor::servo({{field:S}}, {{value:ANGLE}});\n"
+    },
+    {
+      "type": "ck_hm_motor_line",
+      "kind": "expression",
+      "includes": {
+        "CKHMMotor.h": "#include <CKHMMotor.h>"
+      },
+      "template": "CKHMMotor::line({{field:S}}, {{field:LEVEL}})"
+    }
+  ]
+}

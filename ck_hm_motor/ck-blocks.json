@@ -1,0 +1,1526 @@
+{
+  "schema_version": 2,
+  "id": "ck_hm_motor",
+  "display_name": "HM 四路电机小车 · PCA9685",
+  "description": "FaBoPWM 电机板：M1～M4 正反转调速、左右轮差速、前进后退、原地转向与停车。默认 I²C 0x41，附舵机和 HM 四路巡线。",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "file": "LICENSE.txt"
+  },
+  "compatibility": {
+    "architectures": [
+      "avr",
+      "esp32"
+    ],
+    "boards": [
+      "arduino:avr:uno",
+      "esp32:esp32:esp32s3",
+      "arduino:avr:nano",
+      "arduino:avr:mega",
+      "esp32:esp32:esp32c3",
+      "esp32:esp32:esp32"
+    ]
+  },
+  "entrypoints": {
+    "blocks": "blocks/blocks.json",
+    "generator": "blocks/ck-generator.json",
+    "toolbox": "blocks/toolbox.json"
+  },
+  "blocks": [
+    {
+      "type": "ck_hm_motor_begin",
+      "display_name": "初始化 HM 电机板  I²C 地址 %1",
+      "description": "放在初始化区一次。默认 65（0x41），47 Hz，启动时所有通道归零。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "statement",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "begin"
+      ],
+      "semantics": {
+        "purpose": "放在初始化区一次。默认 65（0x41），47 Hz，启动时所有通道归零。",
+        "behavior": "放在初始化区一次。默认 65（0x41），47 Hz，启动时所有通道归零。",
+        "concepts": [
+          "小车控制"
+        ],
+        "side_effects": [
+          "放在初始化区一次。默认 65（0x41），47 Hz，启动时所有通道归零。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "ADDR",
+          "kind": "value",
+          "description": "十进制整数常量 64～119，排除广播地址 112。",
+          "check": "Number",
+          "required": true,
+          "default": 65
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read-write",
+            "sharing": "shared",
+            "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "role": "i2c-device",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "exclusive": false,
+              "discriminator": {
+                "kind": "input",
+                "name": "ADDR",
+                "valueType": "integer"
+              }
+            }
+          ]
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "statement",
+            "description": "放在初始化区一次。默认 65（0x41），47 Hz，启动时所有通道归零。",
+            "template": "static_assert(({{value:ADDR}}) >= 64 && ({{value:ADDR}}) <= 119 && ({{value:ADDR}}) != 112 && ({{value:ADDR}}) == (int)({{value:ADDR}}), \"CK_HM_ADDRESS: use 64..119 except 112; default 65\");\nCKHMMotor::begin({{value:ADDR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。",
+          "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "低速试车",
+          "description": "短暂前进，差速转向，最后停车。",
+          "expected_behavior": "运行一次后停止。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_HM_ADDRESS",
+          "severity": "error",
+          "message": "HM 电机板地址必须是 64～119 的整数，不能为 112。",
+          "cause": "地址越界、非整数或使用了广播地址。",
+          "recovery": "恢复为 65（0x41），或填写实际硬件地址。"
+        }
+      ]
+    },
+    {
+      "type": "ck_hm_motor_motor",
+      "display_name": "HM 电机 %1 速度 %2",
+      "description": "直接控制电机端口。正转 1～255，反转 -1～-255，0 停止。不套用小车方向。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "statement",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "motor"
+      ],
+      "semantics": {
+        "purpose": "直接控制电机端口。正转 1～255，反转 -1～-255，0 停止。不套用小车方向。",
+        "behavior": "直接控制电机端口。正转 1～255，反转 -1～-255，0 停止。不套用小车方向。",
+        "concepts": [
+          "小车控制"
+        ],
+        "side_effects": [
+          "直接控制电机端口。正转 1～255，反转 -1～-255，0 停止。不套用小车方向。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "PORT",
+          "kind": "dropdown",
+          "description": "电机端口，非主控引脚。",
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "label": "M1",
+              "value": "1"
+            },
+            {
+              "label": "M2",
+              "value": "2"
+            },
+            {
+              "label": "M3",
+              "value": "3"
+            },
+            {
+              "label": "M4",
+              "value": "4"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "SPEED",
+          "kind": "value",
+          "description": "-255～255，允许变量，超范围限幅。",
+          "check": "Number",
+          "required": true,
+          "default": 100
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "statement",
+            "description": "直接控制电机端口。正转 1～255，反转 -1～-255，0 停止。不套用小车方向。",
+            "template": "CKHMMotor::motor({{field:PORT}}, {{value:SPEED}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。",
+          "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "single",
+          "title": "单电机试转",
+          "description": "M1 正反转。",
+          "expected_behavior": "正反转后停止。",
+          "project": "examples/single.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hm_motor_stop",
+      "display_name": "HM 停止电机 %1",
+      "description": "只把所选电机的速度设为 0。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "statement",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "stop"
+      ],
+      "semantics": {
+        "purpose": "只把所选电机的速度设为 0。",
+        "behavior": "只把所选电机的速度设为 0。",
+        "concepts": [
+          "小车控制"
+        ],
+        "side_effects": [
+          "只把所选电机的速度设为 0。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "PORT",
+          "kind": "dropdown",
+          "description": "电机端口，非主控引脚。",
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "label": "M1",
+              "value": "1"
+            },
+            {
+              "label": "M2",
+              "value": "2"
+            },
+            {
+              "label": "M3",
+              "value": "3"
+            },
+            {
+              "label": "M4",
+              "value": "4"
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "statement",
+            "description": "只把所选电机的速度设为 0。",
+            "template": "CKHMMotor::motor({{field:PORT}}, 0);\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。",
+          "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "single",
+          "title": "单电机试转",
+          "description": "M1 正反转。",
+          "expected_behavior": "正反转后停止。",
+          "project": "examples/single.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hm_motor_stop_all",
+      "display_name": "HM 全部电机停止",
+      "description": "M1～M4 全部设为零速，不改变舵机角度。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "statement",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "stop_all"
+      ],
+      "semantics": {
+        "purpose": "M1～M4 全部设为零速，不改变舵机角度。",
+        "behavior": "M1～M4 全部设为零速，不改变舵机角度。",
+        "concepts": [
+          "小车控制"
+        ],
+        "side_effects": [
+          "M1～M4 全部设为零速，不改变舵机角度。"
+        ]
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "statement",
+            "description": "M1～M4 全部设为零速，不改变舵机角度。",
+            "template": "CKHMMotor::stopAll();\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。",
+          "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "低速试车",
+          "description": "短暂前进，差速转向，最后停车。",
+          "expected_behavior": "运行一次后停止。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hm_motor_wheels",
+      "display_name": "HM 左轮 %1 %2 右轮 %3 %4",
+      "description": "左右轮选不同端口。默认左 M1 反向、右 M2 正向。换接前会先停原来的两轮。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "statement",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "wheels"
+      ],
+      "semantics": {
+        "purpose": "左右轮选不同端口。默认左 M1 反向、右 M2 正向。换接前会先停原来的两轮。",
+        "behavior": "左右轮选不同端口。默认左 M1 反向、右 M2 正向。换接前会先停原来的两轮。",
+        "concepts": [
+          "小车控制"
+        ],
+        "side_effects": [
+          "左右轮选不同端口。默认左 M1 反向、右 M2 正向。换接前会先停原来的两轮。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "LEFT",
+          "kind": "dropdown",
+          "description": "电机端口，非主控引脚。",
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "label": "M1",
+              "value": "1"
+            },
+            {
+              "label": "M2",
+              "value": "2"
+            },
+            {
+              "label": "M3",
+              "value": "3"
+            },
+            {
+              "label": "M4",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "name": "LDIR",
+          "kind": "dropdown",
+          "description": "按电机的安装方向翻转该轮速度。",
+          "required": true,
+          "default": "-1",
+          "options": [
+            {
+              "label": "反向",
+              "value": "-1"
+            },
+            {
+              "label": "正向",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "name": "RIGHT",
+          "kind": "dropdown",
+          "description": "电机端口，非主控引脚。",
+          "required": true,
+          "default": "2",
+          "options": [
+            {
+              "label": "M2",
+              "value": "2"
+            },
+            {
+              "label": "M1",
+              "value": "1"
+            },
+            {
+              "label": "M3",
+              "value": "3"
+            },
+            {
+              "label": "M4",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "name": "RDIR",
+          "kind": "dropdown",
+          "description": "按电机的安装方向翻转该轮速度。",
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "label": "正向",
+              "value": "1"
+            },
+            {
+              "label": "反向",
+              "value": "-1"
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "statement",
+            "description": "左右轮选不同端口。默认左 M1 反向、右 M2 正向。换接前会先停原来的两轮。",
+            "template": "static_assert({{field:LEFT}} != {{field:RIGHT}}, \"CK_HM_WHEELS: select different motor ports\");\nCKHMMotor::wheels({{field:LEFT}}, {{field:LDIR}}, {{field:RIGHT}}, {{field:RDIR}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。",
+          "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "低速试车",
+          "description": "短暂前进，差速转向，最后停车。",
+          "expected_behavior": "运行一次后停止。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "CK_HM_WHEELS",
+          "severity": "error",
+          "message": "左右轮不能使用同一个电机口。",
+          "cause": "两个下拉框选了同一端口。",
+          "recovery": "分别选择左轮 M1、右轮 M2，或按接线选择其他不同端口。"
+        }
+      ]
+    },
+    {
+      "type": "ck_hm_motor_move",
+      "display_name": "HM 小车 %1 速度 %2",
+      "description": "按左右轮设置行驶，持续到下一次控制或停车。原地转向时两轮反转。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "statement",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "move"
+      ],
+      "semantics": {
+        "purpose": "按左右轮设置行驶，持续到下一次控制或停车。原地转向时两轮反转。",
+        "behavior": "按左右轮设置行驶，持续到下一次控制或停车。原地转向时两轮反转。",
+        "concepts": [
+          "小车控制"
+        ],
+        "side_effects": [
+          "按左右轮设置行驶，持续到下一次控制或停车。原地转向时两轮反转。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "DIR",
+          "kind": "dropdown",
+          "description": "移动方向",
+          "required": true,
+          "default": "0",
+          "options": [
+            {
+              "label": "前进",
+              "value": "0"
+            },
+            {
+              "label": "后退",
+              "value": "1"
+            },
+            {
+              "label": "原地左转",
+              "value": "2"
+            },
+            {
+              "label": "原地右转",
+              "value": "3"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "SPEED",
+          "kind": "value",
+          "description": "速度大小 0～255，负值按 0。",
+          "check": "Number",
+          "required": true,
+          "default": 100
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "statement",
+            "description": "按左右轮设置行驶，持续到下一次控制或停车。原地转向时两轮反转。",
+            "template": "CKHMMotor::move({{field:DIR}}, {{value:SPEED}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。",
+          "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "低速试车",
+          "description": "短暂前进，差速转向，最后停车。",
+          "expected_behavior": "运行一次后停止。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hm_motor_drive",
+      "display_name": "HM 小车 左轮速度 %1 右轮速度 %2",
+      "description": "两轮分别填写 -255～255。正数向前，负数向后，0 停止，自动应用左右轮方向。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "statement",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "drive"
+      ],
+      "semantics": {
+        "purpose": "两轮分别填写 -255～255。正数向前，负数向后，0 停止，自动应用左右轮方向。",
+        "behavior": "两轮分别填写 -255～255。正数向前，负数向后，0 停止，自动应用左右轮方向。",
+        "concepts": [
+          "小车控制"
+        ],
+        "side_effects": [
+          "两轮分别填写 -255～255。正数向前，负数向后，0 停止，自动应用左右轮方向。"
+        ]
+      },
+      "fields": [],
+      "inputs": [
+        {
+          "name": "L",
+          "kind": "value",
+          "description": "左轮速度 -255～255。",
+          "check": "Number",
+          "required": true,
+          "default": 90
+        },
+        {
+          "name": "R",
+          "kind": "value",
+          "description": "右轮速度 -255～255。",
+          "check": "Number",
+          "required": true,
+          "default": 120
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "statement",
+            "description": "两轮分别填写 -255～255。正数向前，负数向后，0 停止，自动应用左右轮方向。",
+            "template": "CKHMMotor::drive({{value:L}}, {{value:R}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。",
+          "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "demo",
+          "title": "低速试车",
+          "description": "短暂前进，差速转向，最后停车。",
+          "expected_behavior": "运行一次后停止。",
+          "project": "examples/demo.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hm_motor_ready",
+      "display_name": "HM 电机板初始化成功？",
+      "description": "返回最近一次初始化是否成功，不是实时掉线检测。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "value",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "ready"
+      ],
+      "semantics": {
+        "purpose": "返回最近一次初始化是否成功，不是实时掉线检测。",
+        "behavior": "返回最近一次初始化是否成功，不是实时掉线检测。",
+        "concepts": [
+          "小车控制"
+        ],
+        "side_effects": []
+      },
+      "fields": [],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "expression",
+            "description": "返回最近一次初始化是否成功，不是实时掉线检测。",
+            "template": "CKHMMotor::ready()"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。",
+          "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "check",
+          "title": "扩展接口检查",
+          "description": "串口输出初始化情况及第 1 路巡线高电平判断，S1 回中。",
+          "expected_behavior": "串口依次输出两个布尔值，初始化成功时设置舵机为 90°。",
+          "project": "examples/check.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hm_motor_servo",
+      "display_name": "HM 舵机 %1 角度 %2 °",
+      "description": "使用电机板的 S1～S4，角度限制在 0～180°，与电机共用 47 Hz。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "statement",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "servo"
+      ],
+      "semantics": {
+        "purpose": "使用电机板的 S1～S4，角度限制在 0～180°，与电机共用 47 Hz。",
+        "behavior": "使用电机板的 S1～S4，角度限制在 0～180°，与电机共用 47 Hz。",
+        "concepts": [
+          "小车控制"
+        ],
+        "side_effects": [
+          "使用电机板的 S1～S4，角度限制在 0～180°，与电机共用 47 Hz。"
+        ]
+      },
+      "fields": [
+        {
+          "name": "S",
+          "kind": "dropdown",
+          "description": "舵机端口",
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "label": "S1",
+              "value": "1"
+            },
+            {
+              "label": "S2",
+              "value": "2"
+            },
+            {
+              "label": "S3",
+              "value": "3"
+            },
+            {
+              "label": "S4",
+              "value": "4"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "ANGLE",
+          "kind": "value",
+          "description": "0～180 度。",
+          "check": "Number",
+          "required": true,
+          "default": 90
+        }
+      ],
+      "output": {
+        "connection": "none",
+        "types": []
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": []
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "statement",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "statement",
+            "description": "使用电机板的 S1～S4，角度限制在 0～180°，与电机共用 47 Hz。",
+            "template": "CKHMMotor::servo({{field:S}}, {{value:ANGLE}});\n"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。",
+          "description": "先在初始化区初始化一次电机板；默认 Wire，地址 0x41，整板 47 Hz。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "check",
+          "title": "扩展接口检查",
+          "description": "串口输出初始化情况及第 1 路巡线高电平判断，S1 回中。",
+          "expected_behavior": "串口依次输出两个布尔值，初始化成功时设置舵机为 90°。",
+          "project": "examples/check.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "type": "ck_hm_motor_line",
+      "display_name": "HM 巡线 第 %1 路为 %2 ？",
+      "description": "读取独立的四路 I²C 巡线模块（0x2D）。读取失败返回假。黑白对应电平请按模块实测。",
+      "category": "HM 四路电机小车 · PCA9685",
+      "kind": "value",
+      "keywords": [
+        "HM",
+        "电机",
+        "小车",
+        "PCA9685",
+        "FaBoPWM",
+        "line"
+      ],
+      "semantics": {
+        "purpose": "读取独立的四路 I²C 巡线模块（0x2D）。读取失败返回假。黑白对应电平请按模块实测。",
+        "behavior": "读取独立的四路 I²C 巡线模块（0x2D）。读取失败返回假。黑白对应电平请按模块实测。",
+        "concepts": [
+          "循迹"
+        ],
+        "side_effects": []
+      },
+      "fields": [
+        {
+          "name": "S",
+          "kind": "dropdown",
+          "description": "对应 bit0～bit3",
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "label": "1",
+              "value": "1"
+            },
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "name": "LEVEL",
+          "kind": "dropdown",
+          "description": "判断输入电平",
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "label": "高电平",
+              "value": "1"
+            },
+            {
+              "label": "低电平",
+              "value": "0"
+            }
+          ]
+        }
+      ],
+      "inputs": [],
+      "output": {
+        "connection": "value",
+        "types": [
+          "Boolean"
+        ]
+      },
+      "dependencies": [
+        {
+          "kind": "arduino-library",
+          "id": "CKHMMotor",
+          "version": "1.0.0",
+          "headers": [
+            "CKHMMotor.h"
+          ],
+          "reason": "随包包含 FaBoPWM 和 HM 源文件及 CK 适配层。"
+        },
+        {
+          "kind": "core",
+          "id": "Wire",
+          "headers": [
+            "Wire.h"
+          ],
+          "reason": "板卡自带 I²C 总线。"
+        }
+      ],
+      "hardware": {
+        "resources": [
+          {
+            "kind": "i2c",
+            "id": "wire",
+            "source": {
+              "kind": "board-default"
+            },
+            "access": "read",
+            "sharing": "shared",
+            "description": "巡线模块单独占用 I²C 0x2D。"
+          }
+        ],
+        "claims": {
+          "version": 1,
+          "coverage": "partial",
+          "templates": [
+            {
+              "id": "i2c-address",
+              "role": "i2c-device",
+              "resource": {
+                "kind": "fixed",
+                "valueType": "id",
+                "value": "i2c"
+              },
+              "exclusive": false,
+              "discriminator": {
+                "kind": "fixed",
+                "valueType": "integer",
+                "value": 45
+              }
+            }
+          ]
+        },
+        "architectures": [
+          "avr",
+          "esp32"
+        ],
+        "boards": [
+          "arduino:avr:uno",
+          "esp32:esp32:esp32s3",
+          "arduino:avr:nano",
+          "arduino:avr:mega",
+          "esp32:esp32:esp32c3",
+          "esp32:esp32:esp32"
+        ],
+        "notes": [
+          "巡线模块单独占用 I²C 0x2D。"
+        ]
+      },
+      "generation": {
+        "language": "arduino-cpp",
+        "shape": "expression",
+        "deterministic": true,
+        "includes": [
+          "CKHMMotor.h"
+        ],
+        "emissions": [
+          {
+            "section": "include",
+            "description": "载入 HM 小车驱动。",
+            "template": "#include <CKHMMotor.h>"
+          },
+          {
+            "section": "expression",
+            "description": "读取独立的四路 I²C 巡线模块（0x2D）。读取失败返回假。黑白对应电平请按模块实测。",
+            "template": "CKHMMotor::line({{field:S}}, {{field:LEVEL}})"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "id": "usage",
+          "severity": "info",
+          "message": "巡线模块单独占用 I²C 0x2D。",
+          "description": "巡线模块单独占用 I²C 0x2D。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "check",
+          "title": "扩展接口检查",
+          "description": "串口输出初始化情况及第 1 路巡线高电平判断，S1 回中。",
+          "expected_behavior": "串口依次输出两个布尔值，初始化成功时设置舵机为 90°。",
+          "project": "examples/check.ck",
+          "boards": [
+            "arduino:avr:uno"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

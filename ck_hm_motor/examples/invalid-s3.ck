@@ -1,0 +1,10 @@
+{
+  "format": "ck-project",
+  "schema_version": 1,
+  "migration_version": 1,
+  "name": "HM 地址错例",
+  "options": "{}",
+  "board": "esp32:esp32:esp32s3",
+  "board_package_id": "esp32:esp32:esp32s3",
+  "xml": "{\"blocks\":{\"languageVersion\":0,\"blocks\":[{\"type\":\"controls_setup_custom\",\"id\":\"hm-setup\",\"x\":40,\"y\":38,\"inputs\":{\"DO\":{\"block\":{\"type\":\"ck_hm_motor_begin\",\"inputs\":{\"ADDR\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":63}}}},\"id\":\"hm-init\",\"next\":{\"block\":{\"type\":\"ck_hm_motor_wheels\",\"id\":\"hm-map\",\"inputs\":{\"LEFT\":{\"shadow\":{\"type\":\"ck_shadow_dropdown_ck_hm_motor_wheels_LEFT\",\"fields\":{\"VALUE\":\"1\"}}},\"LDIR\":{\"shadow\":{\"type\":\"ck_shadow_dropdown_ck_hm_motor_wheels_LDIR\",\"fields\":{\"VALUE\":\"-1\"}}},\"RIGHT\":{\"shadow\":{\"type\":\"ck_shadow_dropdown_ck_hm_motor_wheels_RIGHT\",\"fields\":{\"VALUE\":\"2\"}}},\"RDIR\":{\"shadow\":{\"type\":\"ck_shadow_dropdown_ck_hm_motor_wheels_RDIR\",\"fields\":{\"VALUE\":\"1\"}}}},\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"delay-1\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1000}}}},\"next\":{\"block\":{\"type\":\"ck_hm_motor_move\",\"inputs\":{\"SPEED\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":100}}},\"DIR\":{\"shadow\":{\"type\":\"ck_shadow_dropdown_ck_hm_motor_move_DIR\",\"fields\":{\"VALUE\":\"0\"}}}},\"id\":\"hm-go\",\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"delay-2\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":500}}}},\"next\":{\"block\":{\"type\":\"ck_hm_motor_drive\",\"inputs\":{\"L\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":90}}},\"R\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":120}}}},\"id\":\"hm-curve\",\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"delay-3\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":350}}}},\"next\":{\"block\":{\"type\":\"ck_hm_motor_stop_all\",\"id\":\"hm-park\"}}}}}}}}}}}}}}}}}},{\"type\":\"controls_loop_custom\",\"id\":\"hm-loop\",\"x\":580,\"y\":38}]}}"
+}

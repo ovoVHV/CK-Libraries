@@ -1,0 +1,344 @@
+[
+  {
+    "type": "ck_hm_motor_begin",
+    "message0": "初始化 HM 电机板  I²C 地址 %1",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "ADDR",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "colour": "#087C80",
+    "tooltip": "放在初始化区一次。默认 65（0x41），47 Hz，启动时所有通道归零。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "ck_hm_motor_motor",
+    "message0": "HM 电机 %1 速度 %2",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "PORT",
+        "options": [
+          [
+            "M1",
+            "1"
+          ],
+          [
+            "M2",
+            "2"
+          ],
+          [
+            "M3",
+            "3"
+          ],
+          [
+            "M4",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "input_value",
+        "name": "SPEED",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "colour": "#087C80",
+    "tooltip": "直接控制电机端口。正转 1～255，反转 -1～-255，0 停止。不套用小车方向。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "ck_hm_motor_stop",
+    "message0": "HM 停止电机 %1",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "PORT",
+        "options": [
+          [
+            "M1",
+            "1"
+          ],
+          [
+            "M2",
+            "2"
+          ],
+          [
+            "M3",
+            "3"
+          ],
+          [
+            "M4",
+            "4"
+          ]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "colour": "#087C80",
+    "tooltip": "只把所选电机的速度设为 0。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "ck_hm_motor_stop_all",
+    "message0": "HM 全部电机停止",
+    "args0": [],
+    "inputsInline": true,
+    "colour": "#087C80",
+    "tooltip": "M1～M4 全部设为零速，不改变舵机角度。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "ck_hm_motor_wheels",
+    "message0": "HM 左轮 %1 %2 右轮 %3 %4",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "LEFT",
+        "options": [
+          [
+            "M1",
+            "1"
+          ],
+          [
+            "M2",
+            "2"
+          ],
+          [
+            "M3",
+            "3"
+          ],
+          [
+            "M4",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "LDIR",
+        "options": [
+          [
+            "反向",
+            "-1"
+          ],
+          [
+            "正向",
+            "1"
+          ]
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "RIGHT",
+        "options": [
+          [
+            "M2",
+            "2"
+          ],
+          [
+            "M1",
+            "1"
+          ],
+          [
+            "M3",
+            "3"
+          ],
+          [
+            "M4",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "RDIR",
+        "options": [
+          [
+            "正向",
+            "1"
+          ],
+          [
+            "反向",
+            "-1"
+          ]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "colour": "#087C80",
+    "tooltip": "左右轮选不同端口。默认左 M1 反向、右 M2 正向。换接前会先停原来的两轮。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "ck_hm_motor_move",
+    "message0": "HM 小车 %1 速度 %2",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "DIR",
+        "options": [
+          [
+            "前进",
+            "0"
+          ],
+          [
+            "后退",
+            "1"
+          ],
+          [
+            "原地左转",
+            "2"
+          ],
+          [
+            "原地右转",
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "input_value",
+        "name": "SPEED",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "colour": "#087C80",
+    "tooltip": "按左右轮设置行驶，持续到下一次控制或停车。原地转向时两轮反转。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "ck_hm_motor_drive",
+    "message0": "HM 小车 左轮速度 %1 右轮速度 %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "L",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "R",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "colour": "#087C80",
+    "tooltip": "两轮分别填写 -255～255。正数向前，负数向后，0 停止，自动应用左右轮方向。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "ck_hm_motor_ready",
+    "message0": "HM 电机板初始化成功？",
+    "args0": [],
+    "inputsInline": true,
+    "colour": "#087C80",
+    "tooltip": "返回最近一次初始化是否成功，不是实时掉线检测。",
+    "helpUrl": "",
+    "output": "Boolean"
+  },
+  {
+    "type": "ck_hm_motor_servo",
+    "message0": "HM 舵机 %1 角度 %2 °",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "S",
+        "options": [
+          [
+            "S1",
+            "1"
+          ],
+          [
+            "S2",
+            "2"
+          ],
+          [
+            "S3",
+            "3"
+          ],
+          [
+            "S4",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "input_value",
+        "name": "ANGLE",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "colour": "#5066AA",
+    "tooltip": "使用电机板的 S1～S4，角度限制在 0～180°，与电机共用 47 Hz。",
+    "helpUrl": "",
+    "previousStatement": null,
+    "nextStatement": null
+  },
+  {
+    "type": "ck_hm_motor_line",
+    "message0": "HM 巡线 第 %1 路为 %2 ？",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "S",
+        "options": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "LEVEL",
+        "options": [
+          [
+            "高电平",
+            "1"
+          ],
+          [
+            "低电平",
+            "0"
+          ]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "colour": "#5066AA",
+    "tooltip": "读取独立的四路 I²C 巡线模块（0x2D）。读取失败返回假。黑白对应电平请按模块实测。",
+    "helpUrl": "",
+    "output": "Boolean"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "format": "ck-project",
+  "schema_version": 1,
+  "migration_version": 1,
+  "name": "HM 试轮 · M1 正转、停、反转、停",
+  "options": "{}",
+  "board": "arduino:avr:uno",
+  "board_package_id": "arduino:avr:uno",
+  "xml": "{\"blocks\":{\"languageVersion\":0,\"blocks\":[{\"type\":\"controls_setup_custom\",\"id\":\"hm-setup\",\"x\":40,\"y\":38,\"inputs\":{\"DO\":{\"block\":{\"type\":\"ck_hm_motor_begin\",\"inputs\":{\"ADDR\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":65}}}},\"id\":\"hm-init\",\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"delay-1\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":1000}}}},\"next\":{\"block\":{\"type\":\"ck_hm_motor_motor\",\"inputs\":{\"SPEED\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":100}}},\"PORT\":{\"shadow\":{\"type\":\"ck_shadow_dropdown_ck_hm_motor_motor_PORT\",\"fields\":{\"VALUE\":\"1\"}}}},\"id\":\"hm-forward\",\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"delay-2\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":400}}}},\"next\":{\"block\":{\"type\":\"ck_hm_motor_stop\",\"id\":\"hm-stop\",\"inputs\":{\"PORT\":{\"shadow\":{\"type\":\"ck_shadow_dropdown_ck_hm_motor_stop_PORT\",\"fields\":{\"VALUE\":\"1\"}}}},\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"delay-3\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":600}}}},\"next\":{\"block\":{\"type\":\"ck_hm_motor_motor\",\"inputs\":{\"SPEED\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":-100}}},\"PORT\":{\"shadow\":{\"type\":\"ck_shadow_dropdown_ck_hm_motor_motor_PORT\",\"fields\":{\"VALUE\":\"1\"}}}},\"id\":\"hm-reverse\",\"next\":{\"block\":{\"type\":\"controls_delay\",\"id\":\"delay-4\",\"inputs\":{\"DELAY_TIME\":{\"shadow\":{\"type\":\"math_number\",\"fields\":{\"NUM\":400}}}},\"next\":{\"block\":{\"type\":\"ck_hm_motor_stop_all\",\"id\":\"hm-park\"}}}}}}}}}}}}}}}}}}}},{\"type\":\"controls_loop_custom\",\"id\":\"hm-loop\",\"x\":580,\"y\":38}]}}"
+}

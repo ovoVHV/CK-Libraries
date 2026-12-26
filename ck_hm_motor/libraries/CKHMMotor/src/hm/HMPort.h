@@ -1,0 +1,33 @@
+// CK LAB 2026-12-17: adapted for Arduino AVR / ESP32; see THIRD-PARTY.md.
+
+#ifndef HMPort_H
+#define HMPort_H
+
+#include <Arduino.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include "HMConfig.h"
+
+typedef struct
+{
+    uint8_t pin1;
+    uint8_t pin2;
+}HMPin;
+
+extern HMPin hmPort[9];
+
+class HMPort
+{
+public:
+    HMPort(void);
+    void setOutput(uint8_t port);
+    void setInput(uint8_t port);
+    void setPuOn(uint8_t port);
+    bool readDPort(uint8_t port);
+    bool readDPuPort(uint8_t port);
+    int16_t readAport(uint8_t port);
+    void writeDport(uint8_t port,bool value);
+    void writeAport(uint8_t port,int16_t value);
+
+};
+#endif

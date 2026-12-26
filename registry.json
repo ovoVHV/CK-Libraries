@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T16:19:33Z",
-  "count": 126,
+  "generated_at": "2026-12-17T03:25:00Z",
+  "count": 127,
   "libraries": [
     {
       "id": "ck_a4988_stepper",
@@ -308,6 +308,19 @@
       "author": "CK Library Batch",
       "description": "基于 ErickSimoes Ultrasonic 官方库通过 Trig/Echo 引脚测量障碍物距离。",
       "subdir": "ck_hcsr04",
+      "architectures": [
+        "avr",
+        "esp32"
+      ],
+      "icon": "assets/icon.png"
+    },
+    {
+      "id": "ck_hm_motor",
+      "name": "HM 四路电机小车 · PCA9685",
+      "version": "1.0.0",
+      "author": "CKYAN",
+      "description": "FaBoPWM 电机板：M1～M4 正反转调速、左右轮差速、前进后退、原地转向与停车。默认 I²C 0x41，附舵机和 HM 四路巡线。",
+      "subdir": "ck_hm_motor",
       "architectures": [
         "avr",
         "esp32"
